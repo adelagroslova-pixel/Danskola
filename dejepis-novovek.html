@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Učení">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Dějepis – Od renesance po třicetiletou válku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rychlé opakování večer před testem, věcně a krátce
+   IDEA: sešit se šesti barevnými kapitolami a časovou osou
+   COLOUR and TYPE: barvy kapitol jako v Dančině sešitě; Archivo + Source Sans 3 */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#14161c;--mute:#5a6070;--line:#e3e5ea;--card:#f6f7f9;
+--t1:#be185d;--t2:#1d4ed8;--t3:#7e22ce;--t4:#c2410c;--t5:#b91c1c;--t6:#0e7490;
+--mark:#fff0a3;--ok:#15803d;--bad:#b91c1c}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#14161c,#eceef3);--mute:light-dark(#5a6070,#a3a9b8);
+--line:light-dark(#e3e5ea,#2a2e38);--card:light-dark(#f6f7f9,#1a1d24);
+--t1:light-dark(#be185d,#f472b6);--t2:light-dark(#1d4ed8,#7aa2ff);--t3:light-dark(#7e22ce,#c084fc);
+--t4:light-dark(#c2410c,#fb8a4e);--t5:light-dark(#b91c1c,#f87171);--t6:light-dark(#0e7490,#4cc6dd);
+--mark:light-dark(#fff0a3,#5c4d0a);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}}
+@supports not (color:light-dark(#000,#fff)){@media(prefers-color-scheme:dark){:root{color-scheme:dark;
+--bg:#121419;--ink:#eceef3;--mute:#a3a9b8;--line:#2a2e38;--card:#1a1d24;
+--t1:#f472b6;--t2:#7aa2ff;--t3:#c084fc;--t4:#fb8a4e;--t5:#f87171;--t6:#4cc6dd;
+--mark:#5c4d0a;--ok:#4ade80;--bad:#f87171}}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(22px,4vw,30px);font-weight:800;margin:0}
+h2{font-size:clamp(26px,5vw,38px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+.c1{--c:var(--t1)}.c2{--c:var(--t2)}.c3{--c:var(--t3)}.c4{--c:var(--t4)}.c5{--c:var(--t5)}.c6{--c:var(--t6)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1000px;margin:0 auto;padding:12px max(4vw,14px) 0}
+.home{background:none;border:0;padding:4px 0 6px;min-height:32px;font:700 15px "Source Sans 3",sans-serif;color:var(--mute);cursor:pointer}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:none;border:0;cursor:pointer;font-family:inherit;color:var(--mute);padding:10px 14px 12px;min-height:44px;font-weight:700;font-size:16px;border-bottom:4px solid transparent}
+.tabs button[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 20px}
+.note{font-size:14px;color:var(--mute)}
+/* časová osa */
+.axis{display:grid;gap:8px;margin:0 0 30px}
+.ax{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:56px;padding:10px 14px;border:2px solid var(--c);border-left-width:8px;border-radius:12px;background:color-mix(in srgb,var(--c) 7%,var(--bg));color:var(--ink);font:inherit;cursor:pointer}
+.ax b{font:800 15px Archivo,sans-serif;color:var(--c)}
+.ax span{font:700 18px/1.2 Archivo,sans-serif}
+.ax i{font-style:normal;color:var(--c);font-weight:700}
+.kostky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 30px}
+.sum{background:color-mix(in srgb,var(--c,var(--ink)) 8%,var(--bg));border:2px solid color-mix(in srgb,var(--c,var(--ink)) 35%,var(--bg));border-radius:14px;padding:16px 18px}
+.sum h3{color:var(--c,var(--ink));font-size:19px;margin-bottom:.3em}
+.sum ul{margin:0;padding-left:1.1em}.sum li{margin:.3em 0}.sum li::marker{color:var(--c,var(--ink))}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+td:first-child{font-weight:800;font-family:Archivo,sans-serif;white-space:nowrap;color:var(--c,var(--ink))}
+/* výpisky */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--c,var(--line));background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--bg)}
+.part{display:none}.part.on{display:block}
+.ghead{border-left:8px solid var(--c);padding-left:16px;margin-bottom:18px}
+.ghead h2{color:var(--c)}.ghead p{margin:0;color:var(--mute)}
+.gsum{margin-bottom:22px}
+.el{border:1px solid var(--line);border-radius:16px;margin:0 0 16px;overflow:hidden;background:var(--bg)}
+.el>header{display:flex;align-items:center;gap:14px;padding:12px 16px;background:color-mix(in srgb,var(--c) 10%,var(--bg));border-bottom:1px solid var(--line)}
+.yr{flex:none;min-width:58px;height:48px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font:800 16px Archivo,sans-serif;background:var(--c);color:var(--bg)}
+.el h3{margin:0;font-size:20px}.el header p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+dl{margin:0;padding:6px 16px 10px;display:grid;grid-template-columns:8.5em minmax(0,1fr)}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+dt{font-weight:700;font-size:14px;color:var(--c);padding-top:11px}
+dl>:nth-last-child(-n+2){border-bottom:0}
+dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
+.btn{font:700 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.col{background:var(--c);border-color:var(--c);color:var(--bg)}
+.next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+/* letopočty */
+.lg{margin:0 0 22px}
+.lg h3{color:var(--c);font-size:19px;border-bottom:3px solid var(--c);padding-bottom:6px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 12px;border-left:4px solid var(--c);background:var(--card);border-radius:0 10px 10px 0;margin:6px 0;align-items:center}
+.lr .prod{font:800 17px Archivo,sans-serif;color:var(--c);white-space:nowrap;text-align:right;min-width:4.5em;min-height:32px;display:flex;align-items:center;justify-content:flex-end}
+.hide .prod{background:var(--line);color:transparent;border-radius:6px;cursor:pointer;user-select:none;padding:0 8px}
+.hide .prod.show{background:none;color:var(--c)}
+/* básničky */
+.mn{display:grid;gap:2px;background:var(--card);border-left:6px solid var(--c,var(--ink));border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 12px}
+.mn span{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.mn b{font:700 19px/1.3 Archivo,sans-serif}
+.mn u{text-decoration:none;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent);border-radius:3px;padding:0 1px}
+.mn i{font-style:normal;color:var(--mute);font-size:15px}
+/* plán */
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}.prog .bar{flex:1;margin:0}.prog span{font-weight:700;font-size:15px;white-space:nowrap}
+.day{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.day h3{margin:0;padding:12px 16px;font-size:18px;display:flex;justify-content:space-between;gap:10px;background:var(--card);border-left:6px solid var(--ink)}
+.day h3 small{font:600 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.task{display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--line);min-height:52px}
+.task input{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.task label{flex:1;cursor:pointer}.task.done label{color:var(--mute);text-decoration:line-through}
+.task .lk{flex:none;background:none;border:0;font-family:inherit;cursor:pointer;text-decoration:underline;font-weight:700;font-size:15px;color:var(--ink);padding:8px 4px;min-height:44px}
+/* test */
+.quiz{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:760px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.q{font:700 21px/1.3 Archivo,sans-serif;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.35 "Source Sans 3",sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.why{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--mute)}
+.res{font:800 clamp(40px,8vw,64px)/1 Archivo,sans-serif}
+.miss li{margin:.5em 0}.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lbl{margin:0 0 4px;font-weight:700}
+/* kartičky */
+.card{display:block;width:100%;max-width:560px;min-height:240px;border-radius:18px;border:2px solid var(--c,var(--line));background:var(--bg);color:var(--ink);padding:22px 22px 40px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--c,var(--ink)) 25%,var(--bg));position:relative;transition:transform .25s}
+.card.flip{transform:rotateX(8deg) scale(.99)}
+.card .tag{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.card .fq{font:700 clamp(20px,4vw,25px)/1.3 Archivo,sans-serif;margin:10px 0 14px}
+.card .fa{font:700 22px/1.3 Archivo,sans-serif;color:var(--ok)}
+.card .fx{color:var(--mute);margin-top:8px;font-size:16px}
+.card .hint{position:absolute;bottom:14px;right:18px;font-size:14px;color:var(--mute)}
+.fcb{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin-top:16px}
+.fcb .btn{min-height:52px;font-size:17px}
+.fcb .no{background:var(--bad);border-color:var(--bad);color:#fff}.fcb .yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.fcs{max-width:560px;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:8px}
+/* tahák */
+.sheet{max-width:420px;margin:0 auto;background:#14161c;color:#f1f2f6;border-radius:22px;padding:18px 14px 14px;--t1:#f472b6;--t2:#7aa2ff;--t3:#c084fc;--t4:#fb8a4e;--t5:#f87171;--t6:#4cc6dd;--mark:#6b5a0c}
+.sh-t{font:800 18px Archivo,sans-serif;text-align:center;margin-bottom:10px}
+.sh{border-left:4px solid var(--c);padding:2px 0 2px 10px;margin:0 0 10px}
+.sh>b{font:800 14.5px Archivo,sans-serif;color:var(--c);display:block;margin-bottom:1px}
+.sh p{margin:1px 0;font-size:13.2px;line-height:1.35}
+/* poznámky */
+.note-g{margin:0 0 16px}.note-g label{display:block;font:700 17px Archivo,sans-serif;color:var(--c,var(--ink));margin-bottom:6px}
+textarea{width:100%;min-height:100px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:16px/1.5 "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--c,var(--ink));outline:none}
+.saved{font-size:14px;color:var(--ok);min-height:1.3em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:700px){.kostky{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:19px}.tabs{margin-top:4px}.tabs button{padding:8px 10px 10px;font-size:15px}
+ dl{grid-template-columns:1fr;padding:4px 14px 8px}dt{border-bottom:0;padding-bottom:0}dd{padding-top:2px}
+ .ax{grid-template-columns:1fr auto;gap:2px 10px}.ax b{grid-column:1/-1}.el>header{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+ <button type="button" id="home" class="home" hidden>← Všechny předměty</button>
+ <h1>Dějepis · Renesance → třicetiletá válka</h1>
+ <nav class="tabs" aria-label="Záložky">
+  <button type="button" data-go="prehled">Přehled</button><button type="button" data-go="plan">Plán</button><button type="button" data-go="vypisky">Výpisky</button><button type="button" data-go="letopocty">Letopočty</button><button type="button" data-go="basnicky">Básničky</button><button type="button" data-go="karticky">Kartičky</button><button type="button" data-go="test">Test</button><button type="button" data-go="tahak">Tahák</button><button type="button" data-go="poznamky">Poznámky</button>
+ </nav>
+</div></div>
+
+<main>
+
+<!-- ============ PŘEHLED ============ -->
+<section class="view" id="v-prehled">
+<p class="lead">Šest kapitol ze sešitu na jednom místě. Klepni na kapitolu a otevřou se výpisky. Rychlá cesta: <b>Plán → Kartičky → Test → Tahák</b>.</p>
+<div class="axis" id="axis"></div>
+
+<h2>V kostce</h2>
+<div class="kostky">
+ <div class="sum c1"><h3>Renesance a humanismus</h3><ul>
+  <li>renesance = <mark>znovuzrození</mark>, návrat k antice</li>
+  <li>centrum Florencie (Medicejové)</li>
+  <li>Leonardo, Michelangelo, Rafael, Brunelleschi</li>
+  <li>humanismus: v centru je <mark>člověk</mark></li></ul></div>
+ <div class="sum c2"><h3>Zámořské objevy</h3><ul>
+  <li>1453 Turci dobyli Cařihrad → hledá se nová cesta</li>
+  <li><mark>1492 Kolumbus</mark> – Amerika</li>
+  <li>Magalhães kolem světa 1519–1522</li>
+  <li>Cortés – Aztékové · Pizarro – Inkové</li></ul></div>
+ <div class="sum c3"><h3>Reformace a protireformace</h3><ul>
+  <li><mark>1517 Luther – 95 tezí</mark></li>
+  <li>Zwingli – Curych · Kalvín – Ženeva (predestinace)</li>
+  <li>1540 jezuité (Ignác z Loyoly)</li>
+  <li>1545 tridentský koncil</li></ul></div>
+ <div class="sum c4"><h3>Španělsko v 16. st.</h3><ul>
+  <li>Habsburkové: větev španělská a rakouská</li>
+  <li>Filip II. · 1571 Lepanto · 1580 Portugalsko</li>
+  <li><mark>1588 porážka Armady</mark> v La Manche</li>
+  <li>Nizozemí: Vilém Oranžský, 1579 Utrechtská unie</li></ul></div>
+ <div class="sum c5"><h3>Habsburkové na českém trůně</h3><ul>
+  <li><mark>1526 Moháč</mark> → Ferdinand I. (1526–1564)</li>
+  <li>1546–1547 stavovský odboj, 1556 jezuité</li>
+  <li>Maxmilián II. – 1575 Česká konfese</li>
+  <li>Rudolf II. – Praha, <mark>1609 Rudolfův majestát</mark></li></ul></div>
+ <div class="sum c6"><h3>Třicetiletá válka 1618–1648</h3><ul>
+  <li><mark>23. 5. 1618</mark> 2. pražská defenestrace</li>
+  <li><mark>8. 11. 1620</mark> Bílá hora, 1621 poprava 27 pánů</li>
+  <li>fáze: česká, falcká, dánská, švédská, švédsko‑francouzská</li>
+  <li><mark>1648 vestfálský mír</mark></li></ul></div>
+</div>
+
+<h2>10 letopočtů, které musíš umět</h2>
+<table><tbody>
+<tr class="c1"><td>1450</td><td>Gutenberg – knihtisk</td></tr>
+<tr class="c2"><td>1492</td><td>Kolumbus doplul do Ameriky</td></tr>
+<tr class="c3"><td>1517</td><td>Luther – 95 tezí</td></tr>
+<tr class="c5"><td>1526</td><td>bitva u Moháče, Habsburkové na českém trůně</td></tr>
+<tr class="c4"><td>1588</td><td>porážka španělské Armady</td></tr>
+<tr class="c5"><td>1609</td><td>Rudolfův majestát – náboženská svoboda</td></tr>
+<tr class="c6"><td>1618</td><td>2. pražská defenestrace, začátek třicetileté války</td></tr>
+<tr class="c6"><td>1620</td><td>bitva na Bílé hoře</td></tr>
+<tr class="c6"><td>1634</td><td>Valdštejn zavražděn v Chebu</td></tr>
+<tr class="c6"><td>1648</td><td>vestfálský mír, konec války</td></tr>
+</tbody></table>
+<div class="next"><span></span><button type="button" class="btn" data-go="plan">Plán na dnešek →</button></div>
+</section>
+
+<!-- ============ PLÁN ============ -->
+<section class="view" id="v-plan">
+<h2>Plán: dnes večer a zítra ráno</h2>
+<p class="lead">Test je zítra. Učení je rozdělené do krátkých kol po 15–20 minutách, mezi nimi pauza. Odškrtnuté úkoly si aplikace pamatuje.</p>
+<div class="prog"><div class="bar"><i id="planBar"></i></div><span id="planTxt"></span></div>
+<div id="plan"></div>
+<div class="sum" style="margin-top:20px"><h3>Jak na to, když je málo času</h3><ul>
+ <li><b>Zkoušet se, ne jen číst</b> – kartičky a test přinesou víc než další čtení.</li>
+ <li><b>Nahlas</b> – letopočty a jména si řekni nahlas, drží líp.</li>
+ <li><b>Před spaním</b> tahák, <b>ráno</b> jen kartičky, které ještě neumíš.</li>
+</ul></div>
+</section>
+
+<!-- ============ VÝPISKY ============ -->
+<section class="view" id="v-vypisky">
+<div class="chips" id="vpChips"></div>
+
+<!-- 1 RENESANCE -->
+<div class="part c1" id="p1">
+<div class="ghead"><h2>Renesance a humanismus</h2><p>14.–16. století · začíná v Itálii</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Renesance = <mark>znovuzrození</mark>: návrat k antice, světské náměty, odklon od církevních témat.</li>
+ <li>Itálie byla rozdrobená na městské státy, centrem umění byla <b>Florencie</b> (Medicejové).</li>
+ <li>Humanismus staví do středu <mark>člověka</mark> a vědecké poznání.</li>
+</ul></div>
+<article class="el"><header><span class="yr">It.</span><div><h3>Itálie a umění</h3><p>malířství, sochařství, architektura</p></div></header>
+<dl>
+<dt>Itálie</dt><dd>rozdrobenost → městské státy (Florencie – <b>Medicejové</b>, Milán, Benátky, Janov), papežský stát, neapolské království</dd>
+<dt>Malířství a sochařství</dt><dd>centrum <b>Florencie</b>; církevní náměty, <mark>perspektiva</mark>, zobrazení lidského těla, portréty, práce s barvami</dd>
+<dt>Leonardo da Vinci</dt><dd>všestranný umělec (malíř, architekt, vynálezce) – freska <b>Poslední večeře</b>, <b>Dáma s hranostajem</b>, <b>Mona Lisa</b></dd>
+<dt>Michelangelo Buonarroti</dt><dd>sochař, malíř, architekt – sochy <b>David</b>, <b>Mojžíš</b>; vyzdobil <b>Sixtinskou kapli</b> (Stvoření světa)</dd>
+<dt>Rafael Santi</dt><dd><b>Sixtinská madona</b> (je v Drážďanech)</dd>
+<dt>Architektura</dt><dd>zámky, městské paláce, letohrádky; jednoduchý tvar, prostorné vzdušné budovy, velká okna, <b>arkády a kopule</b>; fasády zdobí <mark>sgrafita</mark><br><b>Filippo Brunelleschi</b> – Florentský dóm</dd>
+</dl></article>
+<article class="el"><header><span class="yr">16. st.</span><div><h3>Šíření renesance</h3><p>vrchol ve zbytku Evropy</p></div></header>
+<dl>
+<dt>Jak se šířila</dt><dd>umělci odcházeli z Itálie, jejich díla se napodobovala; rozkvět ve Francii, Nizozemí, Německu, Čechách</dd>
+<dt>Odlišnosti</dt><dd>mimo Itálii <b>malá okna</b> a <b>zdobené štíty</b></dd>
+<dt>Albrecht Dürer</dt><dd>německý malíř, Norimberk a Benátky – portréty, oltářní obrazy, <b>dřevořezy</b></dd>
+<dt>Hieronymus Bosch</dt><dd>holandský malíř – <b>Poslední soud</b>, <b>Zahrada pozemských rozkoší</b></dd>
+<dt>V Čechách</dt><dd><b>Letohrádek Hvězda</b>, <b>Letohrádek královny Anny</b> (Belveder) · renesanční náměstí: <b>Telč, Domažlice, Jičín</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">1450</span><div><h3>Humanismus</h3><p>myšlenkový směr</p></div></header>
+<dl>
+<dt>Co je to</dt><dd>hlavní pozornost patří <mark>člověku</mark>; rozvoj přírodních věd (astronomie, lékařství), důraz na vědecké poznání</dd>
+<dt>Astronomové</dt><dd>Mikuláš <b>Koperník</b>, Giordano <b>Bruno</b>, Galileo <b>Galilei</b>, Johannes <b>Kepler</b></dd>
+<dt>Niccolò Machiavelli</dt><dd>kniha <b>Vladař</b> – rady vladaři, jak dosáhnout cíle</dd>
+<dt>Johannes Gutenberg</dt><dd><mark>knihtisk 1450</mark></dd>
+</dl></article>
+</div>
+
+<!-- 2 ZÁMOŘSKÉ OBJEVY -->
+<div class="part c2" id="p2">
+<div class="ghead"><h2>Zámořské objevy</h2><p>1415–1533 · Španělsko a Portugalsko</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li><b>1453</b> Turci dobyli Cařihrad a omezili obchod s Asií → hledá se nová cesta.</li>
+ <li><mark>1492 Kolumbus</mark> doplul do Ameriky (myslel si, že je v Indii).</li>
+ <li>Portugalci obepluli Afriku (Diaz, da Gama), Magalhães objel svět.</li>
+</ul></div>
+<article class="el"><header><span class="yr">proč</span><div><h3>Příčiny a předpoklady</h3></div></header>
+<dl>
+<dt>Příčiny</dt><dd><ul>
+ <li>Turci ovládli Blízký východ (<b>1453</b> dobytí Cařihradu) → omezení obchodu</li>
+ <li>nedostatek zlata a stříbra v Evropě</li>
+ <li>růst poptávky po luxusním zboží a střelném prachu</li>
+ <li>snaha objevovat a ovládnout nová území (<b>christianizace</b>)</li></ul></dd>
+<dt>Předpoklady</dt><dd><ul>
+ <li>peníze evropských panovníků</li>
+ <li>lepší lodě – <mark>karavela</mark> (trojstěžník)</li>
+ <li>znovu se prosadil názor, že <b>Země je kulatá</b> (mapy)</li>
+ <li>lepší navigace: <b>kompas</b>, astronomické tabulky</li></ul></dd>
+</dl></article>
+<article class="el"><header><span class="yr">1492</span><div><h3>Španělská expanze</h3><p>Isabela Kastilská a Ferdinand Aragonský</p></div></header>
+<dl>
+<dt>Kryštof Kolumbus</dt><dd><mark>1492 Amerika</mark> (myslel, že je to Indie) · lodě <b>Pinta, Niña, Santa María</b> · další 3 plavby: Kuba, Haiti, San Salvador</dd>
+<dt>Amerigo Vespucci</dt><dd>mořeplavec</dd>
+<dt>Fernão de Magalhães</dt><dd>cesta <b>kolem světa 1519–1522</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">Port.</span><div><h3>Portugalská expanze</h3></div></header>
+<dl>
+<dt>Jindřich Mořeplavec</dt><dd>portugalský princ</dd>
+<dt>Bartolomeu Diaz</dt><dd>doplul k <b>mysu Dobré naděje</b></dd>
+<dt>Vasco da Gama</dt><dd>doplul do <b>Indie</b></dd>
+<dt>Faktorie</dt><dd>zakládání <mark>faktorií = obchodních stanic</mark></dd>
+</dl></article>
+<article class="el"><header><span class="yr">Am.</span><div><h3>Vyvrácení domorodých říší</h3></div></header>
+<dl>
+<dt>Aztékové – Mexiko</dt><dd>piktogramatické písmo, poezie; kukuřice, bavlna, banány, pepř, vanilka, tabák; krvavé oběti, chrámy, pyramidy · dobyvatel <b>Hernán Cortés</b> („bílý bůh“)</dd>
+<dt>Inkové – Peru</dt><dd>město <b>Cuzco</b>, uzlové „písmo“ <mark>kipu</mark>; zavodňování, terasovitá pole, kukuřice, brambory, lamy · dobyvatelé <b>Francisco Pizarro a Diego Almagro</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">→</span><div><h3>Důsledky objevů</h3></div></header>
+<dl>
+<dt>Obchod</dt><dd>dálkový obchod mezi Evropou a koloniemi; střediska se přesunula <b>ze Středomoří na pobřeží Atlantiku</b></dd>
+<dt>Evropa</dt><dd>rozvoj vzdělanosti, <b>inflace</b></dd>
+<dt>Migrace</dt><dd>plodin (<b>brambory, rajčata</b>) i chorob</dd>
+<dt>Domorodci</dt><dd>vyvrácení říší, těžké důsledky pro domorodé obyvatele</dd>
+</dl></article>
+</div>
+
+<!-- 3 REFORMACE -->
+<div class="part c3" id="p3">
+<div class="ghead"><h2>Reformace a protireformace</h2><p>od 1517 · Německo, Švýcarsko, Čechy</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Reformace = sociální a náboženské hnutí, snaha napravit církev → vznik <b>protestantských církví</b>.</li>
+ <li><mark>Luther – Německo, Zwingli – Curych, Kalvín – Ženeva.</mark></li>
+ <li>Protireformace: jezuité (1540) a tridentský koncil (1545).</li>
+</ul></div>
+<article class="el"><header><span class="yr">1517</span><div><h3>Martin Luther</h3><p>a) německá reformace</p></div></header>
+<dl>
+<dt>Začátek</dt><dd><mark>1517 – 95 tezí</mark> (požadavků) proti církvi → spor s církví; označen za kacíře, <b>spálil papežskou bulu</b></dd>
+<dt>Učení</dt><dd><ul>
+ <li>odmítal autoritu papeže a koncilu</li>
+ <li>hlavou církve je Bůh, základem <b>Bible</b>; důležitá je jen <b>osobní víra</b></li>
+ <li>zavedl přijímání <b>podobojí</b> a kázání v <b>národním jazyce</b></li>
+ <li>odmítal celibát, zpověď a církevní majetek</li></ul></dd>
+<dt>Výsledek</dt><dd><b>luteránská církev</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">1524</span><div><h3>Tomáš Müntzer</h3><p>Lutherův žák</p></div></header>
+<dl>
+<dt>Praha</dt><dd>pobýval v Praze, kázal v <b>Betlémské kapli</b></dd>
+<dt>Požadavky</dt><dd>oslovil lidové vrstvy: zrušit privilegia šlechty a bohatého měšťanstva, daně a desátky</dd>
+<dt>Selská válka</dt><dd>stál v čele <mark>německé selské války (1524–1526)</mark> – poražena, Müntzer popraven</dd>
+</dl></article>
+<article class="el"><header><span class="yr">CH</span><div><h3>Švýcarská reformace</h3><p>b) Zwingli a Kalvín</p></div></header>
+<dl>
+<dt>Ulrich Zwingli</dt><dd>centrem <b>Curych</b>; odmítal okázalost a bohatství církve; proti učení o přeměně hostie a vína; právo na vzpouru; zemřel v bojích za sjednocení švýcarských kantonů</dd>
+<dt>Jan Kalvín</dt><dd>centrem <b>Ženeva</b>; <mark>predestinace</mark> = víra v předurčení (osud je dán předem); smysl života v <b>práci a podnikání</b>; zákaz veselých zábav, soch a obrazů v kostelích → <b>reformovaná církev</b></dd>
+<dt>Luteránství</dt><dd>Německo, Švédsko, Dánsko, Island, Polsko, Uhersko, Sedmihradsko</dd>
+<dt>Kalvinismus</dt><dd>Švýcarsko, Anglie, Francie, Nizozemí, Skotsko</dd>
+</dl></article>
+<article class="el"><header><span class="yr">CZ</span><div><h3>České království</h3><p>c) církve v Čechách</p></div></header>
+<dl>
+<dt>Staroutrakvisté</dt><dd>základem <b>kompaktáta</b>, husité</dd>
+<dt>Novoutrakvisté</dt><dd>základem <b>luterství</b></dd>
+<dt>Jednota bratrská</dt><dd>později ovlivněna <b>kalvinismem</b></dd>
+<dt>Novokřtěnci</dt><dd>navazují na německou selskou válku</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1540</span><div><h3>Protireformace</h3><p>odpověď katolické církve</p></div></header>
+<dl>
+<dt>Cíl</dt><dd>zabránit šíření reformace, obnovit moc a jednotu katolické církve</dd>
+<dt>Jezuité</dt><dd><mark>1540 Tovaryšstvo Ježíšovo</mark> – <b>Ignác z Loyoly</b> (učit, kázat, zpovídat); výchova mládeže (školství), misie</dd>
+<dt>Koncil</dt><dd><mark>1545 tridentský koncil</mark> – omezeno svatokupectví, potvrzen celibát</dd>
+</dl></article>
+</div>
+
+<!-- 4 ŠPANĚLSKO -->
+<div class="part c4" id="p4">
+<div class="ghead"><h2>Španělsko v 16. století</h2><p>Karel V., Filip II., Nizozemí</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Habsburkové mají 2 větve: <b>španělskou</b> (Filip II.) a <b>rakouskou</b> (Ferdinand I.).</li>
+ <li>Španělsko bohatlo z Ameriky, <mark>1588</mark> ale prohrálo s Anglií v kanálu La Manche.</li>
+ <li>Sever Nizozemí se odtrhl (<b>1579 Utrechtská unie</b>), jih zůstal Habsburkům.</li>
+</ul></div>
+<article class="el"><header><span class="yr">1516</span><div><h3>Karel V. Habsburský</h3><p>španělský král 1516–1556</p></div></header>
+<dl>
+<dt>Tituly</dt><dd>císař <b>Svaté říše římské</b> a mnohonásobný král</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1556</span><div><h3>Filip II.</h3><p>1556–1598 · král španělský a portugalský</p></div></header>
+<dl>
+<dt>Proč velmoc</dt><dd><ul>
+ <li>„španělský zlatý věk“ – dobývání Ameriky</li>
+ <li>boje s Tureckem – <mark>1571 bitva u Lepanta</mark></li>
+ <li><b>1580</b> připojeno Portugalsko</li></ul></dd>
+<dt>Neúspěch</dt><dd>první velká porážka: <mark>1588 kanál La Manche</mark> – dosud neporažená <b>Armada</b> prohrála s Anglií (VB)</dd>
+<dt>El Escorial</dt><dd>renesanční sídlo u Madridu, tam je Filip II. pohřben</dd>
+<dt>Víra</dt><dd>podpora katolické církve a <b>inkvizice</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">1579</span><div><h3>Nizozemí</h3><p>revoluce proti Španělům</p></div></header>
+<dl>
+<dt>Země</dt><dd><b>17 provincií</b>, řemesla a zemědělství, ovládá zámořský obchod; protestanti (luteráni, kalvinisté, novokřtěnci)</dd>
+<dt>Vévoda z Alby</dt><dd>místodržící – teror, popravy předáků (<b>Egmont, Hoorn</b>)</dd>
+<dt>Revoluce</dt><dd>v čele šlechtic <mark>Vilém Oranžský</mark>; partyzánský boj – <b>gézové</b> (partyzáni lesní a mořští)</dd>
+<dt>Sever</dt><dd><mark>1579 Utrechtská unie</mark> (vyhlásila samostatnost) · <b>1581</b> spojené nizozemské provincie</dd>
+<dt>Jih</dt><dd>katolická šlechta se spojila se Španěly, zůstal součástí habsburské monarchie</dd>
+</dl></article>
+</div>
+
+<!-- 5 HABSBURKOVÉ -->
+<div class="part c5" id="p5">
+<div class="ghead"><h2>Nástup Habsburků na český trůn</h2><p>Habsburkové vládnou 1526–1918 · doba předbělohorská 1526–1618</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li><mark>1526</mark> bitva u Moháče, zemřel Ludvík Jagellonský → králem zvolen <b>Ferdinand I. Habsburský</b>.</li>
+ <li>Ferdinand nedodržel volební kapitulaci a posiloval ústřední moc → <b>stavovský odboj 1546–1547</b>.</li>
+ <li>Rudolf II. sídlil v Praze, <mark>1609 Rudolfův majestát</mark> = náboženská svoboda.</li>
+</ul></div>
+<article class="el"><header><span class="yr">1526</span><div><h3>Ferdinand I. Habsburský</h3><p>1526–1564</p></div></header>
+<dl>
+<dt>Proč</dt><dd>1526 bitva u <b>Moháče</b> → smrt <b>Ludvíka Jagellonského</b> → rozpad česko‑uherské personální unie</dd>
+<dt>Volba</dt><dd>zvolen <b>zemským sněmem v Praze</b>; vedlejší země Koruny české ho přijaly na základě <mark>dědických práv Anny Jagellonské</mark> (manželka, 15 dětí, dcera Vladislava Jagellonského) – pro ni postavil <b>Letohrádek Belveder</b></dd>
+<dt>Volební kapitulace</dt><dd><b>nedodržena</b>: slíbil dodržovat kompaktáta, respektovat svobodu stavů a sídlit v Praze – sídlil ale ve <b>Vídni</b></dd>
+<dt>Vláda</dt><dd>mnohonárodnostní <b>podunajská monarchie</b>; jednotný stát se silnou ústřední mocí: dvorské úřady ve Vídni, omezení privilegií měst, vysoké daně; podpora katolictví, pronásledování Jednoty bratrské</dd>
+<dt>Opozice</dt><dd>města, utrakvisté, čeští bratři, luteráni · v Německu <b>šmalkaldská válka</b> proti císaři</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1546</span><div><h3>Stavovský odboj 1546–1547</h3></div></header>
+<dl>
+<dt>Co</dt><dd>povstání českých stavů proti Ferdinandovi</dd>
+<dt>Příčina</dt><dd>Ferdinand chtěl posílit svou moc a omezit práva stavů</dd>
+<dt>Výsledek</dt><dd>povstání potlačil → <b>porážka stavů a posílení moci panovníka</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">1556</span><div><h3>Jezuité v Čechách</h3></div></header>
+<dl>
+<dt>1556</dt><dd>přicházejí do Čech, sídlo <b>Klementinum</b></dd>
+<dt>1636</dt><dd>jezuité v <b>Klatovech</b>, zakládají jezuitské gymnázium</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1564</span><div><h3>Maxmilián II.</h3><p>1564–1576</p></div></header>
+<dl>
+<dt>Vláda</dt><dd>slabší panovník → moc posiluje <b>šlechta</b></dd>
+<dt>Česká konfese</dt><dd>válka s Turky → svolán sněm → <mark>1575 Česká konfese</mark>: společné vyznání víry, náboženská svoboda, schválena <b>jen ústně</b>, nikdy ji nepodepsal; syn Rudolf přijat za českého krále</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1576</span><div><h3>Rudolf II.</h3><p>1576–1611</p></div></header>
+<dl>
+<dt>Praha</dt><dd>sídlo v <b>Praze</b> – centrum habsburské monarchie, základna protireformace; renesance a manýrismus</dd>
+<dt>Soukromí</dt><dd>nebyl ženatý, měl nemanželského syna; podporoval židovstvo (Židovská Praha)</dd>
+<dt>Dvůr</dt><dd>zval do Prahy učence, umělce a alchymisty: <b>Johannes Kepler, Tycho Brahe, Giuseppe Arcimboldo</b> · Golem – oživlá socha rabiho Löwa · <b>Jan Jesenius</b> provedl 1. pitvu</dd>
+<dt>Spory</dt><dd>s bratrem <b>Matyášem</b> (Libeňský mír)</dd>
+<dt>1609</dt><dd><mark>Rudolfův majestát</mark> – náboženská svoboda; Rudolf ho musel podepsat, rodině se to nelíbilo</dd>
+<dt>1611</dt><dd>pozval <b>pasovské žoldnéře</b>, začali tu masakrovat; zastavil je Matyáš, Rudolfa donutil odstoupit a nastoupil na trůn</dd>
+</dl></article>
+</div>
+
+<!-- 6 TŘICETILETÁ VÁLKA -->
+<div class="part c6" id="p6">
+<div class="ghead"><h2>Třicetiletá válka</h2><p>1618–1648 · stavovské povstání a válka v Evropě</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Začala <mark>23. 5. 1618</mark> 2. pražskou defenestrací, konec <mark>1648 vestfálský mír</mark>.</li>
+ <li>Příčiny: <b>náboženské</b> (katolíci × protestanti) a <b>boj o ovládnutí Evropy</b>. Poslední válka s náboženským podtextem.</li>
+ <li>5 fází: <b>česká, falcká, dánská, švédská, švédsko‑francouzská</b>.</li>
+</ul></div>
+<article class="el"><header><span class="yr">1618</span><div><h3>České stavovské povstání</h3><p>za Matyáše Habsburského</p></div></header>
+<dl>
+<dt>Matyáš</dt><dd>vládne z Vídně, zavírá protestantské kostely, porušuje <b>Majestát</b>, podporuje katolíky; místodržící <b>Vilém Slavata a Jaroslav Bořita z Martinic</b></dd>
+<dt>21.–22. 5. 1618</dt><dd>sjezd nekatolických stavů v <b>Karolinu</b> – hájili náboženská práva, kritizovali porušení Rudolfova majestátu; císař sjezd zakázal</dd>
+<dt>23. 5. 1618</dt><dd><mark>2. pražská defenestrace</mark> na Pražském hradě – z oken vyhozeni <b>Slavata, Bořita a písař Fabricius</b> → začátek třicetileté války</dd>
+<dt>Vláda stavů</dt><dd>zvolena <b>30členná rada</b>; v čele vojska <b>Jindřich Matyáš Thurn</b></dd>
+<dt>Strany</dt><dd><b>Unie</b> = protestanté (Thurn) × <b>Liga</b> = katolíci (podle sešitu Albrecht z Valdštejna)</dd>
+<dt>1619</dt><dd>umírá Matyáš, nastoupit má <b>Ferdinand II. Štýrský</b> – Češi ho odmítli a zvolili <mark>Fridricha Falckého</mark> („zimní král“)</dd>
+<dt>8. 11. 1620</dt><dd><mark>bitva na Bílé hoře</mark> – vítězství katolíků</dd>
+<dt>Důsledky</dt><dd>na český trůn nastupují Habsburkové · <b>1621 poprava 27 představitelů odboje</b> · rekatolizace · němčina zrovnoprávněna s češtinou · emigrace</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1618</span><div><h3>Fáze války</h3></div></header>
+<dl>
+<dt>1. česká</dt><dd>1618–1620</dd>
+<dt>2. falcká</dt><dd>1621–1623</dd>
+<dt>3. dánská</dt><dd>1625–1629</dd>
+<dt>4. švédská</dt><dd>1630–1635</dd>
+<dt>5. švédsko‑francouzská</dt><dd>1635–1648</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1625</span><div><h3>Dánská válka</h3><p>1625–1629</p></div></header>
+<dl>
+<dt>Velitel</dt><dd><b>Kristián IV.</b> (dánsko‑norský král)</dd>
+<dt>Haagská koalice</dt><dd>Anglie, Dánsko, Nizozemí, severní Německo</dd>
+<dt>Konec</dt><dd>koalici porazilo císařské vojsko <b>Albrechta z Valdštejna</b>; Valdštejn ovládl severní Německo, byl pomluven u císaře, <b>sesazen a propuštěn</b></dd>
+</dl></article>
+<article class="el"><header><span class="yr">1630</span><div><h3>Švédská válka</h3><p>1630–1635</p></div></header>
+<dl>
+<dt>Švédsko</dt><dd>do války vstoupil <b>Gustav II. Adolf</b> (obava z mocenského růstu Habsburků); Švédy finančně podporovala <b>Francie</b>; spojení švédského a saského vojska</dd>
+<dt>1631</dt><dd>vpád saské armády do Čech – návrat exulantů, zpětný zábor majetků · Bavorsko obsazeno Švédy</dd>
+<dt>Valdštejn</dt><dd>znovu jmenován velitelem císařského vojska</dd>
+<dt>1632</dt><dd><mark>bitva u Lützenu</mark> – Gustav II. Adolf zabit</dd>
+<dt>1634</dt><dd>protestanté z Čech jednají s Valdštejnem o míru → <mark>Valdštejn zavražděn v Chebu</mark></dd>
+<dt>1635</dt><dd>Sasko uzavírá mír, Švédové vytlačeni</dd>
+</dl></article>
+<article class="el"><header><span class="yr">1648</span><div><h3>Švédsko‑francouzská válka a mír</h3><p>1635–1648</p></div></header>
+<dl>
+<dt>Válka</dt><dd>Francie vstupuje na stranu Švédska a Nizozemí → porážka španělského vojska na souši i na moři; švédské úspěchy; velké ztráty civilistů; <b>Prahu obsadili Švédové</b></dd>
+<dt>Jednání</dt><dd>o míru v <b>Osnabrücku a Münsteru</b></dd>
+<dt>Vestfálský mír</dt><dd><mark>1648</mark> – potvrdil mocenské postavení <b>Francie a Švédska</b></dd>
+<dt>Zisky</dt><dd><ul>
+ <li>Francie – <b>Alsasko, Porýní</b></li>
+ <li>Švédsko – řídí obchod v severním Německu</li>
+ <li>Sasko – <b>obě Lužice</b></li>
+ <li>Nizozemsko – potvrzena nezávislost · Švýcarsko – samostatnost</li></ul></dd>
+<dt>Ztráty</dt><dd>Španělsko – <b>Portugalské království</b></dd>
+<dt>Výsledek</dt><dd>nebylo jednoznačné vítězství; Habsburkové upevnili moc ve střední Evropě; severské země ovládly obchod u Baltu; Evropa zničená – úbytek obyvatel, šíření nemocí</dd>
+</dl></article>
+</div>
+
+<div class="next" id="vpNav"></div>
+</section>
+
+<!-- ============ LETOPOČTY ============ -->
+<section class="view" id="v-letopocty">
+<h2>Letopočty</h2>
+<p class="lead">Zapni zakrytí, řekni si rok nahlas a klepnutím na šedé pole ho zkontroluj.</p>
+<div class="chips"><button type="button" class="chip" id="hideYears" aria-pressed="false">Zakrýt roky</button></div>
+<div id="years"></div>
+</section>
+
+<!-- ============ BÁSNIČKY ============ -->
+<section class="view" id="v-basnicky">
+<h2>Básničky a oslí můstky</h2>
+<p class="lead">Čím hloupější věta, tím líp drží. Řekni ji nahlas a hned k ní, co znamená.</p>
+<div id="mns"></div>
+</section>
+
+<!-- ============ KARTIČKY ============ -->
+<section class="view" id="v-karticky">
+<h2>Kartičky</h2>
+<p class="lead">Klepni na kartičku a otoč ji. Co umíš, zmizí. Co neumíš, vrátí se za tři kartičky znovu.</p>
+<div class="chips" id="fcg"></div>
+<div id="fc"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="view" id="v-test">
+<h2>Test</h2>
+<p class="lead">Vyber kapitolu a počet otázek. Po každé odpovědi uvidíš vysvětlení, na konci známku a přehled chyb.</p>
+<div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ============ TAHÁK ============ -->
+<section class="view" id="v-tahak">
+<h2>Tahák na jednu obrazovku</h2>
+<p class="lead">Udělej si snímek obrazovky a dej ho na zamykací obrazovku. Při každém pohledu na telefon se kousek zopakuje.</p>
+<div class="sheet">
+ <div class="sh-t">Renesance → třicetiletá válka</div>
+ <div class="sh c1"><b>Renesance a humanismus</b>
+  <p>znovuzrození antiky · Florencie, Medicejové · humanismus = člověk</p>
+  <p>Leonardo: Mona Lisa · Michelangelo: David, Sixtina · Rafael: Sixtinská madona</p>
+  <p>Brunelleschi dóm · Dürer, Bosch · Hvězda, Belveder, Telč</p>
+  <p>Koperník, Galilei, Kepler · Machiavelli Vladař · <mark>1450 Gutenberg</mark></p></div>
+ <div class="sh c2"><b>Zámořské objevy 1415–1533</b>
+  <p>1453 Cařihrad · karavela, kompas · <mark>1492 Kolumbus</mark></p>
+  <p>Magalhães 1519–22 · Diaz mys D. naděje · da Gama Indie</p>
+  <p>Cortés → Aztékové · Pizarro → Inkové (kipu) · faktorie</p></div>
+ <div class="sh c3"><b>Reformace</b>
+  <p><mark>1517 Luther 95 tezí</mark> · Müntzer – selská válka 1524–26</p>
+  <p>Zwingli Curych · Kalvín Ženeva, predestinace</p>
+  <p>1540 jezuité (Loyola) · 1545 tridentský koncil</p></div>
+ <div class="sh c4"><b>Španělsko</b>
+  <p>Karel V. · Filip II. 1556–98, El Escorial · 1571 Lepanto</p>
+  <p>1580 Portugalsko · <mark>1588 Armada</mark> · Alba, V. Oranžský, gézové · 1579 Utrecht</p></div>
+ <div class="sh c5"><b>Habsburkové</b>
+  <p><mark>1526 Moháč</mark> → Ferdinand I. · 1546–47 odboj · 1556 jezuité</p>
+  <p>Maxmilián II. 1575 Č. konfese · Rudolf II. Praha, <mark>1609 majestát</mark>, 1611 pasovští</p></div>
+ <div class="sh c6"><b>Třicetiletá válka 1618–1648</b>
+  <p><mark>23. 5. 1618</mark> defenestrace · <mark>8. 11. 1620</mark> Bílá hora · 1621 poprava 27</p>
+  <p>Č–F–D–Š–ŠF · Kristián IV. · Gustav Adolf † 1632 Lützen</p>
+  <p>Valdštejn † 1634 Cheb · <mark>1648 vestfálský mír</mark></p></div>
+</div>
+</section>
+
+<!-- ============ POZNÁMKY ============ -->
+<section class="view" id="v-poznamky">
+<h2>Moje poznámky</h2>
+<p class="lead">Piš si sem, co ti nejde nebo co říkal učitel navíc. Ukládá se to samo.</p>
+<div class="note-g"><label for="dn0">Obecně (co bude v testu)</label><textarea id="dn0" data-n="0"></textarea></div>
+<div class="note-g c1"><label for="dn1">Renesance a humanismus</label><textarea id="dn1" data-n="1"></textarea></div>
+<div class="note-g c2"><label for="dn2">Zámořské objevy</label><textarea id="dn2" data-n="2"></textarea></div>
+<div class="note-g c3"><label for="dn3">Reformace</label><textarea id="dn3" data-n="3"></textarea></div>
+<div class="note-g c4"><label for="dn4">Španělsko</label><textarea id="dn4" data-n="4"></textarea></div>
+<div class="note-g c5"><label for="dn5">Habsburkové</label><textarea id="dn5" data-n="5"></textarea></div>
+<div class="note-g c6"><label for="dn6">Třicetiletá válka</label><textarea id="dn6" data-n="6"></textarea></div>
+<p class="saved" id="savedTxt" aria-live="polite"></p>
+<p class="note">Záloha všeho je na úvodní stránce aplikace dole.</p>
+</section>
+
+<p class="note">Zpracováno z poznámek v sešitě „D druhák“.</p>
+</main>
+
+<script>
+{
+const TH=['Vše','Renesance','Objevy','Reformace','Španělsko','Habsburkové','Třicetiletá válka'];
+const TR=['','14.–16. st.','1415–1533','od 1517','16. st.','1526–1618','1618–1648'];
+const TL=['','Renesance a humanismus','Zámořské objevy','Reformace a protireformace','Španělsko v 16. století','Habsburkové na českém trůně','Třicetiletá válka'];
+
+// ---------- úložiště ----------
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- časová osa ----------
+document.getElementById('axis').innerHTML=[1,2,3,4,5,6].map(g=>`<button type="button" class="ax c${g}" data-go="vypisky" data-vp="${g}"><b>${TR[g]}</b><span>${TL[g]}</span><i>→</i></button>`).join('');
+
+// ---------- výpisky ----------
+let part=1;
+const vpChips=document.getElementById('vpChips'),vpNav=document.getElementById('vpNav');
+function showPart(g){part=g;
+ vpChips.innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" class="chip c${i}" data-vp="${i}" aria-pressed="${i===g}">${TH[i]}</button>`).join('');
+ for(let i=1;i<=6;i++)document.getElementById('p'+i).classList.toggle('on',i===g);
+ vpNav.innerHTML=(g>1?`<button type="button" class="btn ghost" data-vp="${g-1}" data-go="vypisky">← ${TH[g-1]}</button>`:'<span></span>')
+  +`<button type="button" class="btn col c${g}" data-go="karticky" data-fg="${g}">Kartičky</button>`
+  +(g<6?`<button type="button" class="btn col c${g+1}" data-vp="${g+1}" data-go="vypisky">${TH[g+1]} →</button>`:`<button type="button" class="btn" data-go="test" data-tg="0">Test →</button>`);
+}
+showPart(1);
+
+// ---------- letopočty ----------
+const LET=[
+[1,'1450','Gutenberg vynalezl knihtisk'],
+[2,'1415–1533','období zámořských objevů'],
+[2,'1453','Turci dobyli Cařihrad'],
+[2,'1492','Kolumbus doplul do Ameriky'],
+[2,'1519–1522','Magalhãesova cesta kolem světa'],
+[3,'1517','Luther vystoupil s 95 tezemi'],
+[3,'1524–1526','německá selská válka (Müntzer)'],
+[3,'1540','založeno Tovaryšstvo Ježíšovo (jezuité)'],
+[3,'1545','tridentský koncil'],
+[4,'1516–1556','Karel V. španělským králem'],
+[4,'1556–1598','vláda Filipa II.'],
+[4,'1571','bitva u Lepanta'],
+[4,'1579','Utrechtská unie'],
+[4,'1580','Španělsko připojilo Portugalsko'],
+[4,'1581','spojené nizozemské provincie'],
+[4,'1588','porážka španělské Armady v La Manche'],
+[5,'1526','bitva u Moháče'],
+[5,'1526–1918','Habsburkové na českém trůně'],
+[5,'1526–1618','doba předbělohorská'],
+[5,'1526–1564','vláda Ferdinanda I.'],
+[5,'1546–1547','stavovský odboj proti Ferdinandovi'],
+[5,'1556','jezuité přicházejí do Čech'],
+[5,'1564–1576','vláda Maxmiliána II.'],
+[5,'1575','Česká konfese'],
+[5,'1576–1611','vláda Rudolfa II.'],
+[5,'1609','Rudolfův majestát'],
+[5,'1611','vpád pasovských žoldnéřů'],
+[5,'1636','jezuité v Klatovech'],
+[6,'21.–22. 5. 1618','sjezd nekatolických stavů v Karolinu'],
+[6,'23. 5. 1618','2. pražská defenestrace'],
+[6,'1618–1648','třicetiletá válka'],
+[6,'1618–1620','česká fáze války'],
+[6,'1619','umírá Matyáš, zvolen Fridrich Falcký'],
+[6,'8. 11. 1620','bitva na Bílé hoře'],
+[6,'1621','poprava 27 představitelů odboje'],
+[6,'1621–1623','falcká fáze války'],
+[6,'1625–1629','dánská fáze války'],
+[6,'1630–1635','švédská fáze války'],
+[6,'1631','vpád saské armády do Čech'],
+[6,'1632','bitva u Lützenu, padl Gustav II. Adolf'],
+[6,'1634','Valdštejn zavražděn v Chebu'],
+[6,'1635–1648','švédsko-francouzská fáze války'],
+[6,'1648','vestfálský mír']];
+const yearsEl=document.getElementById('years'),hideY=document.getElementById('hideYears');
+yearsEl.innerHTML=[1,2,3,4,5,6].map(g=>`<div class="lg c${g}"><h3>${TL[g]}</h3>${LET.filter(l=>l[0]===g).map(l=>`<div class="lr"><span>${l[2]}</span><b class="prod">${l[1]}</b></div>`).join('')}</div>`).join('');
+hideY.addEventListener('click',()=>{const on=hideY.getAttribute('aria-pressed')!=='true';hideY.setAttribute('aria-pressed',on);yearsEl.classList.toggle('hide',on);yearsEl.querySelectorAll('.prod').forEach(p=>p.classList.remove('show'))});
+yearsEl.addEventListener('click',ev=>{const p=ev.target.closest('.prod');if(p&&yearsEl.classList.contains('hide'))p.classList.toggle('show')});
+
+// ---------- básničky ----------
+const MN=[
+[6,'Fáze třicetileté války','<u>Č</u>eští <u>F</u>anoušci <u>D</u>ávají <u>Š</u>védům <u>Š</u>ampaňské <u>F</u>rancouzské','česká · falcká · dánská · švédská · švédsko-francouzská'],
+[6,'Roky fází','Česká 18–20, falcká 21–23, dánská 25–29, švédská 30–35, francouzská až do konce 48','jako tabulka zápasů: každá fáze má svůj „hrací čas“'],
+[6,'Defenestrace','Dvacátého třetího května – okna dokořán, tři páni letí ven: Slavata, Martinic, Fabricius','23. 5. 1618 = start třicetileté války'],
+[6,'Bílá hora','Osmička jako dvě kola, jedenáctka jako dvě lyže, šestnáct-dvacet – a byl konec','8. 11. 1620'],
+[6,'Valdštejn','Trenér, kterého vyhodili, vzali zpátky – a v Chebu ’34 to skončilo','sesazen po dánské válce, znovu velitel, 1634 zavražděn v Chebu'],
+[6,'Vestfálský mír','Šestnáct-čtyřicet-osm: konec zápasu, podpisy v <u>O</u>snabrücku a <u>M</u>ünsteru – „ÓM, mír!“','1648'],
+[5,'Štafeta Habsburků','Ferdinand <b>26–64</b>, Maxmilián <b>64–76</b>, Rudolf <b>76–1611</b> – kde jeden doběhne, druhý přebírá kolík','Ferdinand I. → Maxmilián II. → Rudolf II. → Matyáš'],
+[5,'Moháč','Patnáct-dvacet-šest: Ludvík padl u Moháče, Habsburk sedá na trůn – a sedí tam až do 1918','1526–1918'],
+[5,'Rudolfův majestát','Rudolf podepsal, protože musel – <b>1609</b>, devítka jako otočená šestka: víra se otočila ke svobodě','náboženská svoboda'],
+[2,'Kolumbus','V čtrnáct set devadesát dva Kolumbus moře přeplouvá – Pinta, Niña, Santa María','1492 · myslel, že je v Indii'],
+[2,'Kdo dobyl koho','<u>C</u>ortés – <u>A</u>ztékové (C a A jako Cesta do Ameriky) · <u>P</u>izarro – <u>P</u>eru (Inkové)','dvakrát P = Pizarro, Peru'],
+[2,'Portugalci kolem Afriky','<u>D</u>iaz <u>D</u>obrou naději, <u>G</u>ama do Indie dojel jako první v cíli','mys Dobré naděje · Indie'],
+[3,'Kdo kde','Luther – Německo · <u>Z</u>wingli – <u>Z</u>ürich (Curych) · <u>K</u>alvín – Ženeva','Zwingli i Zürich začínají na Z'],
+[3,'Predestinace','Kalvín má osud v kalendáři – výsledek je dán předem jako u zápasu, který už se odehrál','víra v předurčení'],
+[3,'Luther 1517','Patnáct-sedmnáct: devadesát pět tezí, papežská bula šla do ohně','1517'],
+[4,'Armada','1588 – tři osmičky jako vlny v La Manche, ve kterých Armada prohrála','první velká porážka Španělska'],
+[4,'Nizozemí','Vilém Oranžský = oranžové dresy Nizozemců · gézové = partyzáni z lesa i z moře','1579 Utrechtská unie: sever se odtrhl'],
+[1,'Tři hvězdy renesance','<u>L</u>eonardo <u>L</u>isa · <u>M</u>ichelangelo <u>M</u>ojžíš (a David) · <u>R</u>afael madona v D<u>r</u>ážďanech','první písmena sedí']];
+document.getElementById('mns').innerHTML=MN.map(m=>`<div class="mn c${m[0]}"><span>${m[1]}</span><b>${m[2]}</b><i>${m[3]}</i></div>`).join('');
+
+// ---------- otázky ----------
+const Q=[
+[1,'Co znamená slovo renesance?','znovuzrození',['obnova církve','nový svět','osvícení'],'Renesance = znovuzrození antiky.'],
+[1,'K čemu se renesance vrací?','k antice',['ke gotice','k románskému slohu','k baroku'],'Návrat k antice, světské náměty, odklon od církevních témat.'],
+[1,'Které město bylo centrem renesančního malířství a sochařství?','Florencie',['Řím','Benátky','Praha'],'Ve Florencii vládli Medicejové.'],
+[1,'Který rod vládl ve Florencii?','Medicejové',['Habsburkové','Jagellonci','Lucemburkové'],'Florencie byla jedním z italských městských států.'],
+[1,'Kdo namaloval Monu Lisu?','Leonardo da Vinci',['Michelangelo Buonarroti','Rafael Santi','Albrecht Dürer'],'Leonardo také namaloval Poslední večeři a Dámu s hranostajem.'],
+[1,'Kdo vytvořil sochy David a Mojžíš?','Michelangelo Buonarroti',['Leonardo da Vinci','Rafael Santi','Filippo Brunelleschi'],'Michelangelo také vyzdobil Sixtinskou kapli.'],
+[1,'Kdo namaloval Sixtinskou madonu (je v Drážďanech)?','Rafael Santi',['Michelangelo Buonarroti','Leonardo da Vinci','Hieronymus Bosch'],'Pozor: Sixtinskou kapli vyzdobil Michelangelo, Sixtinskou madonu namaloval Rafael.'],
+[1,'Kdo postavil Florentský dóm?','Filippo Brunelleschi',['Leonardo da Vinci','Michelangelo Buonarroti','Rafael Santi'],'Brunelleschi je architekt rané renesance.'],
+[1,'Co je sgrafito?','výzdoba fasád',['druh fresky v kostele','sochařská technika','typ kupole'],'Sgrafita najdeš na renesančních domech a zámcích.'],
+[1,'Co je typické pro renesanční architekturu v Itálii?','velká okna, arkády a kopule',['lomené oblouky a vitráže','malá okna a tlusté zdi','cibulové věže'],'Mimo Itálii byla spíš malá okna a zdobené štíty.'],
+[1,'Albrecht Dürer byl:','německý malíř (portréty, dřevořezy)',['holandský malíř','italský architekt','český astronom'],'Působil v Norimberku a v Benátkách.'],
+[1,'Kdo namaloval Zahradu pozemských rozkoší?','Hieronymus Bosch',['Albrecht Dürer','Rafael Santi','Leonardo da Vinci'],'Holandský malíř, také Poslední soud.'],
+[1,'Co stojí v centru humanismu?','člověk',['Bůh','církev','panovník'],'Humanismus rozvíjí přírodní vědy a vědecké poznání.'],
+[1,'Kdo napsal knihu Vladař?','Niccolò Machiavelli',['Galileo Galilei','Giordano Bruno','Jan Kalvín'],'Rady vladaři, jak dosáhnout cíle.'],
+[1,'Kdy Gutenberg vynalezl knihtisk?','1450',['1492','1517','1348'],'Knihtisk rychle šířil nové myšlenky.'],
+[1,'Která stavba v Praze je renesanční?','Letohrádek královny Anny (Belveder)',['Svatovítská katedrála','Karlův most','Týnský chrám'],'Renesanční je i Letohrádek Hvězda.'],
+[1,'Kdo patří mezi renesanční astronomy?','Mikuláš Koperník',['Martin Luther','Hernán Cortés','Ignác z Loyoly'],'Dále Giordano Bruno, Galileo Galilei a Johannes Kepler.'],
+[1,'Kde najdeš renesanční náměstí?','Telč, Domažlice, Jičín',['Ostrava, Zlín, Kladno','Most, Havířov, Karviná','Sokolov, Kladno, Most'],'Tato tři města jsou v sešitě.'],
+
+[2,'Proč Evropané hledali novou cestu do Asie?','Turci ovládli Blízký východ a omezili obchod',['v Evropě byl hladomor','chtěli najít nové lodě','Asie zakázala obchod s Evropou'],'1453 Turci dobyli Cařihrad.'],
+[2,'Kdy Turci dobyli Cařihrad?','1453',['1492','1415','1526'],'Tím se omezil obchod s Asií.'],
+[2,'Která loď umožnila zámořské plavby?','karavela (trojstěžník)',['galéra','parník','vor'],'Lepší lodě byly jedním z předpokladů objevů.'],
+[2,'Co zlepšilo navigaci?','kompas a astronomické tabulky',['parní stroj','radar','knihtisk'],'Pomohl i názor, že Země je kulatá.'],
+[2,'Kdo podporoval Kolumbovu plavbu?','Isabela Kastilská a Ferdinand Aragonský',['Karel V.','Jindřich Mořeplavec','Filip II.'],'Kolumbus plul pro Španělsko.'],
+[2,'Kdy Kolumbus doplul do Ameriky?','1492',['1453','1498','1519'],'Myslel si, že doplul do Indie.'],
+[2,'Jak se jmenovaly Kolumbovy lodě?','Pinta, Niña, Santa María',['Victoria, Trinidad, Pinta','Armada, Niña, Lisboa','Santa Ana, Victoria, Niña'],'Při dalších třech plavbách objevil Kubu, Haiti a San Salvador.'],
+[2,'Kam si Kolumbus myslel, že doplul?','do Indie',['do Číny','do Afriky','do Austrálie'],'Proto se domorodcům říkalo Indiáni.'],
+[2,'Kdo podnikl cestu kolem světa v letech 1519–1522?','Fernão de Magalhães',['Vasco da Gama','Kryštof Kolumbus','Bartolomeu Diaz'],'Plavba kolem světa potvrdila, že Země je kulatá.'],
+[2,'Kdo doplul k mysu Dobré naděje?','Bartolomeu Diaz',['Vasco da Gama','Fernão de Magalhães','Kryštof Kolumbus'],'Portugalská expanze kolem Afriky.'],
+[2,'Kdo doplul kolem Afriky do Indie?','Vasco da Gama',['Bartolomeu Diaz','Amerigo Vespucci','Kryštof Kolumbus'],'Portugalci pak zakládali obchodní stanice.'],
+[2,'Kdo byl Jindřich Mořeplavec?','portugalský princ',['španělský král','italský malíř','dobyvatel Mexika'],'Podporoval portugalské plavby.'],
+[2,'Co jsou faktorie?','obchodní stanice',['pevnosti v Evropě','lodě s děly','továrny'],'Zakládali je hlavně Portugalci.'],
+[2,'Kdo dobyl říši Aztéků v Mexiku?','Hernán Cortés',['Francisco Pizarro','Diego Almagro','Vasco da Gama'],'Aztékové ho považovali za „bílého boha“.'],
+[2,'Kdo dobyl říši Inků v Peru?','Francisco Pizarro a Diego Almagro',['Hernán Cortés','Kolumbus a Vespucci','Diaz a da Gama'],'Centrem Inků bylo Cuzco.'],
+[2,'Co je kipu?','uzlové písmo Inků',['aztécký chrám','plodina z Ameriky','španělská loď'],'Inkové měli i zavodňování a terasovitá pole.'],
+[2,'Které plodiny přišly z Ameriky do Evropy?','brambory a rajčata',['pšenice a žito','rýže a čaj','oves a ječmen'],'Migrace plodin i chorob je důsledek objevů.'],
+[2,'Kam se po objevech přesunula obchodní střediska?','ze Středomoří na pobřeží Atlantiku',['z Atlantiku do Středomoří','do Asie','do vnitrozemí Evropy'],'Obchod s koloniemi šel přes Atlantik.'],
+[2,'Co patří mezi důsledky objevů?','inflace v Evropě',['konec obchodu','zánik Španělska','návrat k antice'],'Dále rozvoj obchodu a vzdělanosti, migrace plodin a chorob.'],
+
+[3,'Kdy Luther vystoupil s 95 tezemi?','1517',['1492','1540','1415'],'Tím začala reformace.'],
+[3,'Co Luther udělal s papežskou bulou?','spálil ji',['podepsal ji','přeložil ji do němčiny','poslal ji císaři'],'Byl označen za kacíře.'],
+[3,'Co je podle Luthera základem víry?','Bible a osobní víra',['papež a koncil','odpustky','zpověď u kněze'],'Odmítal autoritu papeže a koncilu.'],
+[3,'Co Luther odmítal?','celibát, zpověď a církevní majetek',['Bibli','kázání v národním jazyce','přijímání podobojí'],'Přijímání podobojí a kázání v národním jazyce naopak zavedl.'],
+[3,'Kdo stál v čele německé selské války?','Tomáš Müntzer',['Martin Luther','Ulrich Zwingli','Jan Kalvín'],'Válka 1524–1526 skončila porážkou a Müntzerovou popravou.'],
+[3,'Kde v Praze kázal Müntzer?','v Betlémské kapli',['v Týnském chrámu','v katedrále sv. Víta','v Klementinu'],'Byl Lutherův žák.'],
+[3,'Centrem Zwingliho reformace byl:','Curych',['Ženeva','Vídeň','Praha'],'Zwingli zemřel v bojích za sjednocení švýcarských kantonů.'],
+[3,'Centrem Kalvínovy reformace byla:','Ženeva',['Curych','Řím','Paříž'],'Kalvín založil reformovanou církev.'],
+[3,'Co je predestinace?','víra, že osud je dán předem',['víra v převtělení','zákaz obrazů v kostele','kázání v národním jazyce'],'Předurčení učil Jan Kalvín.'],
+[3,'Kde je podle Kalvína smysl života?','v práci a podnikání',['v modlitbě a půstu','v zábavě','ve válce za víru'],'Kalvín zakazoval veselé veřejné zábavy.'],
+[3,'Která země je podle sešitu luteránská?','Švédsko',['Anglie','Skotsko','Nizozemí'],'Luteránství: Německo, Švédsko, Dánsko, Island, Polsko, Uhersko, Sedmihradsko.'],
+[3,'Která země je podle sešitu kalvínská?','Skotsko',['Dánsko','Island','Švédsko'],'Kalvinismus: Švýcarsko, Anglie, Francie, Nizozemí, Skotsko.'],
+[3,'Na čem stavěli staroutrakvisté?','na kompaktátech (husité)',['na luterství','na kalvinismu','na selské válce'],'Novoutrakvisté vycházeli z luterství.'],
+[3,'Čím byla později ovlivněna Jednota bratrská?','kalvinismem',['luterstvím','katolictvím','islámem'],'Novokřtěnci navazovali na selskou válku.'],
+[3,'Jaký byl cíl protireformace?','zastavit reformaci a obnovit moc katolické církve',['sjednotit protestanty','zrušit papežství','zavést kázání v češtině'],'Hlavní nástroje: jezuité a tridentský koncil.'],
+[3,'Kdy bylo založeno Tovaryšstvo Ježíšovo (jezuité)?','1540',['1517','1556','1648'],'Do Čech přišli jezuité 1556.'],
+[3,'Kdo založil jezuity?','Ignác z Loyoly',['Martin Luther','Jan Kalvín','Filip II.'],'Jezuité učili, kázali, zpovídali a vedli školy.'],
+[3,'Co rozhodl tridentský koncil (1545)?','omezil svatokupectví a potvrdil celibát',['zrušil celibát','povolil přijímání podobojí','uznal Luthera'],'Byl to hlavní koncil protireformace.'],
+
+[4,'Na které dvě větve se rozdělili Habsburkové?','španělskou a rakouskou',['českou a uherskou','francouzskou a anglickou','severní a jižní'],'Španělská: Filip II., rakouská: Ferdinand I.'],
+[4,'Karel V. Habsburský byl:','španělský král a císař Svaté říše římské',['portugalský král','vévoda z Alby','papež'],'Španělským králem byl 1516–1556.'],
+[4,'Kdy vládl Filip II.?','1556–1598',['1516–1556','1526–1564','1576–1611'],'Byl králem španělským a portugalským.'],
+[4,'Proč bylo Španělsko velmocí?','zlato a stříbro z Ameriky („zlatý věk“)',['mělo nejvíc obyvatel','vyhrálo třicetiletou válku','ovládlo Indii'],'Dále vítězství u Lepanta a připojení Portugalska.'],
+[4,'Proti komu bojovalo Španělsko u Lepanta 1571?','proti Turkům',['proti Anglii','proti Francii','proti Nizozemí'],'Boje s Tureckem.'],
+[4,'Kdy Španělsko připojilo Portugalsko?','1580',['1571','1588','1648'],'Filip II. se stal i portugalským králem.'],
+[4,'Co se stalo roku 1588?','Anglie porazila španělskou Armadu v La Manche',['Španělsko dobylo Anglii','vznikla Utrechtská unie','zemřel Filip II.'],'První velký vojenský neúspěch Španělska.'],
+[4,'Co je El Escorial?','renesanční sídlo u Madridu, kde je pohřben Filip II.',['španělská flotila','bitva s Turky','nizozemská provincie'],'Filip II. tam sídlil.'],
+[4,'Kolik provincií mělo Nizozemí?','17',['7','12','30'],'Bohaté – řemesla, zemědělství, zámořský obchod.'],
+[4,'Kdo zaváděl v Nizozemí teror?','vévoda z Alby',['Vilém Oranžský','Karel V.','Egmont'],'Byl místodržícím Filipa II.'],
+[4,'Které předáky dal vévoda z Alby popravit?','Egmonta a Hoorna',['Viléma Oranžského','Slavatu a Martinice','Luthera a Zwingliho'],'Popravy vyvolaly odpor.'],
+[4,'Kdo stál v čele nizozemské revoluce?','Vilém Oranžský',['vévoda z Alby','Filip II.','Kristián IV.'],'Šlechtic, bojoval proti Španělům.'],
+[4,'Kdo byli gézové?','partyzáni lesní a mořští',['španělští vojáci','jezuité','obchodníci'],'Partyzánský typ boje proti Španělům.'],
+[4,'Co znamenala Utrechtská unie 1579?','sever Nizozemí vyhlásil samostatnost',['jih se spojil s Francií','Španělsko získalo Nizozemí','konec třicetileté války'],'1581 pak vznikly spojené nizozemské provincie.'],
+[4,'Co se stalo s jihem Nizozemí?','zůstal součástí habsburské monarchie',['připojil se k severu','získala ho Anglie','stal se republikou'],'Katolická šlechta se spojila se Španěly.'],
+
+[5,'Kdy proběhla bitva u Moháče?','1526',['1453','1546','1620'],'Zemřel v ní Ludvík Jagellonský.'],
+[5,'Kdo zemřel v bitvě u Moháče?','Ludvík Jagellonský',['Vladislav Jagellonský','Ferdinand I.','Matyáš'],'Rozpadla se česko-uherská personální unie.'],
+[5,'Jak dlouho vládli Habsburkové v českých zemích?','1526–1918',['1526–1618','1618–1648','1526–1620'],'1526–1618 je jen doba předbělohorská.'],
+[5,'Jak se nazývá období 1526–1618?','doba předbělohorská',['doba pobělohorská','doba husitská','doba jagellonská'],'Končí stavovským povstáním a Bílou horou.'],
+[5,'Kdo zvolil Ferdinanda I. českým králem?','zemský sněm v Praze',['papež','císař','uherský sněm'],'Vedlejší země ho přijaly podle dědických práv Anny Jagellonské.'],
+[5,'Na základě čeho přijaly Ferdinanda vedlejší země Koruny české?','dědických práv jeho manželky Anny Jagellonské',['rozhodnutí papeže','vítězství u Moháče','volební kapitulace'],'Anna měla s Ferdinandem 15 dětí.'],
+[5,'Co nechal Ferdinand I. postavit pro Annu?','Letohrádek královny Anny (Belveder)',['Klementinum','Letohrádek Hvězda','El Escorial'],'Renesanční letohrádek v Praze.'],
+[5,'Co slíbil Ferdinand ve volební kapitulaci?','dodržovat kompaktáta, svobody stavů a sídlit v Praze',['vést válku s Turky','zrušit kompaktáta','povolat jezuity'],'Kapitulaci nedodržel.'],
+[5,'Kde Ferdinand I. ve skutečnosti sídlil?','ve Vídni',['v Praze','v Madridu','v Budíně'],'Ve Vídni zřídil i dvorské úřady.'],
+[5,'Jak Ferdinand posiloval ústřední moc?','dvorské úřady ve Vídni, omezení privilegií měst, vysoké daně',['podporou Jednoty bratrské','posílením stavů','zrušením daní'],'Podporoval katolictví a pronásledoval Jednotu bratrskou.'],
+[5,'Kdy proběhl stavovský odboj proti Ferdinandovi?','1546–1547',['1618–1620','1526–1527','1609–1611'],'Souvisel se šmalkaldskou válkou v Německu.'],
+[5,'Jak skončil stavovský odboj 1546–1547?','porážkou stavů a posílením moci panovníka',['vítězstvím stavů','sesazením Ferdinanda','vydáním majestátu'],'Ferdinand povstání potlačil.'],
+[5,'Kdy přišli jezuité do Čech?','1556',['1540','1526','1636'],'Sídlili v Klementinu. 1636 přišli do Klatov.'],
+[5,'Kdy vládl Maxmilián II.?','1564–1576',['1526–1564','1576–1611','1556–1598'],'Slabší panovník, moc posilovala šlechta.'],
+[5,'Co byla Česká konfese 1575?','společné vyznání víry, schválené jen ústně',['zákon o jezuitech','mírová smlouva s Turky','volba Rudolfa císařem'],'Vznikla za Maxmiliána II.'],
+[5,'Kde sídlil Rudolf II.?','v Praze',['ve Vídni','v Madridu','v Innsbrucku'],'Praha byla centrem habsburské monarchie.'],
+[5,'Co přinesl Rudolfův majestát (1609)?','náboženskou svobodu',['zákaz protestantů','příchod jezuitů','konec třicetileté války'],'Rudolf byl donucen ho podepsat.'],
+[5,'S kým se Rudolf II. přel (Libeňský mír)?','s bratrem Matyášem',['s Ferdinandem II.','s Fridrichem Falckým','s Filipem II.'],'Matyáš ho nakonec donutil odstoupit.'],
+[5,'Co se stalo roku 1611?','vpád pasovských žoldnéřů',['Bílá hora','Rudolfův majestát','defenestrace'],'Zastavil je Matyáš a nastoupil na trůn.'],
+[5,'Kdo provedl první pitvu (za Rudolfa II.)?','Jan Jesenius',['Johannes Kepler','Tycho Brahe','rabi Löw'],'Rudolf zval do Prahy učence a umělce.'],
+[5,'Kdo podle pověsti stvořil Golema?','rabi Löw',['Jan Jesenius','Giuseppe Arcimboldo','Rudolf II.'],'Golem = oživlá socha.'],
+[5,'Kterého umělce zval Rudolf II. do Prahy?','Giuseppe Arcimboldo',['Leonardo da Vinci','Albrecht Dürer','Rafael Santi'],'Dále Johannes Kepler a Tycho Brahe.'],
+
+[6,'Kdy byla 2. pražská defenestrace?','23. 5. 1618',['8. 11. 1620','21. 5. 1618','23. 5. 1648'],'Začátek třicetileté války.'],
+[6,'Kdo byl vyhozen z oken Pražského hradu?','Slavata, Bořita z Martinic a písař Fabricius',['Thurn a Fridrich Falcký','Ferdinand II. a Matyáš','Valdštejn a Kristián IV.'],'Slavata a Bořita byli královští místodržící.'],
+[6,'Co porušoval císař Matyáš?','Rudolfův majestát',['Českou konfesi','vestfálský mír','kompaktáta'],'Zavíral protestantské kostely a podporoval katolíky.'],
+[6,'Kde se 21.–22. 5. 1618 sešly nekatolické stavy?','v Karolinu',['v Klementinu','na Bílé hoře','v Chebu'],'Císař sjezd zakázal.'],
+[6,'Kdo byl v čele stavovského vojska?','Jindřich Matyáš Thurn',['Albrecht z Valdštejna','Gustav II. Adolf','Vilém Slavata'],'Stavové zvolili 30člennou radu.'],
+[6,'Unie a Liga – kdo byl kdo?','Unie = protestanté, Liga = katolíci',['Unie = katolíci, Liga = protestanté','obě protestantské','obě katolické'],'Proti sobě v české fázi války.'],
+[6,'Koho Češi odmítli za krále roku 1619?','Ferdinanda II. Štýrského',['Fridricha Falckého','Rudolfa II.','Maxmiliána II.'],'Místo něj zvolili Fridricha Falckého.'],
+[6,'Kdo byl „zimní král“?','Fridrich Falcký',['Ferdinand II.','Matyáš','Kristián IV.'],'Zvolen roku 1619.'],
+[6,'Kdy byla bitva na Bílé hoře?','8. 11. 1620',['23. 5. 1618','8. 11. 1618','1621'],'Zvítězili katolíci.'],
+[6,'Kolik představitelů odboje bylo popraveno roku 1621?','27',['21','30','12'],'Poprava po Bílé hoře.'],
+[6,'Co nepatří mezi důsledky Bílé hory?','Rudolfův majestát',['rekatolizace','emigrace','zrovnoprávnění němčiny s češtinou'],'Majestát byl už 1609, po Bílé hoře naopak přišla rekatolizace.'],
+[6,'Jaké je správné pořadí fází třicetileté války?','česká, falcká, dánská, švédská, švédsko-francouzská',['česká, dánská, falcká, švédská, francouzská','falcká, česká, švédská, dánská, francouzská','česká, švédská, dánská, falcká, francouzská'],'Č – F – D – Š – ŠF.'],
+[6,'Kdo vedl dánskou fázi války?','Kristián IV.',['Gustav II. Adolf','Fridrich Falcký','Vilém Oranžský'],'Dánsko-norský král.'],
+[6,'Kdo patřil do haagské koalice?','Anglie, Dánsko, Nizozemí, severní Německo',['Francie, Švédsko, Sasko','Španělsko, Rakousko, Bavorsko','Česko, Uhry, Polsko'],'Koalici porazil Valdštejn.'],
+[6,'Kdo porazil haagskou koalici?','Albrecht z Valdštejna',['Gustav II. Adolf','Thurn','Kristián IV.'],'Pak byl pomluven u císaře a propuštěn.'],
+[6,'Proč vstoupilo Švédsko do války?','ze strachu z mocenského růstu Habsburků',['kvůli dobytí Prahy','kvůli Portugalsku','kvůli zámořskému obchodu'],'Vedl ho Gustav II. Adolf.'],
+[6,'Kdo finančně podporoval Švédy?','Francie',['Španělsko','Anglie','Dánsko'],'Francie později vstoupila do války sama.'],
+[6,'Co se stalo v bitvě u Lützenu 1632?','padl švédský král Gustav II. Adolf',['zemřel Valdštejn','byl podepsán mír','padl Kristián IV.'],'Lützen 1632.'],
+[6,'Kde a kdy byl zavražděn Valdštejn?','v Chebu 1634',['v Praze 1632','v Lützenu 1632','ve Vídni 1648'],'Protestanté s ním jednali o míru.'],
+[6,'Co se stalo roku 1631?','saská armáda vpadla do Čech',['bitva na Bílé hoře','vestfálský mír','zemřel Matyáš'],'Vraceli se exulanti a brali zpět majetky.'],
+[6,'Kde se jednalo o míru?','v Osnabrücku a Münsteru',['v Praze a Vídni','v Chebu a Lützenu','v Haagu a Utrechtu'],'Mír se jmenuje vestfálský.'],
+[6,'Kdy byl uzavřen vestfálský mír?','1648',['1618','1635','1658'],'Konec třicetileté války.'],
+[6,'Co získala Francie vestfálským mírem?','Alsasko a Porýní',['obě Lužice','Portugalsko','severní Německo'],'Mír potvrdil sílu Francie a Švédska.'],
+[6,'Co získalo Sasko?','obě Lužice',['Alsasko','Porýní','Bavorsko'],'Švédsko řídí obchod v severním Německu.'],
+[6,'Co ztratilo Španělsko?','Portugalské království',['Nizozemí','Alsasko','Lužice'],'Nizozemsku byla potvrzena nezávislost.'],
+[6,'Kdo obsadil Prahu na konci války?','Švédové',['Sasové','Francouzi','Dánové'],'Ve švédsko-francouzské fázi.'],
+[6,'Jaký byl výsledek třicetileté války?','nebylo jednoznačné vítězství, Evropa byla zničená',['jasně zvítězili protestanté','jasně zvítězili katolíci','Habsburkové přišli o střední Evropu'],'Habsburkové si naopak upevnili střední Evropu.']];
+
+// ---------- test ----------
+const quiz=document.getElementById('quiz');
+let cfg={g:0,n:15},run=null;
+function best(){return load('dej-nv-best',{})}
+function saveBest(k,v){const b=best();if(!(b[k]>=v)){b[k]=v;save('dej-nv-best',b)}}
+function pool(){return Q.filter(q=>!cfg.g||q[0]===cfg.g)}
+function setup(){
+ const b=best(),k=cfg.g+'';
+ quiz.innerHTML=`<p class="lbl">Kapitola</p><div class="chips" id="cg">${TH.map((g,i)=>`<button type="button" class="chip${i?' c'+i:''}" data-g="${i}" aria-pressed="${cfg.g===i}">${g}</button>`).join('')}</div>
+ <p class="lbl">Počet otázek</p><div class="chips" id="cn">${[15,30,0].map(n=>`<button type="button" class="chip" data-n="${n}" aria-pressed="${cfg.n===n}">${n||'všechny'}</button>`).join('')}</div>
+ <div class="row"><button type="button" class="btn" id="go">Spustit test</button></div>
+ <p class="note">K dispozici ${pool().length} otázek${b[k]!=null?` · tvůj nejlepší výsledek: ${b[k]} %`:''}.</p>`;
+ quiz.querySelector('#cg').onclick=e=>{const t=e.target.closest('[data-g]');if(t){cfg.g=+t.dataset.g;setup()}};
+ quiz.querySelector('#cn').onclick=e=>{const t=e.target.closest('[data-n]');if(t){cfg.n=+t.dataset.n;setup()}};
+ quiz.querySelector('#go').onclick=()=>start(shuf(pool()).slice(0,cfg.n||undefined));
+}
+function start(list){run={list,i:0,ok:0,wrong:[]};ask()}
+function ask(){
+ const q=run.list[run.i],opts=shuf([q[2],...q[3]]),tot=run.list.length;
+ quiz.innerHTML=`<div class="qmeta"><span>Otázka ${run.i+1} z ${tot}</span><span>${TH[q[0]]} · správně ${run.ok}</span></div>
+ <div class="bar"><i style="width:${run.i/tot*100}%"></i></div>
+ <p class="q">${q[1]}</p><div class="opts">${opts.map(o=>`<button type="button" class="opt">${o}</button>`).join('')}</div><div id="fb"></div>`;
+ const bs=[...quiz.querySelectorAll('.opt')];
+ bs.forEach(b=>b.onclick=()=>{
+  const good=b.textContent===q[2];
+  bs.forEach(x=>{x.disabled=true;if(x.textContent===q[2])x.classList.add('ok')});
+  if(good)run.ok++;else{b.classList.add('bad');run.wrong.push(q)}
+  const last=run.i===tot-1;
+  quiz.querySelector('#fb').innerHTML=`<div class="why" style="border-color:var(${good?'--ok':'--bad'})"><b>${good?'Správně!':'Špatně.'}</b> ${q[4]}</div><div class="row"><button type="button" class="btn" id="nx">${last?'Výsledek':'Další otázka'}</button></div>`;
+  const nx=quiz.querySelector('#nx');nx.focus({preventScroll:true});
+  nx.onclick=()=>{run.i++;if(last)finish();else ask()};
+ });
+}
+function finish(){
+ const tot=run.list.length,p=Math.round(run.ok/tot*100);
+ const z=p>=90?1:p>=75?2:p>=50?3:p>=30?4:5;
+ const msg=['','Výborně, to umíš!','Chvalitebně – jen pár drobností.','Dobře, ale ještě zopakuj chyby.','Dostatečně – projdi si výpisky znovu.','Zatím to nejde – nejdřív výpisky, pak znovu test.'][z];
+ if(tot>=10)saveBest(cfg.g+'',p);
+ quiz.innerHTML=`<div class="res">${run.ok} / ${tot}</div><p style="font-size:20px;margin:.3em 0"><b>${p} % · známka ${z}</b> – ${msg}</p>
+ ${run.wrong.length?`<div class="miss"><b>Na tohle se podívej:</b><ol>${run.wrong.map(q=>`<li>${q[1]}<br>Správně: <em>${q[2]}</em></li>`).join('')}</ol></div>`:'<p>Bez jediné chyby.</p>'}
+ <div class="row">${run.wrong.length?'<button type="button" class="btn" id="rw">Zopakovat jen chyby</button>':''}<button type="button" class="btn ghost" id="ag">Nový test</button></div>`;
+ const rw=quiz.querySelector('#rw');if(rw){const w=run.wrong;rw.onclick=()=>start(shuf(w))}
+ quiz.querySelector('#ag').onclick=setup;
+ reportHub();
+}
+setup();
+
+// ---------- plán ----------
+const PLAN=[
+['Kolo 1 – Renesance a objevy (15 min)',[['Přehled: projít časovou osu a „V kostce“','prehled'],['Výpisky: Renesance','vypisky',{vp:1}],['Výpisky: Zámořské objevy','vypisky',{vp:2}],['Kartičky Renesance','karticky',{fg:1}],['Kartičky Objevy','karticky',{fg:2}]]],
+['Kolo 2 – Reformace a Španělsko (15 min)',[['Výpisky: Reformace','vypisky',{vp:3}],['Výpisky: Španělsko','vypisky',{vp:4}],['Kartičky Reformace','karticky',{fg:3}],['Kartičky Španělsko','karticky',{fg:4}]]],
+['Kolo 3 – Habsburkové a 30letá válka (20 min)',[['Výpisky: Habsburkové','vypisky',{vp:5}],['Výpisky: Třicetiletá válka','vypisky',{vp:6}],['Básničky – říct nahlas','basnicky'],['Kartičky Habsburkové','karticky',{fg:5}],['Kartičky Třicetiletá válka','karticky',{fg:6}]]],
+['Večer – zkouška nanečisto (15 min)',[['Letopočty: zakrýt roky a projít','letopocty'],['Kartičky Letopočty','karticky',{fg:7}],['Test – Vše, 30 otázek','test',{tg:0}],['Zopakovat jen chyby','test'],['Před spaním: tahák','tahak']]],
+['Zítra ráno (5–10 min)',[['Kartičky Vše – jen co ještě neumíš','karticky',{fg:0}],['Tahák','tahak']]]];
+let doneP=load('dej-nv-plan',{});
+function drawPlan(){
+ let n=0,d=0;
+ document.getElementById('plan').innerHTML=PLAN.map((day,i)=>{const dd=day[1].filter((t,j)=>doneP[i+'-'+j]).length;n+=day[1].length;d+=dd;
+  return `<div class="day"><h3>${day[0]}<small>${dd}/${day[1].length}</small></h3>${day[1].map((t,j)=>{const id=i+'-'+j,ok=!!doneP[id],o=t[2]||{};
+   return `<div class="task${ok?' done':''}"><input type="checkbox" id="pt${id}" data-id="${id}"${ok?' checked':''}><label for="pt${id}">${t[0]}</label><button type="button" class="lk" data-go="${t[1]}"${o.vp?` data-vp="${o.vp}"`:''}${o.fg!=null?` data-fg="${o.fg}"`:''}${o.tg!=null?` data-tg="${o.tg}"`:''}>Otevřít</button></div>`}).join('')}</div>`}).join('');
+ document.getElementById('planBar').style.width=(d/n*100)+'%';
+ document.getElementById('planTxt').textContent=`${d} z ${n} hotovo`;
+}
+document.getElementById('plan').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)doneP[id]=1;else delete doneP[id];save('dej-nv-plan',doneP);drawPlan();reportHub()});
+drawPlan();
+
+// ---------- kartičky ----------
+const CARDS=[...Q.map((q,i)=>({id:'q'+i,g:q[0],f:q[1],a:q[2],x:q[4]})),...LET.map((l,i)=>({id:'l'+i,g:7,lg:l[0],f:'Kdy? '+l[2],a:l[1],x:''}))];
+const FCG=[...TH,'Letopočty'];
+let box=load('dej-nv-box',{}),fg=0,deck=[],flipped=false;
+const fc=document.getElementById('fc'),fcg=document.getElementById('fcg');
+function inDeck(c){return !fg||c.g===fg}
+function fcChips(){fcg.innerHTML=FCG.map((g,i)=>`<button type="button" class="chip${i&&i<7?' c'+i:''}" data-cg="${i}" aria-pressed="${fg===i}">${g}</button>`).join('')}
+function fcStart(){deck=shuf(CARDS.filter(inDeck)).sort((a,b)=>(box[a.id]||0)-(box[b.id]||0));flipped=false;fcChips();fcDraw()}
+function fcDraw(){
+ const all=CARDS.filter(inDeck),learned=all.filter(c=>box[c.id]>0).length;
+ if(!deck.length){fc.innerHTML=`<div class="sum" style="--c:var(--ok);max-width:560px"><h3>Hotovo!</h3><p style="margin:0">Balíček „${FCG[fg]}“ je za tebou. Umíš ${learned} z ${all.length}.</p><div class="row"><button type="button" class="btn" id="fcAgain">Projít znovu</button><button type="button" class="btn ghost" id="fcReset">Vymazat pokrok</button></div></div>`;
+  fc.querySelector('#fcAgain').onclick=fcStart;fc.querySelector('#fcReset').onclick=()=>{all.forEach(c=>delete box[c.id]);save('dej-nv-box',box);fcStart();reportHub()};return}
+ const c=deck[0],cg=c.g===7?c.lg:c.g;
+ fc.innerHTML=`<div class="fcs"><span>Zbývá ${deck.length}</span><span>Umíš ${learned} z ${all.length}</span></div>
+ <button type="button" class="card c${cg}${flipped?' flip':''}" id="card" aria-live="polite"><div class="tag">${c.g===7?'Letopočet · '+TH[c.lg]:TH[c.g]}</div><div class="fq">${c.f}</div>${flipped?`<div class="fa">${c.a}</div>${c.x?`<div class="fx">${c.x}</div>`:''}`:'<span class="hint">Klepni pro odpověď</span>'}</button>
+ ${flipped?'<div class="fcb"><button type="button" class="btn no" id="no">Neumím</button><button type="button" class="btn yes" id="yes">Umím</button></div>':''}`;
+ fc.querySelector('#card').onclick=()=>{flipped=!flipped;fcDraw()};
+ if(flipped){
+  fc.querySelector('#yes').onclick=()=>{box[c.id]=(box[c.id]||0)+1;save('dej-nv-box',box);deck.shift();flipped=false;fcDraw();reportHub()};
+  fc.querySelector('#no').onclick=()=>{box[c.id]=0;save('dej-nv-box',box);deck.shift();deck.splice(Math.min(3,deck.length),0,c);flipped=false;fcDraw();reportHub()};
+ }
+}
+fcg.addEventListener('click',e=>{const t=e.target.closest('[data-cg]');if(t){fg=+t.dataset.cg;fcStart()}});
+fcStart();
+
+// ---------- poznámky ----------
+let notes=load('dej-nv-notes',{}),nt=null;
+const savedTxt=document.getElementById('savedTxt');
+document.querySelectorAll('#v-poznamky textarea[data-n]').forEach(t=>{t.value=notes[t.dataset.n]||'';
+ t.addEventListener('input',()=>{notes[t.dataset.n]=t.value;clearTimeout(nt);savedTxt.textContent='';nt=setTimeout(()=>{save('dej-nv-notes',notes);savedTxt.textContent='Uloženo'},400)})});
+
+// ---------- rozcestník ----------
+function reportHub(){
+ const pl=PLAN.reduce((s,d)=>s+d[1].length,0),pd=Object.keys(doneP).length;
+ const ck=CARDS.filter(c=>box[c.id]>0).length;
+ save('hub:dejepis-novovek',{pct:Math.round((pd/pl+ck/CARDS.length)/2*100),txt:`plán ${pd}/${pl} · kartičky ${ck}/${CARDS.length}`});
+}
+reportHub();
+try{const hb=document.getElementById('home');if(/github\.io$|netlify\.app$|^localhost$/.test(location.hostname)){hb.hidden=false;hb.onclick=()=>{location.href='./'}}}catch(e){}
+
+// ---------- offline aplikace ----------
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+// ---------- navigace ----------
+const VIEWS=['prehled','plan','vypisky','letopocty','basnicky','karticky','test','tahak','poznamky'];
+function goView(v,push){
+ if(!VIEWS.includes(v))v='prehled';
+ VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+ document.querySelectorAll('.tabs button').forEach(a=>{if(a.dataset.go===v){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ if(push){try{history.replaceState(null,'','#'+v)}catch(e){}}
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-go],[data-vp]');if(!el)return;
+ if(el.dataset.vp){showPart(+el.dataset.vp);if(!el.dataset.go){window.scrollTo(0,0);return}}
+ if(el.dataset.fg!=null){fg=+el.dataset.fg;fcStart()}
+ if(el.dataset.tg!=null){cfg.g=+el.dataset.tg;setup()}
+ if(el.dataset.go){e.preventDefault();goView(el.dataset.go,true)}
+});
+window.addEventListener('hashchange',()=>goView(location.hash.slice(1),false));
+goView(location.hash.slice(1),false);
+}
+</script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>

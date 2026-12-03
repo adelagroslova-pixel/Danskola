@@ -1,6 +1,6 @@
 // Vždy zkusí načíst nejnovější verzi z internetu; bez signálu použije poslední uloženou.
-const CACHE = 'uceni-v2';
-const FILES = ['./', './index.html', './chemie-skupiny.html', './sync.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'uceni-v3';
+const FILES = ['./', './index.html', './chemie-skupiny.html', './dejepis-novovek.html', './sync.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

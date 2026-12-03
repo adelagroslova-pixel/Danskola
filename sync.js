@@ -1,6 +1,13 @@
 // Synchronizace pokroku mezi zařízeními (Firebase). Bez CONFIG nebo bez internetu
 // aplikace funguje dál jen s daty v zařízení.
-const CONFIG = null; // ← sem patří firebaseConfig z konzole Firebase
+const CONFIG = {
+  apiKey: "AIzaSyC74Gp0b2qgmVPt8wVVc7NfKLywn551xzE",
+  authDomain: "danskola-e8355.firebaseapp.com",
+  projectId: "danskola-e8355",
+  storageBucket: "danskola-e8355.firebasestorage.app",
+  messagingSenderId: "684227083655",
+  appId: "1:684227083655:web:f71d3baf5a23fd3fd26722"
+};
 
 const FB = window.__FB_BASE || 'https://www.gstatic.com/firebasejs/12.19.0/';
 const SKIP = /^(sync:|firebase|_)/;

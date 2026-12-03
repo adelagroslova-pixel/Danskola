@@ -38,6 +38,9 @@ h2 i{width:14px;height:14px;border-radius:4px;background:var(--c)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 textarea{width:100%;min-height:100px;border:2px solid var(--line);border-radius:12px;padding:12px;font:15px/1.4 "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);margin-top:12px}
 .msg{font-size:15px;color:var(--ok);min-height:1.4em;margin-top:8px}
+.sg{display:grid;gap:12px;max-width:420px}.sg label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.sg input{font:16px "Source Sans 3",sans-serif;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.sg input:focus{border-color:var(--ink);outline:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 </head>
@@ -46,6 +49,9 @@ textarea{width:100%;min-height:100px;border:2px solid var(--line);border-radius:
 <h1>Učení</h1>
 <p class="lead">Vyber si téma. Pokrok se ukládá v tomhle telefonu.</p>
 <div id="list"></div>
+
+<h2>Synchronizace</h2>
+<div id="syncBox"></div>
 
 <h2>Záloha všeho</h2>
 <p class="lead">Jedna záloha pro všechny předměty: pokrok, kartičky, výsledky testů i poznámky. Ulož si ji občas do Poznámek.</p>
@@ -86,5 +92,6 @@ document.getElementById('bkLoad').onclick=()=>{try{let s=txt.value.trim();
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
+<script type="module" src="sync.js"></script>
 </body>
 </html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Učení">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Triely, tetrely, pentely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klidný studijní sešit, jasné a věcné, pro středoškolačku před zkoušením
+   IDEA: výřez periodické tabulky (sloupce 13–15) a kartičky prvků jako v sešitě se záložkami
+   PICTURE: mřížka 15 dlaždic prvků na úvodní záložce; v každé skupině barevné shrnutí a karty prvků
+   COLOUR and TYPE: bílá, inkoust; triely oranžová, tetrely fialová, pentely petrolejová, žluté zvýraznění; Archivo + Source Sans 3
+   LAYOUT: lišta záložek nahoře, vždy jen jedna záložka; karty prvků se stejnými řádky výskyt–výroba–vlastnosti–užití–sloučeniny */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#14161c;--mute:#5a6070;
+--line:#e3e5ea;--card:#f6f7f9;
+--t1:#c2410c;--t2:#6d28d9;--t3:#0e7490;
+--mark:#fff0a3;
+--ok:#15803d;--bad:#b91c1c}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#14161c,#eceef3);--mute:light-dark(#5a6070,#a3a9b8);
+--line:light-dark(#e3e5ea,#2a2e38);--card:light-dark(#f6f7f9,#1a1d24);
+--t1:light-dark(#c2410c,#fb8a4e);--t2:light-dark(#6d28d9,#b59cf6);--t3:light-dark(#0e7490,#4cc6dd);
+--mark:light-dark(#fff0a3,#5c4d0a);
+--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}}
+@supports not (color:light-dark(#000,#fff)){@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#121419;--ink:#eceef3;--mute:#a3a9b8;
+--line:#2a2e38;--card:#1a1d24;
+--t1:#fb8a4e;--t2:#b59cf6;--t3:#4cc6dd;
+--mark:#5c4d0a;
+--ok:#4ade80;--bad:#f87171}}:root[data-theme=dark]{color-scheme:dark;
+--bg:#121419;--ink:#eceef3;--mute:#a3a9b8;
+--line:#2a2e38;--card:#1a1d24;
+--t1:#fb8a4e;--t2:#b59cf6;--t3:#4cc6dd;
+--mark:#5c4d0a;
+--ok:#4ade80;--bad:#f87171}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(24px,4vw,32px);font-weight:800;margin:0}
+h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+.note-g{margin:0 0 16px}.note-g label{display:block;font:700 17px Archivo,sans-serif;color:var(--c,var(--ink));margin-bottom:6px}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:16px/1.5 "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--c,var(--ink));outline:none}
+.home{background:none;border:0;padding:4px 0 6px;font:700 15px "Source Sans 3",sans-serif;color:var(--mute);cursor:pointer}
+.saved{font-size:14px;color:var(--ok);min-height:1.3em}
+.top .in{max-width:1000px;margin:0 auto;padding:12px max(4vw,14px) 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-radius:0;cursor:pointer;font-family:inherit;color:var(--mute);text-decoration:none;padding:10px 14px 12px;font-weight:700;font-size:16px;border-bottom:4px solid transparent}
+.tabs button[aria-current=page]{color:var(--ink);border-color:var(--c,var(--ink))}
+.tabs button.x1{--c:var(--t1)}.tabs button.x2{--c:var(--t2)}.tabs button.x3{--c:var(--t3)}
+main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 20px}
+.c1{--c:var(--t1)}.c2{--c:var(--t2)}.c3{--c:var(--t3)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-bottom:34px}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gh{font:700 14px Archivo,sans-serif;text-align:center;padding:4px 0;border-bottom:3px solid var(--c);color:var(--c)}
+.tile{position:relative;aspect-ratio:1.35;border-radius:10px;border:2px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer;padding:5px 8px;text-align:left;font:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.tile b{font:800 clamp(22px,4.2vw,34px)/1 Archivo,sans-serif}
+.tile small{font-size:13px;line-height:1.2}
+.tile .z{position:absolute;top:5px;right:8px;font-size:13px;opacity:.8}
+.tile.kov{background:var(--c);color:var(--bg)}
+.tile.polokov{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,var(--bg)) 0 7px,var(--bg) 7px 14px)}
+.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid var(--mute);margin-right:6px;vertical-align:-2px}
+.legend .k::before{background:var(--mute)}.legend .p::before{background:repeating-linear-gradient(135deg,var(--mute) 0 3px,transparent 3px 6px)}
+.info{background:var(--card);border-radius:14px;padding:18px 20px;border-top:6px solid var(--c)}
+.info .big{font:800 60px/1 Archivo,sans-serif;color:var(--c)}
+.info p{margin:.4em 0}.meta{color:var(--mute);font-size:15px}
+.info .lk{display:inline-block;background:none;border:0;padding:8px 0;font:inherit;cursor:pointer;text-decoration:underline;margin-top:6px;color:var(--c);font-weight:700}
+.kostky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 30px}
+.sum{background:color-mix(in srgb,var(--c) 9%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 40%,var(--bg));border-radius:14px;padding:16px 18px}
+.sum h3{color:var(--c);font-size:19px;margin-bottom:.3em}
+.sum ul{margin:0;padding-left:1.1em}.sum li{margin:.3em 0}
+.sum li::marker{color:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:15px}
+.cmp th.c1,.cmp th.c2,.cmp th.c3{color:var(--c);border-bottom:3px solid var(--c)}
+.cmp td:first-child{font-weight:700;color:var(--mute);font-size:14px}
+.ghead{border-left:8px solid var(--c);padding-left:16px;margin-bottom:18px}
+.ghead h2{color:var(--c)}
+.ghead p{margin:0;color:var(--mute)}
+.gsum{margin-bottom:26px}
+.names{font-size:14px;color:var(--mute);margin:-12px 0 24px}
+.el{border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden;background:var(--bg)}
+.el>header{display:flex;align-items:center;gap:14px;padding:14px 18px;background:color-mix(in srgb,var(--c) 10%,var(--bg));border-bottom:1px solid var(--line)}
+.sym{flex:none;width:58px;height:58px;border-radius:10px;display:grid;place-items:center;font:800 26px Archivo,sans-serif;background:var(--c);color:var(--bg)}
+.sym.nk{background:var(--bg);color:var(--c);border:2px solid var(--c)}
+.el h3{margin:0;font-size:22px}.el header p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+dl{margin:0;padding:6px 18px 10px;display:grid;grid-template-columns:8.2em minmax(0,1fr)}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+dt{font-weight:700;font-size:14px;color:var(--c);padding-top:11px}
+dl>:nth-last-child(-n+2){border-bottom:0}
+dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
+.eq{font-weight:600;background:var(--card);padding:1px 6px;border-radius:5px;display:inline-block;margin:2px 0}
+.box{background:var(--card);border-radius:12px;padding:12px 16px;margin:4px 18px 16px;font-size:16px}
+.box b:first-child{color:var(--c)}
+.mini th{font-size:13px;color:var(--mute)}.mini{margin:4px 0}
+.btn{font:700 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.col{background:var(--c);border-color:var(--c);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.eqg{margin:0 0 22px}
+.eqg h3{color:var(--c);font-size:19px;border-bottom:3px solid var(--c);padding-bottom:6px}
+.eqr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 14px;padding:10px 12px;border-left:4px solid var(--c);background:var(--card);border-radius:0 10px 10px 0;margin:6px 0;align-items:baseline}
+.eqr span{color:var(--mute);font-size:15px}
+.eqr .f{font-weight:600}
+.hide .prod{background:var(--line);color:transparent;border-radius:5px;cursor:pointer;user-select:none;padding:0 6px}
+.hide .prod.show{background:none;color:inherit}
+.quiz{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:760px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.q{font:700 21px/1.3 Archivo,sans-serif;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.35 "Source Sans 3",sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.why{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--mute)}
+.res{font:800 clamp(40px,8vw,64px)/1 Archivo,sans-serif}
+.miss li{margin:.5em 0}.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lbl{margin:0 0 4px;font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+.next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:26px}
+.mn{display:grid;gap:2px;background:var(--card);border-left:6px solid var(--c,var(--ink));border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 16px}
+.mn span{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.mn b{font:700 19px/1.3 Archivo,sans-serif}.mn u{text-decoration:none;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent);border-radius:3px;padding:0 1px}
+.mn i{font-style:normal;color:var(--mute);font-size:14px}
+.mns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mi{background:var(--card);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c,var(--ink))}
+.mi b{display:block;font:700 15px Archivo,sans-serif;color:var(--c,var(--ink));margin-bottom:4px}
+.mi p{margin:0;font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}.prog .bar{flex:1;margin:0}.prog span{font-weight:700;font-size:15px;white-space:nowrap}
+.day{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.day h3{margin:0;padding:12px 16px;font-size:18px;display:flex;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--c,var(--ink)) 9%,var(--bg));border-left:6px solid var(--c,var(--ink))}
+.day h3 small{font:600 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.task{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);min-height:52px}
+.task input{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.task label{flex:1;cursor:pointer}.task.done label{color:var(--mute);text-decoration:line-through}
+.task .lk{flex:none;background:none;border:0;font-family:inherit;cursor:pointer;text-decoration:underline;font-weight:700;font-size:15px;color:var(--c,var(--ink));padding:8px 4px}
+.card{display:block;width:100%;max-width:560px;min-height:250px;border-radius:18px;border:2px solid var(--c,var(--line));background:var(--bg);color:var(--ink);padding:22px 22px 18px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--c,var(--ink)) 25%,var(--bg));position:relative;transition:transform .25s}
+.card.flip{transform:rotateX(8deg) scale(.99)}
+.card .tag{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.card .fq{font:700 clamp(20px,4vw,25px)/1.3 Archivo,sans-serif;margin:10px 0 14px}
+.card .fa{font:700 22px/1.3 Archivo,sans-serif;color:var(--ok)}
+.card .fx{color:var(--mute);margin-top:8px;font-size:16px}
+.card .hint{position:absolute;bottom:14px;right:18px;font-size:14px;color:var(--mute)}
+.fcb{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin-top:16px}
+.fcb .btn{justify-content:center;min-height:52px;font-size:17px}
+.fcb .no{background:var(--bad);border-color:var(--bad);color:#fff}.fcb .yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.fcs{max-width:560px;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.sheet{max-width:420px;margin:0 auto;background:#14161c;color:#f1f2f6;border-radius:22px;padding:22px 16px 18px;--t1:#fb8a4e;--t2:#b59cf6;--t3:#4cc6dd;--mark:#6b5a0c}
+.sh-t{font:800 20px Archivo,sans-serif;text-align:center;margin-bottom:12px}
+.sh{border-left:5px solid var(--c);padding:4px 0 4px 12px;margin:0 0 14px}
+.sh>b{font:800 16px Archivo,sans-serif;color:var(--c);display:block;margin-bottom:3px}
+.sh p{margin:2px 0;font-size:14.5px;line-height:1.4}
+@media(max-width:820px){.kostky{grid-template-columns:1fr}.mns{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.eqr{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:19px}.tabs{margin-top:4px}.tabs button{padding:8px 10px 10px;font-size:15px}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}dd{padding-top:2px}
+ .cmp{font-size:14px}.cmp th,.cmp td{padding:7px 5px}.tile small{font-size:12px}.box{margin:4px 12px 14px}dl{padding:4px 14px 8px}.el>header{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+ <button type="button" id="home" class="home" hidden>← Všechny předměty</button>
+ <h1>Triely · Tetrely · Pentely</h1>
+ <nav class="tabs" aria-label="Záložky">
+  <button type="button" data-go="prehled">Přehled</button><button type="button" data-go="plan">Plán</button><button type="button" data-go="triely" class="x1">Triely</button><button type="button" data-go="tetrely" class="x2">Tetrely</button><button type="button" data-go="pentely" class="x3">Pentely</button><button type="button" data-go="basnicky">Básničky</button><button type="button" data-go="rovnice">Rovnice</button><button type="button" data-go="karticky">Kartičky</button><button type="button" data-go="test">Test</button><button type="button" data-go="tahak">Tahák</button><button type="button" data-go="poznamky">Poznámky</button>
+ </nav>
+</div></div>
+
+<main>
+
+<!-- ============ PŘEHLED ============ -->
+<section class="view" id="v-prehled">
+<p class="lead">Výpisky ze tří prezentací 3., 4. a 5. hlavní skupiny. Klepni na prvek v tabulce, nebo přejdi na záložku skupiny. Na konci je test.</p>
+<div class="hero">
+ <div>
+  <div class="pt" id="pt"><div class="gh c1">Triely</div><div class="gh c2">Tetrely</div><div class="gh c3">Pentely</div></div>
+  <div class="legend"><span class="n">nekov</span><span class="p">polokov</span><span class="k">kov</span></div>
+ </div>
+ <div class="info" id="info" aria-live="polite"></div>
+</div>
+
+<h2>Shrnutí</h2>
+<div class="kostky">
+ <div class="sum c1"><h3>Triely v kostce</h3><ul>
+  <li>3 valenční elektrony, ox. číslo <b>III</b> (Tl: I)</li>
+  <li>B polokov, ostatní kovy</li>
+  <li>Borany: <mark>třístředová vazba B–H–B</mark></li>
+  <li>Al: elektrolýza Al₂O₃ + <mark>kryolit</mark></li>
+  <li>Al je <mark>amfoterní</mark>, chrání ho <mark>pasivace</mark></li>
+  <li>Ga taje při 30 °C</li></ul></div>
+ <div class="sum c2"><h3>Tetrely v kostce</h3><ul>
+  <li>4 valenční elektrony, ox. čísla <b>II a IV</b></li>
+  <li>C nekov → Si, Ge polokovy → Sn, Pb kovy</li>
+  <li>Diamant 10 a nevodivý, grafit 1 a vodivý</li>
+  <li>CO jed – hemoglobin <mark>300× pevněji</mark></li>
+  <li>Si <mark>polovodič</mark>, SiO₂ reaguje jen s HF</li>
+  <li><mark>Cínový mor</mark> pod 13 °C</li></ul></div>
+ <div class="sum c3"><h3>Pentely v kostce</h3><ul>
+  <li>5 valenčních elektronů, ox. čísla <b>III a V</b></li>
+  <li>N, P nekovy → As, Sb polokovy → Bi kov</li>
+  <li>N₂ netečný – trojná vazba <mark>946 kJ/mol</mark></li>
+  <li>N₂ + 3 H₂ → 2 NH₃</li>
+  <li><mark>Lučavka královská</mark> = HNO₃ + HCl 1 : 3</li>
+  <li>Bílý P <mark>pod vodou</mark>, červený na zápalky</li></ul></div>
+</div>
+
+<h2>Srovnání skupin</h2>
+<table class="cmp">
+<thead><tr><th></th><th class="c1">Triely</th><th class="c2">Tetrely</th><th class="c3">Pentely</th></tr></thead>
+<tbody>
+<tr><td>Skupina</td><td>3. (III. A)</td><td>4. (IV. A)</td><td>5. (V. A)</td></tr>
+<tr><td>Val. e⁻</td><td>3 · ns² np¹</td><td>4 · ns² np²</td><td>5 · ns² np³</td></tr>
+<tr><td>Ox. čísla</td><td>III (Tl: I)</td><td>II, IV</td><td>III, V (N i −III)</td></tr>
+<tr><td>Oxidy</td><td>M₂O₃</td><td>MO, MO₂</td><td>M₂O₃, M₂O₅</td></tr>
+<tr><td>Hydridy</td><td>MH₃</td><td>MH₄</td><td>MH₃</td></tr>
+<tr><td>Nekovy</td><td>–</td><td>C</td><td>N, P</td></tr>
+<tr><td>Polokovy</td><td>B</td><td>Si, Ge</td><td>As, Sb</td></tr>
+<tr><td>Kovy</td><td>Al, Ga, In, Tl</td><td>Sn, Pb</td><td>Bi</td></tr>
+</tbody></table>
+<div class="next"><span></span><button type="button" class="btn" data-go="plan">Plán na 5 dní →</button></div>
+</section>
+
+<!-- ============ PLÁN ============ -->
+<section class="view" id="v-plan">
+<h2>Plán na 5 dní</h2>
+<p class="lead">Každý den asi 15 minut, klidně rozdělených na tři kousky po pěti minutách mezi tréninky. Odškrtnuté úkoly si stránka pamatuje v tomhle prohlížeči.</p>
+<div class="prog"><div class="bar"><i id="planBar"></i></div><span id="planTxt"></span></div>
+<div id="plan"></div>
+<div class="sum" style="--c:var(--ink);margin-top:20px"><h3>Jak na to, když je málo času</h3><ul>
+ <li><b>Krátce a často</b> – 3× 5 minut denně si mozek zapamatuje líp než hodinu jednou za týden.</li>
+ <li><b>Zkoušet se, ne jen číst</b> – kartičky a test přinesou víc než další čtení výpisků.</li>
+ <li><b>Před spaním</b> – 5 minut taháku; mozek si látku ukládá ve spánku.</li>
+ <li><b>Ráno po spánku</b> – projít „neumím“ kartičky z večera.</li>
+</ul></div>
+</section>
+
+<!-- ============ TRIELY ============ -->
+<section class="view c1" id="v-triely">
+<div class="ghead"><h2>Triely</h2><p>3. hlavní skupina · B, Al, Ga, In, Tl (Nh) · 3 valenční elektrony ns² np¹</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Převládá ox. číslo <b>III</b>, jen u thallia <b>I</b>. Vyskytují se jen ve sloučeninách.</li>
+ <li><b>Bor</b> je polokov a tvoří jen kovalentní vazby; ostatní jsou kovy.</li>
+ <li><b>Hliník</b> je 3. nejrozšířenější prvek zemské kůry, je <mark>amfoterní</mark> a nekoroduje díky <mark>pasivaci</mark>.</li>
+</ul></div>
+<div class="mn"><span>Básnička na pořadí</span><b><u>B</u>ěžkyně <u>Al</u>ena <u>Ga</u>lantně <u>In</u>kasuje <u>Tl</u>esk</b><i>B · Al · Ga · In · Tl</i></div>
+<p class="names">Původ názvů: B – borax (arab. borag = bílý) · Al – alumen = kamenec · Ga – Gallia (Francie) · In – indigová spektrální čára · Tl – thallos = ratolest · Nh – Nihon = Japonsko</p>
+
+<article class="el"><header><span class="sym">B</span><div><h3>Bor</h3><p>Borum · Z = 5 · polokov</p></div></header>
+<dl>
+<dt>Výskyt</dt><dd>borax Na₂B₄O₇, sassolin H₃BO₃</dd>
+<dt>Výroba</dt><dd><span class="eq">B₂O₃ + 3 Mg → 2 B + 3 MgO</span></dd>
+<dt>Vlastnosti</dt><dd>amorfní (hnědý prášek) a kovový (tvrdost 9); podobný křemíku; málo reaktivní, reaguje až za vysokých teplot</dd>
+<dt>Užití</dt><dd>regulační tyče v jaderných reaktorech (pohlcuje neutrony), magnety Nd‑Fe‑B, izotop ¹⁰B při léčbě nádorů, skla a glazury</dd>
+<dt>Sloučeniny</dt><dd><ul>
+ <li><b>BN</b> nitrid boritý – tvrdý jako diamant</li>
+ <li><b>B₄C</b> – broušení, brzdy · <b>boridy</b> (TiB₂) – t. t. přes 3000 °C, raketové trysky</li>
+ <li><b>H₃BO₃</b> – „borová voda“ · <b>borax</b> – nejběžnější sloučenina boru</li>
+ <li><b>Na[BH₄]</b> – silné redukční činidlo</li></ul></dd>
+</dl>
+<div class="box"><b>Borany</b> – sloučeniny boru s vodíkem. Základem je <mark>diboran B₂H₆</mark>, ne BH₃. Bor má jen 3 elektrony na 4 vazby, proto vzniká <mark>třístředová vazba B–H–B</mark> (2 elektrony drží 3 atomy). Tvoří mnohostěny, s deriváty (karborany) druhá největší skupina sloučenin po uhlíku. Všechny jsou jedovaté. Nobelova cena: W. Lipscomb, 1976.</div>
+</article>
+
+<article class="el"><header><span class="sym">Al</span><div><h3>Hliník</h3><p>Aluminium · Z = 13 · kov</p></div></header>
+<dl>
+<dt>Výskyt</dt><dd>korund Al₂O₃ (rubín, safír, smirek), bauxit Al₂O₃·nH₂O, hlinitokřemičitany</dd>
+<dt>Výroba</dt><dd>elektrolýza taveniny Al₂O₃ s <mark>kryolitem</mark> Na₃[AlF₆] (snižuje teplotu tání)<br><span class="eq">2 Al₂O₃ → 4 Al + 3 O₂</span></dd>
+<dt>Vlastnosti</dt><dd>stříbrolesklý, lehký, kujný, t. t. 660 °C, dobře vede teplo i proud; <mark>pasivace</mark> – vrstvička oxidu ho chrání</dd>
+<dt>Reakce</dt><dd><mark>amfoterní</mark> – reaguje s kyselinou i zásadou:<br><span class="eq">2 Al + 6 HCl → 2 AlCl₃ + 3 H₂</span><br><span class="eq">2 Al + 2 NaOH + 6 H₂O → 2 Na[Al(OH)₄] + 3 H₂</span></dd>
+<dt>Užití</dt><dd>doprava, letadla, alobal, plechovky, stavebnictví, zrcadla; <b>aluminotermie</b> (výroba Mn, Cr, V), termit; <b>dural</b> = Al + Cu + Mg + Mn</dd>
+<dt>Sloučeniny</dt><dd><ul>
+ <li><b>Al₂O₃</b> – korund, brusivo, adsorbent</li>
+ <li><b>Al(OH)₃</b> – lékařství, zpomalovač hoření · <b>AlCl₃</b> – katalyzátor</li>
+ <li><b>KAl(SO₄)₂·12 H₂O</b> kamenec – po holení · <b>octan hlinitý</b> – obklady</li></ul></dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">Ga</span><div><h3>Gallium, indium, thallium</h3><p>Ga · In · Tl · kovy</p></div></header>
+<dl>
+<dt>Výroba</dt><dd>ze zbytků po zpracování Al a Zn, nakonec elektrolýzou</dd>
+<dt>Vlastnosti</dt><dd>měkké, snadno tavitelné (<mark>Ga taje při 30 °C</mark>), podobné hliníku; u absolutní nuly supravodivé; In má 85 umělých izotopů</dd>
+<dt>Užití</dt><dd>Ga + In + Sn místo rtuti v teploměrech; In na LCD a dotykové displeje; polovodiče a fotovoltaika</dd>
+<dt>Sloučeniny</dt><dd>GaAs, GaP, InP – LED diody, lasery · In(NO₃)₃ barví plamen modře · soli Tl(I) prudce jedovaté</dd>
+</dl></article>
+<div class="next"><button type="button" class="btn ghost" data-go="prehled">← Přehled</button><button class="btn col" data-practice="1">Procvičit triely</button><button type="button" class="btn col c2" data-go="tetrely">Tetrely →</button></div>
+</section>
+
+<!-- ============ TETRELY ============ -->
+<section class="view c2" id="v-tetrely">
+<div class="ghead"><h2>Tetrely</h2><p>4. hlavní skupina · C, Si, Ge, Sn, Pb (Fl) · 4 valenční elektrony ns² np²</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Ox. čísla <b>II a IV</b>. Přechod: <b>C nekov → Si, Ge polokovy → Sn, Pb kovy</b>.</li>
+ <li>Typické jsou <b>alotropické modifikace</b> a <b>řetězení atomů</b> (hlavně uhlík).</li>
+ <li>Křemík je po kyslíku nejrozšířenější prvek na Zemi a je to <mark>polovodič</mark>.</li>
+</ul></div>
+<div class="mn"><span>Básnička na pořadí</span><b><u>C</u>o <u>Si</u>, <u>Ge</u>rtrudo, <u>Sn</u>ědla? <u>P</u>lum<u>b</u>um – olovo v žaludku!</b><i>C · Si · Ge · Sn · Pb</i></div>
+<p class="names">Původ názvů: C – carbo = uhlí · Si – silex = pazourek · Ge – Germania · Sn – stannum · Pb – plumbum · Fl – G. Flerov (Dubna)</p>
+
+<article class="el"><header><span class="sym nk">C</span><div><h3>Uhlík</h3><p>Carboneum · Z = 6 · nekov · biogenní prvek</p></div></header>
+<dl>
+<dt>Výskyt</dt><dd>volný: uhlí, grafit, diamant · vázaný: CO₂, uhličitany (kalcit, dolomit), ropa, zemní plyn, organické látky</dd>
+<dt>Modifikace</dt><dd>
+<table class="mini"><thead><tr><th></th><th>struktura</th><th>vlastnosti</th></tr></thead><tbody>
+<tr><td><b>diamant</b></td><td>vazby do 4 směrů</td><td>tvrdost 10, nevodivý</td></tr>
+<tr><td><b>grafit</b></td><td>vrstvy + slabé van der Waalsovy síly</td><td>tvrdost 1, vodivý</td></tr>
+<tr><td><b>grafen</b></td><td>1 vrstva grafitu</td><td>vodivý, průhledný</td></tr>
+<tr><td><b>fullereny</b></td><td>grafen stočený do koule</td><td>stabilní</td></tr>
+</tbody></table></dd>
+<dt>Užití</dt><dd>grafit – tužky, elektrody, mazání · diamant – šperky, řezání · koks – palivo, výroba Fe · saze – plnidlo pryže · <b>aktivní uhlí</b> – povrch až 3000 m²/g, adsorbuje (plynové masky)</dd>
+<dt>Oxidy</dt><dd><ul>
+ <li><b>CO</b> – nedokonalé spalování, bez zápachu, <b>jedovatý</b>: váže se na hemoglobin <mark>300× pevněji</mark> než O₂</li>
+ <li><b>CO₂</b> – nejedovatý, nedýchatelný, těžší než vzduch, skleníkový (0,04 %); nápoje, hasicí přístroje, suchý led</li></ul></dd>
+<dt>Kyselina uhličitá</dt><dd>velmi slabá, dvojsytná · NaHCO₃ <b>jedlá soda</b> · Na₂CO₃ <b>soda</b> · K₂CO₃ <b>potaš</b> · CaCO₃ vápenec<br>
+Krasové jevy: <span class="eq">CaCO₃ + CO₂ + H₂O ⇄ Ca(HCO₃)₂</span><br>
+Solvayův způsob: <span class="eq">NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl</span></dd>
+<dt>Další</dt><dd>karbidy: SiC <b>karborundum</b>, CaC₂ (+ voda → ethyn) · HCN a kyanidy – prudce jedovaté, zápach hořkých mandlí · fosgen COCl₂ · sirouhlík CS₂</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">Si</span><div><h3>Křemík</h3><p>Silicium · Z = 14 · polokov</p></div></header>
+<dl>
+<dt>Výskyt</dt><dd>jen vázaný: křemen, opál, křemičitany (živce, slídy, granáty)</dd>
+<dt>Výroba</dt><dd><span class="eq">SiO₂ + 2 C → Si + 2 CO</span> · čistý Si z trichlorsilanu, monokrystaly z taveniny</dd>
+<dt>Vlastnosti</dt><dd>tmavý, tvrdý, křehký; <mark>polovodič</mark>; na rozdíl od C využívá 3d‑orbitaly; netvoří násobné vazby</dd>
+<dt>Užití</dt><dd>silikony, křemíková ocel, čipy, solární panely</dd>
+<dt>Sloučeniny</dt><dd><ul>
+ <li><b>SiO₂</b> – křemen (ametyst, křišťál, záhněda), reaguje jen s HF: <span class="eq">SiO₂ + 4 HF → SiF₄ + 2 H₂O</span></li>
+ <li><b>silany</b> SiH₄ – samozápalné · <b>silikony</b> – řetězce Si–O–Si</li>
+ <li><b>křemičitany</b> – základ čtyřstěn SiO₄ · <b>vodní sklo</b> – tmely · <b>silikagel</b> – vysoušedlo</li>
+ <li><b>sklo</b> = písek + soda + vápenec, 1500 °C · <b>porcelán</b> = kaolín + křemen + živec</li></ul></dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">Ge</span><div><h3>Germanium a polovodiče</h3><p>Z = 32 · polokov</p></div></header>
+<dl>
+<dt>Germanium</dt><dd>lesklý šedavý polokov, polovodič; optická vlákna, čočky, integrované obvody</dd>
+<dt>Polovodiče</dt><dd>vedou proud jen za určitých podmínek. Příměs prvku <b>3. skupiny → <mark>typ P</mark></b> („díry“), prvku <b>5. skupiny → <mark>typ N</mark></b> (elektron navíc)</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">Sn</span><div><h3>Cín</h3><p>Stannum · Z = 50 · kov</p></div></header>
+<dl>
+<dt>Výroba</dt><dd><span class="eq">SnO₂ + 2 C → Sn + 2 CO</span> (z cínovce)</dd>
+<dt>Vlastnosti</dt><dd>lesklý, nízko tající, zdravotně nezávadný; bílý cín pod 13 °C přechází v šedý = <mark>cínový mor</mark></dd>
+<dt>Užití</dt><dd>pocínování konzerv, staniol, tabulové sklo · <b>bronz</b> = Sn + Cu · <b>pájka</b> = Sn + Pb · liteřina = Sn + Pb + Sb</dd>
+<dt>Sloučeniny</dt><dd>Sn(IV) stálejší · SnO₂ glazury · SnS₂ „musivní zlato“ · SnH₄ jedovatý plyn</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">Pb</span><div><h3>Olovo</h3><p>Plumbum · Z = 82 · kov</p></div></header>
+<dl>
+<dt>Výroba</dt><dd><span class="eq">2 PbS + 3 O₂ → 2 PbO + 2 SO₂</span> <span class="eq">PbO + C → Pb + CO</span></dd>
+<dt>Vlastnosti</dt><dd>velmi těžký (11,3 g/cm³), měkký, t. t. 327 °C, pohlcuje RTG; jedovatý</dd>
+<dt>Užití</dt><dd>akumulátory, ochrana před RTG, pájky, broky, závaží</dd>
+<dt>Sloučeniny</dt><dd>Pb(II) stálejší · PbS <b>galenit</b> · Pb₃O₄ <b>suřík</b> · PbO₂ akumulátory · PbCrO₄ chromová žluť · tetraethylolovo dříve v benzínu</dd>
+</dl></article>
+<div class="next"><button type="button" class="btn ghost" data-go="triely">← Triely</button><button class="btn col" data-practice="2">Procvičit tetrely</button><button type="button" class="btn col c3" data-go="pentely">Pentely →</button></div>
+</section>
+
+<!-- ============ PENTELY ============ -->
+<section class="view c3" id="v-pentely">
+<div class="ghead"><h2>Pentely</h2><p>5. hlavní skupina · N, P, As, Sb, Bi (Mc) · 5 valenčních elektronů ns² np³</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Ox. čísla <b>III a V</b> (N i −III). Přechod: <b>N, P nekovy → As, Sb polokovy → Bi kov</b>.</li>
+ <li>Dusík je nejvýš <b>čtyřvazný</b> (NH₄⁺), protože nemá d‑orbitaly.</li>
+ <li>Oxidy N, P kyselinotvorné · As, Sb <mark>amfoterní</mark> · Bi zásadotvorný. Molekuly N₂, P₄, As₄.</li>
+</ul></div>
+<div class="mn"><span>Básnička na pořadí</span><b><u>N</u>a <u>P</u>lavání <u>As</u>i <u>Sb</u>ěhnu <u>Bi</u>cyklem</b><i>N · P · As · Sb · Bi</i></div>
+<p class="names">Původ názvů: N – nitrium + gennao (tvořím) · P – phosphorus = světlonoš · As – arsenikon · Sb – stibium · Bi – Weissmuth = bílá hmota · Mc – Moskevská oblast</p>
+
+<article class="el"><header><span class="sym nk">N</span><div><h3>Dusík</h3><p>Nitrogenium · Z = 7 · nekov · biogenní prvek</p></div></header>
+<dl>
+<dt>Výskyt</dt><dd>vzduch (přes 78 %), dusičnany (chilský ledek NaNO₃, draselný KNO₃), bílkoviny</dd>
+<dt>Výroba</dt><dd>frakční destilace kapalného vzduchu · příprava: <span class="eq">NH₄NO₂ → N₂ + 2 H₂O</span></dd>
+<dt>Vlastnosti</dt><dd>bezbarvý plyn, velmi netečný – trojná vazba <mark>946 kJ/mol</mark>; vzdušný N₂ využijí jen nitrogenní bakterie</dd>
+<dt>Užití</dt><dd>výroba NH₃, HNO₃, hnojiv, výbušnin; inertní atmosféra; kapalný N₂ ke chlazení</dd>
+<dt>Amoniak NH₃</dt><dd>jedovatý plyn ostrého zápachu, velmi rozpustný; slabá zásada <span class="eq">NH₃ + H₂O → NH₄⁺ + OH⁻</span><br>
+výroba <span class="eq">N₂ + 3 H₂ → 2 NH₃</span> (tlak, teplota, Fe katalyzátor)<br>
+soli: NH₄Cl salmiak · NH₄NO₃ hnojivo i výbušnina (Bejrút 2020) · (NH₄)₂CO₃ cukrářské droždí</dd>
+<dt>Oxidy</dt><dd><ul>
+ <li><b>N₂O</b> – „rajský plyn“, anestetikum, bombičky</li>
+ <li><b>NO</b> – bezbarvý, v těle rozšiřuje cévy</li>
+ <li><b>NO₂</b> – červenohnědý, jedovatý, smog a kyselé deště</li></ul></dd>
+<dt>Kyseliny</dt><dd><ul>
+ <li><b>HNO₂</b> – slabá; dusitany jedovaté, konzervace masa</li>
+ <li><b>HNO₃</b> – silná kyselina a oxidační činidlo; Fe pasivuje; kůži barví žlutě (<mark>xanthoproteinová reakce</mark>)</li>
+ <li><mark>Lučavka královská</mark> = HNO₃ + HCl v poměru <b>1 : 3</b>, rozpustí Au i Pt</li>
+ <li><span class="eq">Cu + 4 HNO₃ → Cu(NO₃)₂ + 2 NO₂ + 2 H₂O</span> – vodík se neuvolňuje</li></ul></dd>
+<dt>Další</dt><dd>NaN₃ v airbazích · Pb(N₃)₂ v rozbuškách · hydrazin – raketové palivo · NI₃ výbušný</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym nk">P</span><div><h3>Fosfor</h3><p>Phosphorus · Z = 15 · nekov · biogenní prvek</p></div></header>
+<dl>
+<dt>Výskyt</dt><dd>jen vázaný: fosforit Ca₃(PO₄)₂, apatit; v kostech, NK, ATP</dd>
+<dt>Výroba</dt><dd><span class="eq">2 Ca₃(PO₄)₂ + 6 SiO₂ + 10 C → P₄ + 6 CaSiO₃ + 10 CO</span> (Brand 1669 z moči)</dd>
+<dt>Modifikace</dt><dd>
+<table class="mini"><tbody>
+<tr><td><b>bílý P₄</b></td><td>velmi jedovatý, samozápalný, <mark>pod vodou</mark>, světélkuje</td></tr>
+<tr><td><b>červený</b></td><td>nejedovatý, vzplane při 240 °C → <b>zápalky</b></td></tr>
+<tr><td><b>černý</b></td><td>vodivý, <b>nejstálejší</b> → polovodiče</td></tr>
+<tr><td><b>fialový</b></td><td>z červeného při 550 °C</td></tr>
+</tbody></table></dd>
+<dt>Sloučeniny</dt><dd><ul>
+ <li><b>PH₃</b> fosfan – obdoba amoniaku, jedovatý · fosfidy – jedy na hlodavce</li>
+ <li><b>P₄O₁₀</b> – <mark>nejúčinnější sušidlo</mark>; <span class="eq">P₄O₁₀ + 6 H₂O → 4 H₃PO₄</span></li>
+ <li><b>H₃PO₂</b> jednosytná · <b>H₃PO₃</b> dvojsytná · <b>H₃PO₄</b> trojsytná (kola, hnojiva) · <b>H₄P₂O₇</b> čtyřsytná</li>
+ <li>hnojiva: superfosfát, NPK (Cererit)</li></ul></dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">Bi</span><div><h3>Arsen, antimon, bismut</h3><p>As, Sb polokovy · Bi kov</p></div></header>
+<dl>
+<dt>Vlastnosti</dt><dd>z kyselin vodík neuvolňují, jsou amfoterní; ox. čísla −III, +III, +V; získávají se redukcí ze sulfidů</dd>
+<dt>Výskyt</dt><dd>arsenopyrit FeAsS · antimonit Sb₂S₃ · bismutin Bi₂S₃</dd>
+<dt>Užití</dt><dd>GaAs polovodič · <b>arsenik</b> As₂O₃ – prudký jed · Sb do pájek a akumulátorů · <b>Woodův kov</b> (Bi + Pb + Sn + Cd) taje při 70 °C</dd>
+</dl></article>
+<div class="next"><button type="button" class="btn ghost" data-go="tetrely">← Tetrely</button><button class="btn col" data-practice="3">Procvičit pentely</button><button type="button" class="btn" data-go="basnicky">Básničky →</button></div>
+</section>
+
+<!-- ============ BÁSNIČKY ============ -->
+<section class="view" id="v-basnicky">
+<h2>Básničky a oslí můstky</h2>
+<p class="lead">Čím hloupější věta, tím líp drží. Řekni si ji nahlas a hned k ní, co znamená.</p>
+<h3>Pořadí prvků ve skupině</h3>
+<div class="mn c1"><span>Triely</span><b><u>B</u>ěžkyně <u>Al</u>ena <u>Ga</u>lantně <u>In</u>kasuje <u>Tl</u>esk</b><i>B · Al · Ga · In · Tl</i></div>
+<div class="mn c2"><span>Tetrely</span><b><u>C</u>o <u>Si</u>, <u>Ge</u>rtrudo, <u>Sn</u>ědla? <u>P</u>lum<u>b</u>um – olovo v žaludku!</b><i>C · Si · Ge · Sn · Pb</i></div>
+<div class="mn c3"><span>Pentely</span><b><u>N</u>a <u>P</u>lavání <u>As</u>i <u>Sb</u>ěhnu <u>Bi</u>cyklem</b><i>N · P · As · Sb · Bi</i></div>
+<div class="mn"><span>Polokovy</span><b>Polokovy jdou po schodech dolů doprava: B → Si, Ge → As, Sb</b><i>v tabulce leží na úhlopříčce</i></div>
+<h3>Pojmy, které se pletou</h3>
+<div class="mns" id="mns"></div>
+</section>
+
+<!-- ============ ROVNICE ============ -->
+<section class="view" id="v-rovnice">
+<h2>Rovnice k zapamatování</h2>
+<p class="lead">Zapni zakrytí, řekni si pravou stranu nahlas a klepnutím ji zkontroluj.</p>
+<div class="chips"><button class="chip" id="hideBtn" aria-pressed="false">Zakrýt produkty</button></div>
+<div id="eqs"></div>
+</section>
+
+<!-- ============ KARTIČKY ============ -->
+<section class="view" id="v-karticky">
+<h2>Kartičky</h2>
+<p class="lead">Klepni na kartičku a otoč ji. Co umíš, zmizí. Co neumíš, vrátí se za chvíli znovu, dokud to nebudeš umět.</p>
+<div class="chips" id="fcg"></div>
+<div id="fc"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="view" id="v-test">
+<h2>Test</h2>
+<p class="lead">Vyber skupinu a počet otázek. Po každé odpovědi uvidíš vysvětlení, na konci známku a přehled chyb.</p>
+<div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ============ TAHÁK ============ -->
+<section class="view" id="v-tahak">
+<h2>Tahák na jednu obrazovku</h2>
+<p class="lead">Na mobilu si udělej snímek obrazovky a dej ho jako tapetu nebo zamykací obrazovku. Při každém pohledu na telefon se kousek zopakuje.</p>
+<div class="sheet">
+ <div class="sh-t">Triely · Tetrely · Pentely</div>
+ <div class="sh c1"><b>Triely – B Al Ga In Tl</b>
+  <p>3 e⁻ · ox. č. III (Tl I) · B polokov</p>
+  <p>Borany: B₂H₆, vazba <mark>B–H–B</mark> (2 e⁻ / 3 atomy)</p>
+  <p>Al: elektrolýza Al₂O₃ + <mark>kryolit</mark> · amfoterní · pasivace</p>
+  <p>Ga taje 30 °C · korund Al₂O₃ · dural Al+Cu</p></div>
+ <div class="sh c2"><b>Tetrely – C Si Ge Sn Pb</b>
+  <p>4 e⁻ · ox. č. II, IV · Si, Ge polokovy</p>
+  <p>Diamant 10 nevodí · grafit 1 vodí</p>
+  <p>CO jed: Hb <mark>300×</mark> · CO₂ skleník · HF leptá sklo</p>
+  <p>NaHCO₃ jedlá soda · Na₂CO₃ soda · Solvay</p>
+  <p>P = díra (3. sk.) · N = navíc e⁻ (5. sk.)</p>
+  <p><mark>cínový mor &lt; 13 °C</mark> · bronz Sn+Cu · PbS galenit</p></div>
+ <div class="sh c3"><b>Pentely – N P As Sb Bi</b>
+  <p>5 e⁻ · ox. č. III, V · N max. 4vazný</p>
+  <p>N≡N 946 kJ/mol · N₂ + 3 H₂ → 2 NH₃</p>
+  <p>Lučavka HNO₃ : HCl = <mark>1 : 3</mark> · N₂O rajský plyn</p>
+  <p>bílý P pod vodou · červený zápalky · černý nejstálejší</p>
+  <p>H₃PO₂/₃/₄ → 1/2/3sytná · P₄O₁₀ sušidlo</p></div>
+</div>
+</section>
+
+<!-- ============ POZNÁMKY ============ -->
+<section class="view" id="v-poznamky">
+<h2>Moje poznámky</h2>
+<p class="lead">Piš si sem, co ti nejde nebo co řekla paní učitelka navíc. Ukládá se to samo do tohoto telefonu.</p>
+<div class="note-g"><label for="n0">Obecně</label><textarea id="n0" data-n="0" placeholder="Třeba: co bude u zkoušení, termín…"></textarea></div>
+<div class="note-g c1"><label for="n1">Triely</label><textarea id="n1" data-n="1"></textarea></div>
+<div class="note-g c2"><label for="n2">Tetrely</label><textarea id="n2" data-n="2"></textarea></div>
+<div class="note-g c3"><label for="n3">Pentely</label><textarea id="n3" data-n="3"></textarea></div>
+<p class="saved" id="savedTxt" aria-live="polite"></p>
+
+<h2 style="margin-top:30px">Záloha pokroku</h2>
+<p class="lead">Plán, kartičky, nejlepší výsledky testů i poznámky jsou uložené jen v tomhle telefonu. Jednou za čas si zkopíruj zálohu a vlož ji třeba do aplikace Poznámky.</p>
+<div class="row" style="margin-top:0"><button class="btn" id="bkCopy" type="button">Zkopírovat zálohu</button><button class="btn ghost" id="bkShow" type="button">Obnovit ze zálohy</button></div>
+<div id="bkBox" hidden style="margin-top:14px;max-width:560px">
+ <textarea id="bkText" placeholder="Sem vlož zkopírovanou zálohu" style="min-height:100px"></textarea>
+ <div class="row"><button class="btn" id="bkLoad" type="button">Obnovit</button></div>
+</div>
+<p class="saved" id="bkMsg" aria-live="polite"></p>
+</section>
+
+<p class="note">Zpracováno z prezentací Triely, Tetrely a Pentely.</p>
+</main>
+
+<script>
+{
+const EL=[
+['B','bor','Borum',5,1,'polokov','Velmi tvrdý (9), regulační tyče v jaderných reaktorech. Základ boranů – diboran B₂H₆.'],
+['C','uhlík','Carboneum',6,2,'nekov','Diamant, grafit, grafen, fullereny. Biogenní prvek, řetězení atomů.'],
+['N','dusík','Nitrogenium',7,3,'nekov','Přes 78 % vzduchu. Trojná vazba N≡N, proto je velmi netečný.'],
+['Al','hliník','Aluminium',13,1,'kov','3. nejrozšířenější prvek v zemské kůře. Elektrolýza Al₂O₃ s kryolitem, amfoterní, pasivace.'],
+['Si','křemík','Silicium',14,2,'polokov','Po kyslíku nejrozšířenější prvek na Zemi. Polovodič, čipy, sklo.'],
+['P','fosfor','Phosphorus',15,3,'nekov','Bílý (jedovatý, pod vodou), červený (zápalky), černý (nejstálejší).'],
+['Ga','gallium','Gallium',31,1,'kov','Taje při 30 °C. GaAs v LED diodách a laserech.'],
+['Ge','germanium','Germanium',32,2,'polokov','Polovodič, optická vlákna. Pojmenován po Německu.'],
+['As','arsen','Arsenicum',33,3,'polokov','Arsenik As₂O₃ je prudký jed. GaAs je polovodič.'],
+['In','indium','Indium',49,1,'kov','LCD a dotykové displeje. Má 85 umělých izotopů.'],
+['Sn','cín','Stannum',50,2,'kov','Pod 13 °C cínový mor. Bronz (Sn + Cu), pájka (Sn + Pb).'],
+['Sb','antimon','Stibium',51,3,'polokov','Antimonit Sb₂S₃. Pájky, akumulátory, liteřina.'],
+['Tl','thallium','Thallium',81,1,'kov','Převládá oxidační číslo I. Soli Tl jsou prudce jedovaté.'],
+['Pb','olovo','Plumbum',82,2,'kov','11,3 g/cm³, měkké. Akumulátory, ochrana před RTG, jedovaté.'],
+['Bi','bismut','Bismuthum',83,3,'kov','Jediný kov 5. skupiny. Woodův kov taje při 70 °C.']];
+const GN=['','Triely','Tetrely','Pentely'],GID=['','triely','tetrely','pentely'];
+const pt=document.getElementById('pt'),info=document.getElementById('info');
+pt.insertAdjacentHTML('beforeend',EL.map((e,i)=>`<button class="tile ${e[5]} c${e[4]}" data-i="${i}" aria-pressed="false" aria-label="${e[1]}"><span class="z">${e[3]}</span><b>${e[0]}</b><small>${e[1]}</small></button>`).join(''));
+function show(i){const e=EL[i];
+ pt.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.i==i));
+ info.className='info c'+e[4];
+ info.innerHTML=`<div class="big">${e[0]}</div><h3 style="margin:.3em 0 .2em">${e[1][0].toUpperCase()+e[1].slice(1)} <span class="meta">(${e[2]})</span></h3><p class="meta">Z = ${e[3]} · ${e[5]} · ${GN[e[4]]}</p><p>${e[6]}</p><button type="button" class="lk" data-go="${GID[e[4]]}">Výpisky: ${GN[e[4]].toLowerCase()} →</button>`;}
+pt.addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(t)show(+t.dataset.i)});
+show(3);
+
+const EQ=[
+[1,'Výroba boru','B₂O₃ + 3 Mg','→','2 B + 3 MgO'],
+[1,'Výroba hliníku (elektrolýza)','2 Al₂O₃','→','4 Al + 3 O₂'],
+[1,'Hliník + kyselina','2 Al + 6 HCl','→','2 AlCl₃ + 3 H₂'],
+[1,'Hliník + zásada','2 Al + 2 NaOH + 6 H₂O','→','2 Na[Al(OH)₄] + 3 H₂'],
+[2,'Ethyn z karbidu','CaC₂ + 2 H₂O','→','Ca(OH)₂ + HC≡CH'],
+[2,'Pálení vápence','CaCO₃','→','CaO + CO₂'],
+[2,'Krasové jevy','CaCO₃ + CO₂ + H₂O','⇄','Ca(HCO₃)₂'],
+[2,'Solvay – 1. krok','NaCl + NH₃ + CO₂ + H₂O','→','NaHCO₃ + NH₄Cl'],
+[2,'Solvay – 2. krok','2 NaHCO₃','→','Na₂CO₃ + H₂O + CO₂'],
+[2,'Výroba křemíku','SiO₂ + 2 C','→','Si + 2 CO'],
+[2,'Leptání skla','SiO₂ + 4 HF','→','SiF₄ + 2 H₂O'],
+[2,'Výroba cínu','SnO₂ + 2 C','→','Sn + 2 CO'],
+[2,'Pražení galenitu','2 PbS + 3 O₂','→','2 PbO + 2 SO₂'],
+[2,'Redukce PbO','PbO + C','→','Pb + CO'],
+[3,'Syntéza amoniaku','N₂ + 3 H₂','→','2 NH₃'],
+[3,'Příprava dusíku','NH₄NO₂','→','N₂ + 2 H₂O'],
+[3,'Amoniak v laboratoři','NH₄Cl + NaOH','→','NH₃ + NaCl + H₂O'],
+[3,'Cu + konc. HNO₃','Cu + 4 HNO₃','→','Cu(NO₃)₂ + 2 NO₂ + 2 H₂O'],
+[3,'Výroba fosforu','2 Ca₃(PO₄)₂ + 6 SiO₂ + 10 C','→','P₄ + 6 CaSiO₃ + 10 CO'],
+[3,'Kyselina fosforečná','P₄O₁₀ + 6 H₂O','→','4 H₃PO₄']];
+const eqs=document.getElementById('eqs'),hb=document.getElementById('hideBtn');
+eqs.innerHTML=[1,2,3].map(g=>`<div class="eqg c${g}"><h3>${GN[g]}</h3>${EQ.filter(q=>q[0]===g).map(q=>`<div class="eqr"><span>${q[1]}</span><div class="f">${q[2]} ${q[3]} <span class="prod">${q[4]}</span></div></div>`).join('')}</div>`).join('');
+hb.addEventListener('click',()=>{const on=hb.getAttribute('aria-pressed')!=='true';hb.setAttribute('aria-pressed',on);eqs.classList.toggle('hide',on);eqs.querySelectorAll('.prod').forEach(p=>p.classList.remove('show'))});
+eqs.addEventListener('click',ev=>{const p=ev.target.closest('.prod');if(p&&eqs.classList.contains('hide'))p.classList.toggle('show')});
+
+const Q=[
+[1,'Kolik valenčních elektronů mají triely?','3 (ns² np¹)',['2 (ns²)','4 (ns² np²)','13'],'Číslo hlavní skupiny = počet valenčních elektronů.'],
+[1,'Který prvek 3. skupiny je polokov?','bor',['hliník','gallium','thallium'],'Bor je jediný polokov skupiny a tvoří jen kovalentní sloučeniny.'],
+[1,'Jaké oxidační číslo převládá u thallia?','I',['III','II','V'],'U B, Al, Ga, In převládá III, u thallia I.'],
+[1,'Jak se vyrábí hliník?','elektrolýzou taveniny Al₂O₃ s kryolitem',['redukcí bauxitu koksem','frakční destilací','pražením sulfidu'],'2 Al₂O₃ → 4 Al + 3 O₂; kryolit snižuje teplotu tání.'],
+[1,'K čemu slouží kryolit při výrobě hliníku?','snižuje teplotu tání Al₂O₃',['je zdrojem hliníku','slouží jako katalyzátor','odstraňuje vodu z bauxitu'],'Kryolit Na₃[AlF₆] umožní tavit oxid hlinitý při nižší teplotě.'],
+[1,'Proč hliník na vzduchu nekoroduje?','chrání ho tenká vrstvička oxidu (pasivace)',['je ušlechtilý kov','nereaguje s kyslíkem','je pokryt kryolitem'],'Pasivační vrstva Al₂O₃ brání další oxidaci.'],
+[1,'Co znamená, že je hliník amfoterní?','reaguje s kyselinami i se zásadami',['vede teplo i elektřinu','je kujný i tažný','tvoří jen kovalentní vazby'],'Al + HCl → AlCl₃ + H₂; Al + NaOH + H₂O → Na[Al(OH)₄] + H₂.'],
+[1,'Co je základem boranů?','diboran B₂H₆',['boran BH₃','borax Na₂B₄O₇','kyselina boritá'],'Samotný BH₃ není stálý; základní je diboran.'],
+[1,'Co platí pro třístředovou vazbu B–H–B?','2 elektrony drží pohromadě 3 atomy',['3 elektrony drží 2 atomy','jde o iontovou vazbu','vzniká mezi třemi atomy boru'],'Bor má jen 3 elektrony na 4 vazby – elektronově deficitní vazba.'],
+[1,'Který nerost je oxid hlinitý (jeho odrůdy jsou rubín a safír)?','korund',['bauxit','kryolit','borax'],'Korund = Al₂O₃; bauxit je Al₂O₃·nH₂O.'],
+[1,'Jaký vzorec má kamenec?','KAl(SO₄)₂·12 H₂O',['Na₃[AlF₆]','Al₂O₃·nH₂O','(CH₃COO)₃Al'],'Síran draselno-hlinitý dodekahydrát – po holení, antiperspiranty.'],
+[1,'Který prvek taje už při 30 °C?','gallium',['indium','hliník','bor'],'Gallium taje v dlani; s In a Sn tvoří tekutou slitinu místo rtuti.'],
+[1,'Dural je slitina hliníku hlavně s:','mědí (+ Mg, Mn)',['cínem','železem','olovem'],'Dural je pevnější a tvrdší než čistý hliník.'],
+[1,'Co je aluminotermie?','výroba kovů redukcí hliníkem',['výroba hliníku elektrolýzou','pasivace hliníku','tavení bauxitu'],'Hliník redukuje oxidy Mn, Cr, V na kovy.'],
+[1,'Která sloučenina boru je tvrdá jako diamant?','nitrid boritý BN',['kyselina boritá','borax','diboran'],'BN se používá na povrch obráběcích nástrojů.'],
+[2,'Jaká oxidační čísla mají tetrely?','II a IV',['III a V','I a III','jen IV'],'Odpovídá 4 valenčním elektronům ns² np².'],
+[2,'Které tetrely jsou polokovy?','křemík a germanium',['uhlík a křemík','cín a olovo','germanium a cín'],'C nekov → Si, Ge polokovy → Sn, Pb kovy.'],
+[2,'Proč je grafit měkký a vede proud?','tvoří vrstvy spojené jen slabými van der Waalsovými silami',['má vazby do čtyř směrů','je amorfní','obsahuje kovové příměsi'],'Vrstvy po sobě kloužou; diamant má pevné vazby do 4 směrů a je nevodivý.'],
+[2,'Jakou tvrdost má diamant a jakou grafit?','10 a 1',['9 a 2','10 a 5','1 a 10'],'Diamant je nejtvrdší přírodní látka, grafit jedna z nejměkčích.'],
+[2,'S kterou kyselinou SiO₂ reaguje?','HF',['HCl','H₂SO₄','HNO₃'],'SiO₂ + 4 HF → SiF₄ + 2 H₂O – proto HF leptá sklo.'],
+[2,'Proč je CO jedovatý?','váže se na hemoglobin asi 300× pevněji než kyslík',['je silná kyselina','leptá plíce','je těžší než vzduch'],'Vzniká karbonylhemoglobin a krev nepřenáší kyslík.'],
+[2,'Co je jedlá soda?','NaHCO₃',['Na₂CO₃','K₂CO₃','CaCO₃'],'Na₂CO₃ je soda, K₂CO₃ potaš, CaCO₃ vápenec.'],
+[2,'Co se vyrábí Solvayovým způsobem?','soda Na₂CO₃',['amoniak','kyselina dusičná','sklo'],'NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ → zahřátím Na₂CO₃.'],
+[2,'Která rovnice popisuje krasové jevy?','CaCO₃ + CO₂ + H₂O ⇄ Ca(HCO₃)₂',['CaCO₃ → CaO + CO₂','CaC₂ + 2 H₂O → Ca(OH)₂ + C₂H₂','C + O₂ → CO₂'],'Vápenec se s CO₂ a vodou rozpouští a zase vylučuje (krápníky).'],
+[2,'Co je cínový mor?','rozpad cínu při přeměně bílé modifikace na šedou pod 13 °C',['otrava cínem','koroze cínu v kyselině','tavení cínu nad 160 °C'],'Ve středověku se tak rozpadaly cínové nádoby v zimě.'],
+[2,'Bronz je slitina:','cínu a mědi',['cínu a olova','olova a antimonu','hliníku a mědi'],'Pájka je Sn + Pb, liteřina Sn + Pb + Sb.'],
+[2,'Galenit je:','PbS',['SnO₂','PbCO₃','Pb₃O₄'],'Galenit = sulfid olovnatý; SnO₂ je cínovec, Pb₃O₄ suřík.'],
+[2,'Suřík (minium) je:','Pb₃O₄',['PbO','PbCrO₄','PbS'],'Červený prášek do antikorozních nátěrů.'],
+[2,'Karborundum je:','SiC',['CaC₂','B₄C','WC'],'Brusný materiál podobný diamantu.'],
+[2,'Polovodič typu N vznikne přidáním prvku:','5. skupiny',['3. skupiny','4. skupiny','1. skupiny'],'Prvek 5. skupiny má o 1 elektron víc; 3. skupina dává typ P (díry).'],
+[2,'Co tvoří základ silikonů?','řetězce Si–O–Si',['řetězce Si–Si','řetězce C–C','krystaly SiO₂'],'Silikony (siloxany) jsou stálé, střídají se v nich atomy Si a O.'],
+[2,'Který prvek je po kyslíku nejrozšířenější na Zemi?','křemík',['uhlík','hliník','dusík'],'Hliník je třetí nejrozšířenější prvek v zemské kůře.'],
+[2,'Co vzniká reakcí karbidu vápenatého s vodou?','ethyn (acetylen)',['methan','CO₂','vodík'],'CaC₂ + 2 H₂O → Ca(OH)₂ + HC≡CH.'],
+[2,'Proč se aktivní uhlí používá v plynových maskách?','má obrovský vnitřní povrch a adsorbuje látky',['reaguje s jedy na vodu','je vodivé','uvolňuje kyslík'],'Vnitřní povrch až 3000 m²/g.'],
+[3,'Proč je dusík nejvýše čtyřvazný?','nemá d‑orbitaly, nemůže tvořit excitovaný stav',['má jen 3 elektrony','je plyn','tvoří trojnou vazbu'],'Čtyřvazný je v kationtu NH₄⁺.'],
+[3,'Který prvek 5. skupiny je kov?','bismut',['arsen','antimon','fosfor'],'N, P nekovy · As, Sb polokovy · Bi kov.'],
+[3,'Proč je molekula N₂ velmi netečná?','má velmi pevnou trojnou vazbu (946 kJ/mol)',['je dvouatomová','je lehčí než vzduch','nemá elektrony'],'Proto vzdušný dusík umějí využít jen nitrogenní bakterie.'],
+[3,'Jak se vyrábí amoniak?','N₂ + 3 H₂ → 2 NH₃ za vysokého tlaku s Fe katalyzátorem',['NH₄Cl + NaOH','rozkladem bílkovin','destilací vzduchu'],'Přímá syntéza z prvků; NH₄Cl + NaOH je laboratorní příprava.'],
+[3,'Co je lučavka královská?','HNO₃ + HCl v poměru 1 : 3',['HNO₃ + H₂SO₄ 1 : 1','HCl + HF 1 : 3','HNO₃ + HCl 3 : 1'],'Rozpouští i zlato a platinu.'],
+[3,'Který oxid je „rajský plyn“?','N₂O',['NO','NO₂','N₂O₅'],'Anestetikum, šlehačkové bombičky.'],
+[3,'Který oxid dusíku je červenohnědý jedovatý plyn?','NO₂',['N₂O','NO','N₂O₅'],'Složka smogu, způsobuje kyselé deště.'],
+[3,'Jak se uchovává bílý fosfor?','pod vodou',['v petroleji','na vzduchu v tmavé lahvi','v sirouhlíku'],'Je samozápalný; v CS₂ se rozpouští.'],
+[3,'Která modifikace fosforu se používá na zápalky?','červený',['bílý','černý','fialový'],'Třením se mění na samozápalný bílý P; sám je nejedovatý.'],
+[3,'Která modifikace fosforu je nejstálejší?','černý',['bílý','červený','fialový'],'Černý fosfor je vrstevnatý, kovově lesklý a vodivý.'],
+[3,'Kolikasytná je kyselina H₃PO₄?','trojsytná',['jednosytná','dvojsytná','čtyřsytná'],'Tvoří 3 řady solí: dihydrogen-, hydrogen- a fosforečnany.'],
+[3,'Kolikasytná je kyselina H₃PO₂?','jednosytná',['trojsytná','dvojsytná','nesytná'],'Jen jeden H je vázaný přes kyslík a odštěpí se jako H⁺.'],
+[3,'Která látka je nejúčinnější sušidlo?','P₄O₁₀',['NaCl','CO₂','N₂O'],'Silně hygroskopický; s vodou dává H₃PO₄.'],
+[3,'Která látka je v airbazích?','azid sodný NaN₃',['dusičnan amonný','hydrazin','chlorid amonný'],'Azid olovnatý a stříbrný se dávají do rozbušek.'],
+[3,'Chilský ledek je:','NaNO₃',['KNO₃','NH₄NO₃','Ca(NO₃)₂'],'KNO₃ je draselný ledek (salnitr).'],
+[3,'Co je arsenik?','oxid arsenitý As₂O₃',['arsenid galia','sulfid arsenu','arsan AsH₃'],'Velmi jedovatý, známý jed travičů.'],
+[3,'Při jaké teplotě taje Woodův kov?','asi 70 °C',['asi 30 °C','asi 327 °C','asi 660 °C'],'Slitina Bi, Pb, Sn a Cd.'],
+[3,'Proč HNO₃ barví kůži žlutě?','xanthoproteinová reakce s bílkovinami',['vzniká NO₂','oxiduje železo v kůži','vytváří dusitany'],'Typický důkaz bílkovin.'],
+[3,'Jaký charakter mají oxidy N a P?','kyselinotvorný',['zásadotvorný','amfoterní','neutrální'],'Oxidy As, Sb jsou amfoterní, oxid Bi zásadotvorný.']];
+
+const quiz=document.getElementById('quiz');
+const GL=['Vše','Triely','Tetrely','Pentely'];
+let cfg={g:0,n:10},run=null;
+function best(){try{return JSON.parse(localStorage.getItem('tpt-best')||'{}')}catch(e){return{}}}
+function saveBest(k,v){try{const b=best();if(!(b[k]>=v)){b[k]=v;localStorage.setItem('tpt-best',JSON.stringify(b))}}catch(e){}}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(){return Q.filter(q=>!cfg.g||q[0]===cfg.g)}
+function setup(){
+ const b=best(),k=cfg.g+'';
+ quiz.innerHTML=`<p class="lbl">Skupina</p><div class="chips" id="cg">${GL.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${cfg.g===i}">${g}</button>`).join('')}</div>
+ <p class="lbl">Počet otázek</p><div class="chips" id="cn">${[10,20,0].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${cfg.n===n}">${n||'všechny'}</button>`).join('')}</div>
+ <div class="row"><button class="btn" id="go">Spustit test</button></div>
+ <p class="note">K dispozici ${pool().length} otázek${b[k]!=null?` · tvůj nejlepší výsledek: ${b[k]} %`:''}.</p>`;
+ quiz.querySelector('#cg').onclick=e=>{const t=e.target.closest('[data-g]');if(t){cfg.g=+t.dataset.g;setup()}};
+ quiz.querySelector('#cn').onclick=e=>{const t=e.target.closest('[data-n]');if(t){cfg.n=+t.dataset.n;setup()}};
+ quiz.querySelector('#go').onclick=()=>start(shuf(pool()).slice(0,cfg.n||undefined));
+}
+function start(list){run={list,i:0,ok:0,wrong:[]};ask()}
+function ask(){
+ const q=run.list[run.i],opts=shuf([q[2],...q[3]]),tot=run.list.length;
+ quiz.innerHTML=`<div class="qmeta"><span>Otázka ${run.i+1} z ${tot}</span><span>${GL[q[0]]} · správně ${run.ok}</span></div>
+ <div class="bar"><i style="width:${run.i/tot*100}%"></i></div>
+ <p class="q">${q[1]}</p><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="fb"></div>`;
+ const bs=[...quiz.querySelectorAll('.opt')];
+ bs.forEach(b=>b.onclick=()=>{
+  const good=b.textContent===q[2];
+  bs.forEach(x=>{x.disabled=true;if(x.textContent===q[2])x.classList.add('ok')});
+  if(good)run.ok++;else{b.classList.add('bad');run.wrong.push(q)}
+  const last=run.i===tot-1;
+  quiz.querySelector('#fb').innerHTML=`<div class="why" style="border-color:var(${good?'--ok':'--bad'})"><b>${good?'Správně!':'Špatně.'}</b> ${q[4]}</div><div class="row"><button class="btn" id="nx">${last?'Výsledek':'Další otázka'}</button></div>`;
+  const nx=quiz.querySelector('#nx');nx.focus({preventScroll:true});
+  nx.onclick=()=>{run.i++;last?done():ask()};
+ });
+}
+function done(){
+ const tot=run.list.length,p=Math.round(run.ok/tot*100);
+ const z=p>=90?1:p>=75?2:p>=50?3:p>=30?4:5;
+ const msg=['','Výborně, to umíš!','Chvalitebně – jen pár drobností.','Dobře, ale ještě zopakuj chyby.','Dostatečně – projdi si výpisky znovu.','Zatím to nejde – nejdřív výpisky, pak znovu test.'][z];
+ if(tot>=10)saveBest(cfg.g+'',p);
+ quiz.innerHTML=`<div class="res">${run.ok} / ${tot}</div><p style="font-size:20px;margin:.3em 0"><b>${p} % · známka ${z}</b> – ${msg}</p>
+ ${run.wrong.length?`<div class="miss"><b>Na tohle se podívej:</b><ol>${run.wrong.map(q=>`<li>${q[1]}<br>Správně: <em>${q[2]}</em></li>`).join('')}</ol></div>`:'<p>Bez jediné chyby.</p>'}
+ <div class="row">${run.wrong.length?'<button class="btn" id="rw">Zopakovat jen chyby</button>':''}<button class="btn ghost" id="ag">Nový test</button></div>`;
+ const rw=quiz.querySelector('#rw');if(rw){const w=run.wrong;rw.onclick=()=>start(shuf(w))}
+ quiz.querySelector('#ag').onclick=setup;
+}
+setup();
+
+// ---------- úložiště ----------
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+// ---------- básničky ----------
+const MN=[
+[0,'Amfoterní','Jako <b>amfibie</b> – žije ve vodě i na souši. Amfoterní látka reaguje s kyselinou i se zásadou (Al, Al₂O₃, As, Sb).'],
+[0,'Oxidační čísla','Nejvyšší = číslo skupiny, druhé o 2 menší: triely III (I), tetrely IV a II, pentely V a III.'],
+[1,'Kryolit','<b>Kryo</b> = chlad → kryolit „ochladí“ tavení, sníží teplotu tání Al₂O₃.'],
+[1,'Gallium 30 °C','Taje v dlani – ruka má 36 °C, gallium jen 30 °C.'],
+[1,'Třístředová vazba','Dva elektrony, tři kamarádi: B–H–B. Bor má jen 3 elektrony na 4 vazby, tak se dělí.'],
+[2,'Diamant vs. grafit','Diamant = <b>desítka</b> (tvrdost 10), grafit = <b>tužka jednička</b> (tvrdost 1, píše a vede proud).'],
+[2,'CO je jed','CO je vetřelec v krvi – na hemoglobin se drží <b>300×</b> pevněji než kyslík.'],
+[2,'Typ P a N','<b>P</b> = „Plus díra“, chybí elektron (prvek 3. skupiny). <b>N</b> = „Navíc“ elektron (prvek 5. skupiny).'],
+[2,'Cínový mor','Třináctka je smolná: pod <b>13 °C</b> bílý cín „onemocní“ a rozpadne se na šedý.'],
+[2,'Soda vs. jedlá soda','Jedlá soda má <b>H</b> navíc – NaHCO₃, H jako „do hrnce“. Soda Na₂CO₃ leptá.'],
+[3,'Lučavka královská','„Jedna dusičná, tři solné – zlato se rozplyne.“ HNO₃ : HCl = <b>1 : 3</b>.'],
+[3,'Sytnost kyselin fosforu','Počet kyslíků minus 1: H₃PO₂ → 1, H₃PO₃ → 2, H₃PO₄ → 3sytná.'],
+[3,'Bílý fosfor','Jako ryba – ve vodě v bezpečí, na vzduchu chytne a hoří.'],
+[3,'Dusík je líný','N≡N drží trojnou vazbou (946 kJ/mol), proto skoro s ničím nereaguje.']];
+document.getElementById('mns').innerHTML=MN.map(m=>`<div class="mi${m[0]?' c'+m[0]:''}"><b>${m[1]}</b><p>${m[2]}</p></div>`).join('');
+
+// ---------- plán ----------
+const PLAN=[
+[1,'Den 1 – Triely',[['Přečíst záložku Triely (8 min)','triely'],['Říct nahlas básničku trielů','basnicky'],['Kartičky Triely, dokud nejsou všechny „umím“','karticky',1],['Večer: 5 minut tahák','tahak']]],
+[2,'Den 2 – Tetrely',[['Ráno: kartičky z včerejška','karticky'],['Přečíst záložku Tetrely (8 min)','tetrely'],['Básnička tetrelů + diamant vs. grafit','basnicky'],['Kartičky Tetrely','karticky',2]]],
+[3,'Den 3 – Pentely',[['Ráno: kartičky Vše, 5 minut','karticky',0],['Přečíst záložku Pentely (8 min)','pentely'],['Básnička pentelů + lučavka 1 : 3','basnicky'],['Kartičky Pentely','karticky',3]]],
+[0,'Den 4 – Rovnice',[['Rovnice: zakrýt produkty a projít 2×','rovnice'],['Kartičky Rovnice','karticky',4],['Test – Vše, 10 otázek','test']]],
+[0,'Den 5 – Zkouška nanečisto',[['Test – Vše, 20 otázek','test'],['Zopakovat jen chyby','test'],['Srovnání skupin na Přehledu','prehled'],['Večer: tahák a spát','tahak']]]];
+let doneP=load('tpt-plan',{});
+function drawPlan(){
+ let n=0,d=0;
+ document.getElementById('plan').innerHTML=PLAN.map((day,i)=>{const dd=day[2].filter((t,j)=>doneP[i+'-'+j]).length;n+=day[2].length;d+=dd;
+  return `<div class="day${day[0]?' c'+day[0]:''}"><h3>${day[1]}<small>${dd}/${day[2].length} · ~15 min</small></h3>${day[2].map((t,j)=>{const id=i+'-'+j,ok=!!doneP[id];return `<div class="task${ok?' done':''}"><input type="checkbox" id="t${id}" data-id="${id}"${ok?' checked':''}><label for="t${id}">${t[0]}</label><button type="button" class="lk" data-go="${t[1]}"${t[2]!=null?` data-fg="${t[2]}"`:''}>Otevřít</button></div>`}).join('')}</div>`}).join('');
+ document.getElementById('planBar').style.width=(d/n*100)+'%';
+ document.getElementById('planTxt').textContent=`${d} z ${n} hotovo`;
+}
+document.getElementById('plan').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)doneP[id]=1;else delete doneP[id];save('tpt-plan',doneP);drawPlan()});
+drawPlan();
+
+// ---------- kartičky ----------
+const CARDS=[...Q.map((q,i)=>({id:'q'+i,g:q[0],f:q[1],a:q[2],x:q[4]})),...EQ.map((e,i)=>({id:'e'+i,g:4,f:`${e[1]}:<br>${e[2]} ${e[3]} ?`,a:e[4],x:''}))];
+const FCG=['Vše','Triely','Tetrely','Pentely','Rovnice'];
+let box=load('tpt-box',{}),fg=0,deck=[],flipped=false,known=0;
+const fc=document.getElementById('fc'),fcg=document.getElementById('fcg');
+function fcChips(){fcg.innerHTML=FCG.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${fg===i}">${g}</button>`).join('')}
+function fcStart(){
+ const all=CARDS.filter(c=>!fg||c.g===fg);
+ deck=shuf(all).sort((a,b)=>(box[a.id]||0)-(box[b.id]||0));known=0;flipped=false;fcChips();fcDraw();
+}
+function fcDraw(){
+ const all=CARDS.filter(c=>!fg||c.g===fg),learned=all.filter(c=>box[c.id]>0).length;
+ if(!deck.length){fc.innerHTML=`<div class="sum" style="--c:var(--ok);max-width:560px"><h3>Hotovo!</h3><p style="margin:0">Všech ${all.length} kartiček v balíčku „${FCG[fg]}“ je za tebou. Umíš ${learned} z ${all.length}.</p><div class="row"><button class="btn" id="fcAgain">Projít znovu</button><button class="btn ghost" id="fcReset">Vymazat pokrok</button></div></div>`;
+  fc.querySelector('#fcAgain').onclick=fcStart;fc.querySelector('#fcReset').onclick=()=>{all.forEach(c=>delete box[c.id]);save('tpt-box',box);fcStart()};return}
+ const c=deck[0],cc=c.g===4?'':' c'+c.g;
+ fc.innerHTML=`<div class="fcs"><span>Zbývá ${deck.length}</span><span>Umíš ${learned} z ${all.length}</span></div>
+ <button class="card${cc}${flipped?' flip':''}" id="card" aria-live="polite"><div class="tag">${FCG[c.g]}</div><div class="fq">${c.f}</div>${flipped?`<div class="fa">${c.a}</div>${c.x?`<div class="fx">${c.x}</div>`:''}`:'<span class="hint">Klepni pro odpověď</span>'}</button>
+ ${flipped?'<div class="fcb"><button class="btn no" id="no">Neumím</button><button class="btn yes" id="yes">Umím</button></div>':''}`;
+ fc.querySelector('#card').onclick=()=>{flipped=!flipped;fcDraw()};
+ if(flipped){
+  fc.querySelector('#yes').onclick=()=>{box[c.id]=(box[c.id]||0)+1;save('tpt-box',box);deck.shift();flipped=false;fcDraw()};
+  fc.querySelector('#no').onclick=()=>{box[c.id]=0;save('tpt-box',box);deck.shift();deck.splice(Math.min(3,deck.length),0,c);flipped=false;fcDraw()};
+ }
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-fg]');if(a){fg=+a.dataset.fg;fcStart()}});
+fcg.addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t){fg=+t.dataset.g;fcStart()}});
+fcStart();
+
+// ---------- poznámky ----------
+let notes=load('tpt-notes',{}),nt=null;
+const savedTxt=document.getElementById('savedTxt');
+document.querySelectorAll('#v-poznamky textarea[data-n]').forEach(t=>{t.value=notes[t.dataset.n]||'';
+ t.addEventListener('input',()=>{notes[t.dataset.n]=t.value;clearTimeout(nt);nt=setTimeout(()=>{save('tpt-notes',notes);savedTxt.textContent='Uloženo'},400);savedTxt.textContent=''})});
+
+// ---------- záloha ----------
+const KEYS=['tpt-plan','tpt-box','tpt-best','tpt-notes'],bkMsg=document.getElementById('bkMsg'),bkText=document.getElementById('bkText');
+function makeBackup(){const o={};KEYS.forEach(k=>o[k]=load(k,null));return 'CHEMIE1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+document.getElementById('bkCopy').addEventListener('click',async()=>{
+ const s=makeBackup();
+ try{await navigator.clipboard.writeText(s);bkMsg.textContent='Záloha je zkopírovaná. Vlož ji do Poznámek nebo si ji pošli.'}
+ catch(e){document.getElementById('bkBox').hidden=false;bkText.value=s;bkText.select();bkMsg.textContent='Kopírování se nepovedlo – označ text v poli a zkopíruj ho ručně.'}
+});
+document.getElementById('bkShow').addEventListener('click',()=>{const b=document.getElementById('bkBox');b.hidden=!b.hidden;if(!b.hidden){bkText.value='';bkText.focus()}});
+document.getElementById('bkLoad').addEventListener('click',()=>{
+ try{const s=bkText.value.trim();if(!s.startsWith('CHEMIE1:'))throw 0;
+  const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(8)))));
+  KEYS.forEach(k=>{if(o[k]!=null)save(k,o[k])});
+  doneP=load('tpt-plan',{});box=load('tpt-box',{});notes=load('tpt-notes',{});
+  document.querySelectorAll('#v-poznamky textarea[data-n]').forEach(t=>t.value=notes[t.dataset.n]||'');
+  drawPlan();fcStart();setup();bkMsg.textContent='Hotovo, pokrok je obnovený.'}
+ catch(e){bkMsg.textContent='Tohle nevypadá jako záloha. Zkopíruj celý text, začíná „CHEMIE1:“.'}
+});
+
+// ---------- rozcestník ----------
+function reportHub(){
+ const pl=PLAN.reduce((s,d)=>s+d[2].length,0),pd=Object.keys(doneP).length;
+ const ck=CARDS.filter(c=>box[c.id]>0).length;
+ save('hub:chemie-skupiny',{pct:Math.round((pd/pl+ck/CARDS.length)/2*100),txt:`plán ${pd}/${pl} · kartičky ${ck}/${CARDS.length}`});
+}
+reportHub();
+document.addEventListener('click',()=>setTimeout(reportHub,50));
+document.addEventListener('change',()=>setTimeout(reportHub,50));
+try{const hb=document.getElementById('home');if(/github\.io$|netlify\.app$|^localhost$/.test(location.hostname)){hb.hidden=false;hb.onclick=()=>{location.href='./'}}}catch(e){}
+
+// ---------- offline aplikace ----------
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)&&!/claudeusercontent|claudemcpcontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+const VIEWS=['prehled','plan','triely','tetrely','pentely','basnicky','rovnice','karticky','test','tahak','poznamky'];
+function goView(v,push){
+ if(!VIEWS.includes(v))v='prehled';
+ VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+ document.querySelectorAll('.tabs button').forEach(a=>{if(a.dataset.go===v){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ if(push){try{history.replaceState(null,'','#'+v)}catch(e){}}
+}
+function route(){goView(location.hash.slice(1),false)}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-practice]');if(p){cfg.g=+p.dataset.practice;setup();goView('test',true);return}
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();goView(g.dataset.go,true)}
+});
+route();
+}
+</script>
+</body>
+</html>

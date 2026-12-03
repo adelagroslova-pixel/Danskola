@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Učení</title>
+<meta name="theme-color" content="#14161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Učení">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klidný rozcestník, rychle najít předmět a vidět pokrok
+   IDEA: přední strana sešitu s barevnými záložkami předmětů
+   PICTURE: karty témat s barevným proužkem a ukazatelem pokroku
+   COLOUR and TYPE: bílá a inkoust, každý předmět vlastní barva; Archivo + Source Sans 3
+   LAYOUT: jeden sloupec, předměty pod sebou, záloha na konci */
+:root{color-scheme:light;--bg:#fff;--ink:#14161c;--mute:#5a6070;--line:#e3e5ea;--card:#f6f7f9;--ok:#15803d;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121419;--ink:#eceef3;--mute:#a3a9b8;--line:#2a2e38;--card:#1a1d24;--ok:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+h1{font:800 clamp(34px,8vw,48px)/1.05 Archivo,sans-serif;margin:0 0 6px}
+h2{font:800 24px/1.1 Archivo,sans-serif;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2 i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.lead{color:var(--mute);margin:0 0 10px}
+.topic{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:0;border-left:8px solid var(--c);border-radius:0 16px 16px 0;padding:16px 18px;margin:0 0 12px;cursor:pointer;min-height:44px}
+.topic b{display:block;font:800 21px/1.2 Archivo,sans-serif}
+.topic p{margin:4px 0 10px;color:var(--mute);font-size:16px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.pr{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-top:6px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--mute)}
+.btn{font:700 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+textarea{width:100%;min-height:100px;border:2px solid var(--line);border-radius:12px;padding:12px;font:15px/1.4 "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);margin-top:12px}
+.msg{font-size:15px;color:var(--ok);min-height:1.4em;margin-top:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Učení</h1>
+<p class="lead">Vyber si téma. Pokrok se ukládá v tomhle telefonu.</p>
+<div id="list"></div>
+
+<h2>Záloha všeho</h2>
+<p class="lead">Jedna záloha pro všechny předměty: pokrok, kartičky, výsledky testů i poznámky. Ulož si ji občas do Poznámek.</p>
+<div class="row"><button class="btn" id="bkCopy" type="button">Zkopírovat zálohu</button><button class="btn ghost" id="bkShow" type="button">Obnovit ze zálohy</button></div>
+<div id="bkBox" hidden><textarea id="bkText" placeholder="Sem vlož zálohu (začíná UCENI1:)"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="bkLoad" type="button">Obnovit</button></div></div>
+<p class="msg" id="bkMsg" aria-live="polite"></p>
+</main>
+<script>
+{
+// Nový předmět nebo téma = nový řádek tady + nový soubor tématu.
+const SUBJECTS=[
+ {name:'Chemie',color:'#0e7490',topics:[
+  {file:'chemie-skupiny.html',title:'Triely, tetrely, pentely',desc:'3., 4. a 5. hlavní skupina – výpisky, kartičky, test, tahák'}
+ ]}
+];
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+ document.getElementById('list').innerHTML=SUBJECTS.map(s=>`<h2 style="--c:${s.color}"><i></i>${esc(s.name)}</h2>${s.topics.map(t=>{const p=load('hub:'+t.file.replace(/\.html$/,''));const pct=p&&p.pct||0;
+  return `<button class="topic" style="--c:${s.color}" data-file="${esc(t.file)}"><b>${esc(t.title)}</b><p>${esc(t.desc)}</p><div class="bar"><i style="width:${pct}%"></i></div><div class="pr"><span>${p?esc(p.txt):'zatím nezačato'}</span><span>${pct} %</span></div></button>`}).join('')}`).join('')+'<h2>Další předměty</h2><div class="empty">Brzy přibudou.</div>';
+}
+draw();
+window.addEventListener('pageshow',draw);
+document.getElementById('list').addEventListener('click',e=>{const t=e.target.closest('[data-file]');if(t)location.href=t.dataset.file});
+
+const msg=document.getElementById('bkMsg'),txt=document.getElementById('bkText');
+function backup(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return 'UCENI1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+document.getElementById('bkCopy').onclick=async()=>{let s;try{s=backup()}catch(e){msg.textContent='Zálohu se nepodařilo vytvořit.';return}
+ try{await navigator.clipboard.writeText(s);msg.textContent='Záloha je zkopírovaná. Vlož ji do Poznámek.'}
+ catch(e){document.getElementById('bkBox').hidden=false;txt.value=s;txt.select();msg.textContent='Označ text v poli a zkopíruj ho ručně.'}};
+document.getElementById('bkShow').onclick=()=>{const b=document.getElementById('bkBox');b.hidden=!b.hidden;if(!b.hidden){txt.value='';txt.focus()}};
+document.getElementById('bkLoad').onclick=()=>{try{let s=txt.value.trim();
+ if(s.startsWith('UCENI1:')){const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(7)))));Object.keys(o).forEach(k=>localStorage.setItem(k,o[k]))}
+ else if(s.startsWith('CHEMIE1:')){const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(8)))));Object.keys(o).forEach(k=>{if(o[k]!=null)localStorage.setItem(k,JSON.stringify(o[k]))})}
+ else throw 0;
+ msg.textContent='Hotovo, pokrok je obnovený.';draw()}catch(e){msg.textContent='Tohle nevypadá jako záloha.'}};
+
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

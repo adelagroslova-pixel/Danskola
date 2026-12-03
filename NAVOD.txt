@@ -1,0 +1,52 @@
+UČENÍ – aplikace pro iPhone na GitHub Pages (zdarma)
+====================================================
+
+Soubory aplikace (nahrát všech 7, tento návod ne):
+  index.html            úvodní stránka s předměty
+  chemie-skupiny.html   téma Triely, tetrely, pentely
+  manifest.webmanifest, sw.js, icon-192.png, icon-512.png, apple-touch-icon.png
+
+
+1) ZALOŽENÍ (jednou, asi 10 minut, na počítači)
+-----------------------------------------------
+1. github.com → Sign up. Osobní účet, ne firemní, stačí bezplatný.
+2. Vpravo nahoře „+“ → New repository.
+   Repository name: uceni · zvolte Public · Create repository.
+3. Klikněte na odkaz „uploading an existing file“, přetáhněte všech
+   7 souborů → dole zelené „Commit changes“.
+4. Nahoře Settings → vlevo Pages → Source: „Deploy from a branch“,
+   Branch: main, složka „/ (root)“ → Save.
+5. Za 1–2 minuty je aplikace na adrese
+   https://VASE-UZIVATELSKE-JMENO.github.io/uceni/
+   (přesnou adresu ukáže stránka Settings → Pages nahoře).
+
+
+2) NETEŘ NA IPHONU (jednou)
+---------------------------
+1. Otevřít adresu v Safari.
+2. Sdílet (čtvereček se šipkou) → „Přidat na plochu“ → Přidat.
+3. Otevírat jen přes ikonu „Učení“. Funguje i bez internetu.
+
+
+3) AKTUALIZACE A NOVÉ PŘEDMĚTY (kolikrát chcete, zdarma)
+--------------------------------------------------------
+1. V repozitáři „uceni“: Add file → Upload files.
+2. Přetáhněte jen soubory, které vám pošlu (obvykle 1–2).
+   Stejně pojmenovaný soubor se přepíše → Commit changes.
+3. Za minutu je nová verze venku. Neteři se načte při dalším
+   otevření s internetem (někdy až napodruhé), nic nemusí dělat.
+
+Nový předmět = nový soubor tématu (např. fyzika-pohyb.html)
++ upravený index.html, aby se na úvodní stránce objevil.
+Limit GitHubu je jen asi 10 nahrání za hodinu.
+
+
+4) POKROK A POZNÁMKY
+--------------------
+- Ukládá se jen v jejím telefonu. Aktualizace ho nesmažou.
+- Na úvodní stránce je „Záloha všeho“ – jednou za čas zkopírovat
+  a uložit do Poznámek. Hodí se i při přechodu na nový telefon.
+- Smaže se jen při odstranění ikony z plochy nebo vymazání dat Safari.
+
+Adresa je veřejná: kdo ji zná, aplikaci otevře. Nedávejte do souborů
+nic osobního. Poznámky a pokrok neteře se na GitHub nikdy nedostanou.

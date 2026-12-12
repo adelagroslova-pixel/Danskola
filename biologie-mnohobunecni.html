@@ -87,6 +87,12 @@ main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 6
 .lb.big img{max-width:none;width:200%}
 .lb-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:15px}
 .lb-bar button{min-height:44px;min-width:44px;border-radius:10px;border:0;background:#fff;color:#14161c;font:700 16px "Source Sans 3",sans-serif;padding:0 14px}
+.opr{background:#fff1c2;color:#14161c;border-radius:5px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
+.opr s{color:#b91c1c;text-decoration-thickness:2px}
+.opr b{color:#166534}
+.opr-tag{display:inline-block;font:700 11px "Source Sans 3",sans-serif;background:#b91c1c;color:#fff;border-radius:4px;padding:0 5px;margin-left:2px;white-space:nowrap;vertical-align:1px}
+.opr.dnes{background:#e0ecff}.opr.dnes .opr-tag{background:#1d4ed8}
+.oprlist li{margin:.5em 0}
 .tree{margin:4px 0 30px}.tr-root{background:var(--ink);color:var(--bg);border-radius:14px 14px 0 0;padding:12px 16px;font-size:16px}
 .tr-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
 .tr{padding:14px 16px;background:color-mix(in srgb,var(--c) 8%,var(--bg))}.tr+.tr{border-left:2px solid var(--line)}
@@ -272,6 +278,14 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <tr><td><b>Pseudocelia</b></td><td>pseudocél</td><td>souvislejší, neostře ohraničená dutina s tekutinou</td></tr>
 <tr><td>Coelomata (vyšší)</td><td><b>coelom</b> – pravá dutina</td><td>ohraničená mezodermem; schizocélní (dělením 2 buněk) nebo enterocélní (vychlípením z prvostřeva)</td></tr>
 </tbody></table>
+<h2>Opravy ve skriptech</h2>
+<p class="lead">Ve výpiscích to poznáš takhle: <span class="opr opr"><s>co je ve skriptech špatně</s> <b>→ jak je to správně</b> <span class="opr-tag">Oprava (Claude)</span></span> a <span class="opr dnes"><s>co je ve skriptech</s> <b>→ jak se to uvádí dnes</b> <span class="opr-tag">Dnes už (Claude)</span></span>. Na písemku se drž skript, pokud učitel neřekne jinak. Opravy jsou pro jistotu, kdyby se ptal přesněji.</p>
+<ul class="oprlist">
+ <li><b>Korálnatci:</b> nejen teplá moře; exoskelet tvoří ektoderm, ne entoderm.</li>
+ <li><b>Měchožil zhoubný:</b> chybí hlavní hostitel – pes.</li>
+ <li><b>Žebrovka vejčitá:</b> nemá chapadla.</li>
+ <li><b>Dnes už jinak:</b> vločkovci mají víc druhů, houby asi 8 500 druhů a nemají pravé zárodečné vrstvy, čtyřhranky jsou samostatná třída, nová latinská jména (Taenia saginata, Cyanea capillata).</li>
+</ul>
 <div class="next"><span></span><button type="button" class="btn" data-go="plan">Plán do pondělí →</button></div>
 </section>
 
@@ -302,13 +316,13 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <article class="el"><header><span class="sym">1</span><div><h3>Vločkovci (Placozoa)</h3><p>1. kmen · jen 2 druhy</p></div></header>
 <dl>
 <dt>Znaky</dt><dd>mořští, <b>do 4 mm</b>, vzhled vločky „přelévající se“ po povrchu řas; potrava fagocytózou i vstřebáním mimotělně natrávené potravy; připomínají <b>prvotní mnohobuněčné</b>; rozmnožování dělením</dd>
-<dt>Příklad</dt><dd>Trichoplax adherens (a Treptoplax reptans)</dd>
+<dt>Příklad</dt><dd><span class="opr dnes"><s>jen 2 druhy: Trichoplax adherens a Treptoplax reptans</s> <b>→ Trichoplax <b>adhaerens</b>; Treptoplax reptans od popisu nikdo znovu nenašel a dnes se neuznává; od roku 2018 přibyly 3 nové druhy (např. Hoilungia hongkongensis)</b> <span class="opr-tag">Dnes už (Claude)</span></span></dd>
 </dl></article>
 
 <article class="el"><header><span class="sym">2</span><div><h3>Houby (Porifera)</h3><p>2. kmen · 5 000 druhů · přisedlé, hl. mořské</p></div></header>
 <dl>
-<dt>Znaky</dt><dd>vodní, jednotlivě nebo v koloniích, pár mm až 2 m; <b>nemají tělní souměrnost</b>, různé tvary, <mark>netvoří tkáně</mark>, mnoho otvorů</dd>
-<dt>Stavba</dt><dd>zůstávají ve stadiu <mark>gastruly</mark> – 2 vrstvy buněk:<ul>
+<dt>Znaky</dt><dd><span class="opr dnes"><s>5 000 druhů</s> <b>→ asi 8 500 platných druhů</b> <span class="opr-tag">Dnes už (Claude)</span></span><br>vodní, jednotlivě nebo v koloniích, pár mm až 2 m; <b>nemají tělní souměrnost</b>, různé tvary, <mark>netvoří tkáně</mark>, mnoho otvorů</dd>
+<dt>Stavba</dt><dd>zůstávají ve stadiu <mark>gastruly</mark> – 2 vrstvy buněk:<br><span class="opr dnes"><s>ektoderm a entoderm</s> <b>→ pravé zárodečné vrstvy houby nemají; vnější vrstva se dnes jmenuje pinakoderm, vnitřní s límečkovitými buňkami choanoderm. Na písemku stačí verze skript.</b> <span class="opr-tag">Dnes už (Claude)</span></span><ul>
  <li><b>ektoderm</b> – ploché buňky, některé s otvory <b>(ostie)</b>, kudy prochází voda</li>
  <li><b>entoderm</b> – <mark>límečkovité buňky</mark> (choanocyty) – chytají částečky potravy z vody</li> 
  <li>mezi nimi <b>mezoglea</b> (rosolovitá hmota) s volnými buňkami:<br>
@@ -349,12 +363,12 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <h3 class="cls">Třída Medúzovci (Scyphozoa)</h3>
 <dl>
 <dt>Znaky</dt><dd>mořští dravci, <b>převládá medúza</b>, nemá plachetku, některá chapadla změněna v <b>ropalia</b> (oči a statocysta); tělo z 98 % voda, pohyb vypuzováním vody zespodu zvonu</dd>
-<dt>Příklady</dt><dd><i>talířovka ušatá</i> – plochá, průhledná, evropská moře · <i>kořenoústka plicnatá</i> – zvon až 60 cm, mimotělní trávení · <i>Cyanea arctica</i> – zvon až 2 m, chapadla až 40 m<br>
-<b>čtyřhranky</b> (Cubozoa) z tropů – silně žahavé, <mark>mohou usmrtit člověka</mark></dd>
+<dt>Příklady</dt><dd><i>talířovka ušatá</i> – plochá, průhledná, evropská moře · <i>kořenoústka plicnatá</i> – zvon až 60 cm, mimotělní trávení · <i>Cyanea arctica</i> – zvon až 2 m, chapadla až 40 m <span class="opr dnes"><s>Cyanea arctica</s> <b>→ dnes se uvádí jako Cyanea capillata</b> <span class="opr-tag">Dnes už (Claude)</span></span><br>
+<b>čtyřhranky</b> (Cubozoa) z tropů – silně žahavé, <mark>mohou usmrtit člověka</mark> <span class="opr dnes"><s>někdy zvláštní třída</s> <b>→ dnes uznávaná samostatná třída</b> <span class="opr-tag">Dnes už (Claude)</span></span></dd>
 </dl>
 <h3 class="cls">Třída Korálnatci (Anthozoa)</h3>
 <dl>
-<dt>Znaky</dt><dd>5 000 druhů, <b>teplá moře</b> (útesotvorné korály; sasanky i ve studených), <mark>jen stadium polypa</mark> (přisedlí), gonochoristé, pučení; kromě sasanek tvoří kostru (koralin nebo CaCO₃); známi od prvohor; vznikají vrstvy vápence, ostrovy, korálové útesy – <b>atoly</b></dd>
+<dt>Znaky</dt><dd>5 000 druhů, <span class="opr opr"><s>jen v teplých mořích</s> <b>→ v teplých mořích jsou útesotvorné korály; sasanky a hlubinné korály žijí i ve studených mořích</b> <span class="opr-tag">Oprava (Claude)</span></span>, <mark>jen stadium polypa</mark> (přisedlí), gonochoristé, pučení; kromě sasanek tvoří kostru (koralin nebo CaCO₃): endoskelet v mezoglee a exoskelet <span class="opr opr"><s>tvořený entodermem</s> <b>→ tvoří ho <b>ektoderm</b> (spodní vrstva buněk polypa)</b> <span class="opr-tag">Oprava (Claude)</span></span>; známi od prvohor; vznikají vrstvy vápence, ostrovy, korálové útesy – <b>atoly</b></dd>
 <dt>Příklady</dt><dd><i>korál červený</i> – červená kostra, šperky · <i>pérovník červený</i> – tvar ptačího pera, světélkuje · <i>varhanitka</i> · <b>větevníci</b> – korálové útesy (<i>větevník mozkový</i>, <i>houbovník obecný</i>)<br>
 <b>sasanky</b> – jednotlivě, <mark>kostru netvoří</mark>, mohou se posouvat, vypadají jako květy: <i>sasanka koňská</i>, <i>karafiát mořský</i>, <i>sasanka plášťová</i> (symbióza s rakem poustevníčkem)</dd>
 </dl></article>
@@ -362,7 +376,7 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <article class="el"><header><span class="sym">4</span><div><h3>Žebernatky (Ctenophora)</h3><p>4. kmen · mořské, plovoucí</p></div></header>
 <dl>
 <dt>Znaky</dt><dd>5–50 mm (i víc), <b>dvoustranná souměrnost</b>, pár nitkovitých chapadel s <mark>lepivými buňkami (žahavé chybí)</mark>, na povrchu <mark>8 žeber z kmitajících destiček</mark> (z brv) – pohyb; trávicí trubice rozvětvená; fylogeneze nejasná</dd>
-<dt>Příklady</dt><dd><i>žebrovka vejčitá</i> – dravá · <i>pásovnice Venušina</i> – až 1,5 m, modře světélkuje</dd>
+<dt>Příklady</dt><dd><i>žebrovka vejčitá</i> – dravá <span class="opr opr"><s>pár nitkovitých chapadel (platí pro všechny žebernatky)</s> <b>→ žebrovka chapadla nemá, platí to jen pro ostatní žebernatky</b> <span class="opr-tag">Oprava (Claude)</span></span> · <i>pásovnice Venušina</i> – až 1,5 m, modře světélkuje</dd>
 </dl></article>
 <div class="next"><button type="button" class="btn ghost" data-go="prehled">← Přehled</button><button class="btn col" data-practice="1">Procvičit Diblastica</button><button type="button" class="btn col c2" data-go="triblastica">Triblastica →</button></div>
 </section>
@@ -411,8 +425,8 @@ vývoj nepřímý: primární larva <mark>onkosféra</mark> → sekundární lar
 <tr><td><b>škulovec široký</b></td><td>buchanka (korýš) → ryba → člověk</td></tr>
 <tr><td><b>řemenatka ptačí</b></td><td>ryba → pták; netvoří články</td></tr>
 <tr><td><b>tasemnice dlouhočlenná</b></td><td>prase → člověk; 2–3 m</td></tr>
-<tr><td><b>tasemnice bezbranná</b></td><td>skot → člověk; 3–10 m; hlavička <b>bez háčků</b></td></tr>
-<tr><td><b>měchožil zhoubný</b></td><td>6 mm (3–4 články); dospělec ve střevě <b>psa</b>, larvocysty v orgánech ovcí, skotu i člověka</td></tr>
+<tr><td><b>tasemnice bezbranná</b></td><td>skot → člověk; 3–10 m; hlavička <b>bez háčků</b> <span class="opr dnes"><s>Taeniarhynchus saginatus</s> <b>→ dnes Taenia saginata</b> <span class="opr-tag">Dnes už (Claude)</span></span></td></tr>
+<tr><td><b>měchožil zhoubný</b></td><td>6 mm (3–4 články); larvocysty v orgánech ovcí, skotu i člověka <span class="opr opr"><b>→ ve skriptech chybí: dospělec žije ve střevě <b>psa</b> (a dalších psovitých), ovce, skot i člověk jsou jen mezihostitelé</b> <span class="opr-tag">Oprava (Claude)</span></span></td></tr>
 </tbody></table></dd>
 </dl>
 <h3 class="cls">Třída Motolice (Trematoda)</h3>

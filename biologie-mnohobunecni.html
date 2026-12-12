@@ -131,6 +131,8 @@ main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 6
 .dghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-120%);box-shadow:0 8px 20px rgba(0,0,0,.25);background:#1d4ed8;color:#fff;border-color:#1d4ed8}
 .bempty{font-size:14px;color:var(--mute);padding:8px 0}
 .slot{min-height:44px;border:2px dashed #9aa0ad;border-radius:10px;display:flex;align-items:center;padding:4px 10px;font:600 16px "Source Sans 3",sans-serif;color:var(--mute);cursor:pointer}
+.mhead{font:800 16px Archivo,sans-serif;margin:10px 0 4px}
+.mrow.bad s{color:var(--bad)}
 .slot.fill{border-style:solid;border-color:#1d4ed8;color:var(--ink);background:color-mix(in srgb,#1d4ed8 8%,var(--bg))}
 .slot.hov,.lab.hov{outline:3px solid #f59e0b!important;outline-offset:1px}
 .lab span{position:absolute;inset:0;display:flex;align-items:center;padding-left:12px;font:700 var(--fs,10px)/1 "Source Sans 3",sans-serif;color:#14161c;white-space:nowrap;overflow:hidden}
@@ -535,16 +537,16 @@ cerkarie: a) přisednou na rostlinu a vytvoří cystu, kterou hostitel spase · 
 <!-- ============ OBRÁZKY ============ -->
 <section class="view" id="v-obrazky">
 <h2>Obrázky – přiřaď popisky</h2>
-<p class="lead">V testu budou jen obrázky <b>nezmar, medúza, rodozměna</b> (str. 27) a <b>ploštěnka, cyklus tasemnice</b> (str. 35). Popisky jsou zakryté čísly. Přetáhni každý popisek z lišty dole na správné číslo a dej Vyhodnotit.</p>
+<p class="lead">V testu budou jen obrázky <b>nezmar, medúza, rodozměna</b> (str. 27) a <b>ploštěnka, cyklus tasemnice</b> (str. 35). Popisky jsou zakryté čísly. Přetáhni každý popisek z lišty dole přímo na správné číslo v obrázku a dej Vyhodnotit.</p>
 <div class="chips" id="fset"><button type="button" class="chip" data-s="t" aria-pressed="true">Do testu (5)</button><button type="button" class="chip" data-s="a" aria-pressed="false">Všechny (14)</button></div>
 <div class="pick"><select id="fpick" aria-label="Vyber obrázek"></select><button type="button" class="btn ghost" id="fnext">Další →</button></div>
 <div class="fnote" id="fnote" hidden></div>
 <div class="fsc" id="fsc"></div>
 <div class="row" style="margin-top:8px"><button type="button" class="chip" id="fbig" aria-pressed="false">Zvětšit obrázek</button><button type="button" class="chip" id="frot">Otočit ↻</button></div>
-<div class="mlist" id="mlist"></div>
 <div class="fscore" id="fscore" aria-live="polite"></div>
+<div class="mlist" id="mlist"></div>
 <div class="row"><button type="button" class="btn" id="fcheck">Vyhodnotit</button><button type="button" class="btn ghost" id="fagain">Znovu</button></div>
-<div class="bank" id="bank"><p class="bhint">Přetáhni popisek na číslo. Nebo klepni na popisek a pak na číslo.</p><div class="bchips" id="bchips"></div></div>
+<div class="bank" id="bank"><p class="bhint">Přetáhni popisek na číslo v obrázku. Nebo klepni na popisek a pak na číslo.</p><div class="bchips" id="bchips"></div></div>
 </section>
 
 <!-- ============ KARTIČKY ============ -->
@@ -906,9 +908,10 @@ function fpickDraw(){fpick.innerHTML=fList().map(i=>{const f=FIGS[i];return `<op
 function fLayout(){
  const f=FIGS[fcur],rot=fsc.querySelector('.rot'),fg=fsc.querySelector('.fgi');if(!rot)return;
  if(fsc.clientWidth<60)return;
- const vw=(fsc.clientWidth-26)*(fbig?1.9:1),side=frot%180!==0;
+ let vw=(fsc.clientWidth-26)*(fbig?1.9:1);const side=frot%180!==0;
+ if(!fbig&&fsc.clientWidth>500){const maxH=Math.max(320,innerHeight-document.getElementById('bank').offsetHeight-120),r=side?f.w/f.h:f.h/f.w;if(vw*r>maxH)vw=maxH/r}
  const elW=side?vw*f.w/f.h:vw,elH=elW*f.h/f.w,bw=vw,bh=side?elW:elH;
- rot.style.width=bw+'px';rot.style.height=bh+'px';
+ rot.style.width=bw+'px';rot.style.height=bh+'px';rot.style.margin='0 auto';
  fg.style.width=elW+'px';fg.style.left=(bw-elW)/2+'px';fg.style.top=(bh-elH)/2+'px';fg.style.transform=`rotate(${frot}deg)`;fg.style.setProperty('--r',(-frot)+'deg');
  fg.style.setProperty('--fs',Math.max(8,elW*0.022)+'px');
 }
@@ -917,20 +920,19 @@ function fShow(i){
  const nt=document.getElementById('fnote');nt.hidden=!f.note;nt.textContent=f.note||'';
  fsc.innerHTML=`<div class="rot"><div class="fgi"><img src="obr-bio-${f.id}.jpg" alt="${f.cap}" width="${f.w}" height="${f.h}">${f.labs.map((l,j)=>`<button type="button" class="lab show" data-slot="${j}" data-i="${j}" style="left:${l[1]}%;top:${l[2]}%;width:${l[3]}%;height:${l[4]}%" aria-label="Místo ${j+1}"><i>${j+1}</i><span></span></button>`).join('')}</div></div>`;
  fst={pool:shuf(f.labs.map((l,k)=>({k,t:l[0]}))),ans:{}};
- mlist.innerHTML=f.labs.map((l,j)=>`<div class="mrow" id="mr${j}"><b>${j+1}</b><div class="slot" data-slot="${j}">přetáhni sem</div></div>`).join('');
+ mlist.innerHTML='';
  fLayout();fRender();
 }
 function fUsed(){return new Set(Object.values(fst.ans))}
 function fRender(){
  const f=FIGS[fcur],used=fUsed(),byK={};fst.pool.forEach(p=>byK[p.k]=p);
  f.labs.forEach((l,j)=>{const k=fst.ans[j],txt=k!=null?byK[k].t:'';
-  const sl=mlist.querySelector(`.slot[data-slot="${j}"]`);sl.textContent=txt||'přetáhni sem';sl.classList.toggle('fill',!!txt);
   const bx=fsc.querySelector(`.lab[data-slot="${j}"]`);bx.querySelector('span').textContent=txt;bx.classList.toggle('fill',!!txt)});
  const free=fst.pool.filter(p=>!used.has(p.k));
  bchips.innerHTML=free.length?free.map(p=>`<button type="button" class="dchip${fsel===p.k?' sel':''}" data-k="${p.k}">${p.t}</button>`).join(''):'<div class="bempty">Všechno přiřazeno – dej Vyhodnotit.</div>';
 }
 function fPlace(j,k){if(fdone)fClear();for(const s in fst.ans)if(fst.ans[s]===k)delete fst.ans[s];fst.ans[j]=k;fsel=null;fRender()}
-function fClear(){fdone=false;fscore.textContent='';mlist.querySelectorAll('.mrow').forEach(r=>{r.className='mrow';r.querySelector('.fix')?.remove()});fsc.querySelectorAll('.lab').forEach(b=>b.classList.remove('ok','bad'))}
+function fClear(){fdone=false;fscore.textContent='';mlist.innerHTML='';fsc.querySelectorAll('.lab').forEach(b=>b.classList.remove('ok','bad'))}
 // tap: chip select / slot place / slot clear
 bchips.addEventListener('click',e=>{const c=e.target.closest('.dchip');if(!c||c._dragged){if(c)c._dragged=false;return}const k=+c.dataset.k;fsel=fsel===k?null:k;fRender()});
 function slotTap(j){if(fsel!=null){fPlace(j,fsel)}else if(fst.ans[j]!=null){if(fdone)fClear();delete fst.ans[j];fRender()}}
@@ -971,9 +973,10 @@ if(window.ResizeObserver){let lw=0;new ResizeObserver(()=>{if(fsc.clientWidth!==
 document.addEventListener('click',e=>{if(e.target.closest('[data-go="obrazky"]'))setTimeout(fLayout,30)});
 document.getElementById('fcheck').addEventListener('click',()=>{
  const f=FIGS[fcur],byK={};fst.pool.forEach(p=>byK[p.k]=p);let ok=0;fClear();fdone=true;
- f.labs.forEach((l,j)=>{const k=fst.ans[j],good=k!=null&&byK[k].t===l[0];if(good)ok++;
-  const r=document.getElementById('mr'+j);r.className='mrow '+(good?'ok':'bad');if(!good)r.insertAdjacentHTML('beforeend',`<div class="fix">správně: ${l[0]}</div>`);
+ const wrong=[];
+ f.labs.forEach((l,j)=>{const k=fst.ans[j],good=k!=null&&byK[k].t===l[0];if(good)ok++;else wrong.push([j,k!=null?byK[k].t:'',l[0]]);
   fsc.querySelector(`.lab[data-slot="${j}"]`).classList.add(good?'ok':'bad')});
+ mlist.innerHTML=wrong.length?'<p class="mhead">Chyby:</p>'+wrong.map(([j,a,c])=>`<div class="mrow bad"><b>${j+1}</b><div>${a?`<s>${a}</s> → `:''}<strong>${c}</strong></div></div>`).join(''):'';
  const p=Math.round(ok/f.labs.length*100);fscore.textContent=`${ok} z ${f.labs.length} správně (${p} %)`;
  if(!(fbest[f.id]>=p)){fbest[f.id]=p;save('bio-mn-fig',fbest);fpickDraw()}
  fscore.scrollIntoView({block:'center',behavior:'smooth'});

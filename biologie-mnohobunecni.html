@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Učení">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Mnohobuněční – bezobratlí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: klidný studijní sešit, jasné a věcné, pro středoškolačku před zkoušením
+   IDEA: výřez periodické tabulky (sloupce 13–15) a kartičky prvků jako v sešitě se záložkami
+   PICTURE: mřížka 15 dlaždic prvků na úvodní záložce; v každé skupině barevné shrnutí a karty prvků
+   COLOUR and TYPE: bílá, inkoust; Diblastica petrolejová, Triblastica cihlová, žluté zvýraznění; Archivo + Source Sans 3
+   LAYOUT: lišta záložek nahoře, vždy jen jedna záložka; karty prvků se stejnými řádky výskyt–výroba–vlastnosti–užití–sloučeniny */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#14161c;--mute:#5a6070;
+--line:#e3e5ea;--card:#f6f7f9;
+--t1:#0f766e;--t2:#b45309;--t3:#0e7490;
+--mark:#fff0a3;
+--ok:#15803d;--bad:#b91c1c}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#14161c,#eceef3);--mute:light-dark(#5a6070,#a3a9b8);
+--line:light-dark(#e3e5ea,#2a2e38);--card:light-dark(#f6f7f9,#1a1d24);
+--t1:light-dark(#0f766e,#2dd4bf);--t2:light-dark(#b45309,#fbbf24);--t3:light-dark(#0e7490,#4cc6dd);
+--mark:light-dark(#fff0a3,#5c4d0a);
+--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}}
+@supports not (color:light-dark(#000,#fff)){@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#121419;--ink:#eceef3;--mute:#a3a9b8;
+--line:#2a2e38;--card:#1a1d24;
+--t1:#2dd4bf;--t2:#fbbf24;--t3:#4cc6dd;
+--mark:#5c4d0a;
+--ok:#4ade80;--bad:#f87171}}:root[data-theme=dark]{color-scheme:dark;
+--bg:#121419;--ink:#eceef3;--mute:#a3a9b8;
+--line:#2a2e38;--card:#1a1d24;
+--t1:#2dd4bf;--t2:#fbbf24;--t3:#4cc6dd;
+--mark:#5c4d0a;
+--ok:#4ade80;--bad:#f87171}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(24px,4vw,32px);font-weight:800;margin:0}
+h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+.note-g{margin:0 0 16px}.note-g label{display:block;font:700 17px Archivo,sans-serif;color:var(--c,var(--ink));margin-bottom:6px}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:16px/1.5 "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--c,var(--ink));outline:none}
+.home{background:none;border:0;padding:4px 0 6px;font:700 15px "Source Sans 3",sans-serif;color:var(--mute);cursor:pointer}
+.saved{font-size:14px;color:var(--ok);min-height:1.3em}
+.top .in{max-width:1000px;margin:0 auto;padding:12px max(4vw,14px) 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-radius:0;cursor:pointer;font-family:inherit;color:var(--mute);text-decoration:none;padding:10px 14px 12px;font-weight:700;font-size:16px;border-bottom:4px solid transparent}
+.tabs button[aria-current=page]{color:var(--ink);border-color:var(--c,var(--ink))}
+.tabs button.x1{--c:var(--t1)}.tabs button.x2{--c:var(--t2)}.tabs button.x3{--c:var(--t3)}
+main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 20px}
+.c1{--c:var(--t1)}.c2{--c:var(--t2)}.c3{--c:var(--t3)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start;margin-bottom:34px}
+.pt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.pt .tile{aspect-ratio:2.3}
+.tile .fl{position:absolute;bottom:7px;right:8px;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid var(--bg)}
+.legend .fl-l::before{background:radial-gradient(circle,#f5b700 0 45%,#e11d2e 46%);border-radius:50%;border-color:transparent}
+.kostky.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 30px}
+.fla{background:var(--card);border-radius:14px;padding:12px 10px 10px;text-align:center;border-top:4px solid var(--c)}
+.fla i{display:block;width:34px;height:46px;margin:0 auto 6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 75%,#fff7 0 18%,var(--f) 40%,transparent 72%)}
+.fla b{display:block;font:800 19px Archivo,sans-serif}.fla span{font-size:14px;color:var(--mute)}
+.tree{margin:4px 0 30px}.tr-root{background:var(--ink);color:var(--bg);border-radius:14px 14px 0 0;padding:12px 16px;font-size:16px}
+.tr-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
+.tr{padding:14px 16px;background:color-mix(in srgb,var(--c) 8%,var(--bg))}.tr+.tr{border-left:2px solid var(--line)}
+.tr h3{color:var(--c);margin:0 0 2px}.tr>p{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.tr ol{margin:4px 0 10px;padding-left:1.3em}.tr li{margin:5px 0}.tr li span{display:block;font-size:14px;color:var(--mute)}.tr li.x{text-decoration:line-through;color:var(--mute)}
+.tr .lk{background:none;border:0;padding:8px 0;font:700 16px "Source Sans 3",sans-serif;color:var(--c);text-decoration:underline;cursor:pointer}
+.tr-sub{font-size:14px;font-weight:700;color:var(--c);margin-top:6px}
+h3.cls{margin:16px 18px 0;color:var(--c);font-size:18px}
+@media(max-width:640px){.tr-cols{grid-template-columns:1fr}.tr+.tr{border-left:0;border-top:2px solid var(--line)}}
+.cyc{display:grid;gap:6px;margin:4px 0 8px}.cyc div{background:var(--card);border-radius:10px;padding:8px 12px;border-left:4px solid var(--c);font-size:15px}.cyc .eq{display:block;margin-top:4px;background:var(--bg)}
+.gh{font:700 14px Archivo,sans-serif;text-align:center;padding:4px 0;border-bottom:3px solid var(--c);color:var(--c)}
+.tile{position:relative;aspect-ratio:1.35;border-radius:10px;border:2px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer;padding:5px 8px;text-align:left;font:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.tile b{font:800 clamp(22px,4.2vw,34px)/1 Archivo,sans-serif}
+.tile small{font-size:13px;line-height:1.2}
+.tile .z{position:absolute;top:5px;right:8px;font-size:13px;opacity:.8}
+.tile.kov{background:var(--c);color:var(--bg)}
+.tile.polokov{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,var(--bg)) 0 7px,var(--bg) 7px 14px)}
+.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid var(--mute);margin-right:6px;vertical-align:-2px}
+.legend .k::before{background:var(--mute)}.legend .p::before{background:repeating-linear-gradient(135deg,var(--mute) 0 3px,transparent 3px 6px)}
+.info{background:var(--card);border-radius:14px;padding:18px 20px;border-top:6px solid var(--c)}
+.info .big{font:800 60px/1 Archivo,sans-serif;color:var(--c)}
+.info p{margin:.4em 0}.meta{color:var(--mute);font-size:15px}
+.info .lk{display:inline-block;background:none;border:0;padding:8px 0;font:inherit;cursor:pointer;text-decoration:underline;margin-top:6px;color:var(--c);font-weight:700}
+.kostky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 30px}
+.sum{background:color-mix(in srgb,var(--c) 9%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 40%,var(--bg));border-radius:14px;padding:16px 18px}
+.sum h3{color:var(--c);font-size:19px;margin-bottom:.3em}
+.sum ul{margin:0;padding-left:1.1em}.sum li{margin:.3em 0}
+.sum li::marker{color:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:15px}
+.cmp th.c1,.cmp th.c2,.cmp th.c3{color:var(--c);border-bottom:3px solid var(--c)}
+.cmp td:first-child{font-weight:700;color:var(--mute);font-size:14px}
+.ghead{border-left:8px solid var(--c);padding-left:16px;margin-bottom:18px}
+.ghead h2{color:var(--c)}
+.ghead p{margin:0;color:var(--mute)}
+.gsum{margin-bottom:26px}
+.names{font-size:14px;color:var(--mute);margin:-12px 0 24px}
+.el{border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden;background:var(--bg)}
+.el>header{display:flex;align-items:center;gap:14px;padding:14px 18px;background:color-mix(in srgb,var(--c) 10%,var(--bg));border-bottom:1px solid var(--line)}
+.sym{flex:none;width:58px;height:58px;border-radius:10px;display:grid;place-items:center;font:800 26px Archivo,sans-serif;background:var(--c);color:var(--bg)}
+.sym.nk{background:var(--bg);color:var(--c);border:2px solid var(--c)}
+.el h3{margin:0;font-size:22px}.el header p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+dl{margin:0;padding:6px 18px 10px;display:grid;grid-template-columns:8.2em minmax(0,1fr)}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+dt{font-weight:700;font-size:14px;color:var(--c);padding-top:11px}
+dl>:nth-last-child(-n+2){border-bottom:0}
+dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
+.eq{font-weight:600;background:var(--card);padding:1px 6px;border-radius:5px;display:inline-block;margin:2px 0}
+.box{background:var(--card);border-radius:12px;padding:12px 16px;margin:4px 18px 16px;font-size:16px}
+.box b:first-child{color:var(--c)}
+.mini th{font-size:13px;color:var(--mute)}.mini{margin:4px 0}
+.btn{font:700 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.col{background:var(--c);border-color:var(--c);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.eqg{margin:0 0 22px}
+.eqg h3{color:var(--c);font-size:19px;border-bottom:3px solid var(--c);padding-bottom:6px}
+.eqr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 14px;padding:10px 12px;border-left:4px solid var(--c);background:var(--card);border-radius:0 10px 10px 0;margin:6px 0;align-items:baseline}
+.eqr span{color:var(--mute);font-size:15px}
+.eqr .f{font-weight:600}
+.hide .prod{background:var(--line);color:transparent;border-radius:5px;cursor:pointer;user-select:none;padding:0 6px}
+.hide .prod.show{background:none;color:inherit}
+.quiz{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:760px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.q{font:700 21px/1.3 Archivo,sans-serif;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.35 "Source Sans 3",sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.why{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--mute)}
+.res{font:800 clamp(40px,8vw,64px)/1 Archivo,sans-serif}
+.miss li{margin:.5em 0}.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lbl{margin:0 0 4px;font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+.next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:26px}
+.mn{display:grid;gap:2px;background:var(--card);border-left:6px solid var(--c,var(--ink));border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 16px}
+.mn span{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.mn b{font:700 19px/1.3 Archivo,sans-serif}.mn u{text-decoration:none;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent);border-radius:3px;padding:0 1px}
+.mn i{font-style:normal;color:var(--mute);font-size:14px}
+.mns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mi{background:var(--card);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c,var(--ink))}
+.mi>b{display:block;font:700 15px Archivo,sans-serif;color:var(--c,var(--ink));margin-bottom:4px}
+.mi p{margin:0;font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}.prog .bar{flex:1;margin:0}.prog span{font-weight:700;font-size:15px;white-space:nowrap}
+.day{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.day h3{margin:0;padding:12px 16px;font-size:18px;display:flex;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--c,var(--ink)) 9%,var(--bg));border-left:6px solid var(--c,var(--ink))}
+.day h3 small{font:600 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.task{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);min-height:52px}
+.task input{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.task label{flex:1;cursor:pointer}.task.done label{color:var(--mute);text-decoration:line-through}
+.task .lk{flex:none;background:none;border:0;font-family:inherit;cursor:pointer;text-decoration:underline;font-weight:700;font-size:15px;color:var(--c,var(--ink));padding:8px 4px}
+.card{display:block;width:100%;max-width:560px;min-height:250px;border-radius:18px;border:2px solid var(--c,var(--line));background:var(--bg);color:var(--ink);padding:22px 22px 18px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 0 color-mix(in srgb,var(--c,var(--ink)) 25%,var(--bg));position:relative;transition:transform .25s}
+.card.flip{transform:rotateX(8deg) scale(.99)}
+.card .tag{font-size:13px;font-weight:700;color:var(--c,var(--mute))}
+.card .fq{font:700 clamp(20px,4vw,25px)/1.3 Archivo,sans-serif;margin:10px 0 14px}
+.card .fa{font:700 22px/1.3 Archivo,sans-serif;color:var(--ok)}
+.card .fx{color:var(--mute);margin-top:8px;font-size:16px}
+.card .hint{position:absolute;bottom:14px;right:18px;font-size:14px;color:var(--mute)}
+.fcb{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin-top:16px}
+.fcb .btn{justify-content:center;min-height:52px;font-size:17px}
+.fcb .no{background:var(--bad);border-color:var(--bad);color:#fff}.fcb .yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.fcs{max-width:560px;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.sheet{max-width:420px;margin:0 auto;background:#14161c;color:#f1f2f6;border-radius:22px;padding:22px 16px 18px;--t1:#2dd4bf;--t2:#fbbf24;--t3:#4cc6dd;--mark:#6b5a0c}
+.sh-t{font:800 20px Archivo,sans-serif;text-align:center;margin-bottom:12px}
+.sh{border-left:5px solid var(--c);padding:4px 0 4px 12px;margin:0 0 14px}
+.sh>b{font:800 16px Archivo,sans-serif;color:var(--c);display:block;margin-bottom:3px}
+.sh p{margin:2px 0;font-size:14.5px;line-height:1.4}
+@media(max-width:820px){.kostky,.kostky.k2{grid-template-columns:1fr}.flames{grid-template-columns:repeat(2,minmax(0,1fr))}.mns{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.eqr{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:19px}.tabs{margin-top:4px}.tabs button{padding:8px 10px 10px;font-size:15px}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}dd{padding-top:2px}
+ .cmp{font-size:14px}.cmp th,.cmp td{padding:7px 5px}.tile small{font-size:12px}.box{margin:4px 12px 14px}dl{padding:4px 14px 8px}.el>header{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+ <button type="button" id="home" class="home" hidden>← Všechny předměty</button>
+ <h1>Mnohobuněční – bezobratlí</h1>
+ <nav class="tabs" aria-label="Záložky">
+  <button type="button" data-go="prehled">Přehled</button><button type="button" data-go="plan">Plán</button><button type="button" data-go="diblastica" class="x1">Diblastica</button><button type="button" data-go="triblastica" class="x2">Triblastica</button><button type="button" data-go="rovnice">Cykly</button><button type="button" data-go="basnicky">Můstky</button><button type="button" data-go="karticky">Kartičky</button><button type="button" data-go="test">Test</button><button type="button" data-go="tahak">Tahák</button><button type="button" data-go="poznamky">Poznámky</button>
+ </nav>
+</div></div>
+
+<main>
+
+<!-- ============ PŘEHLED ============ -->
+<section class="view" id="v-prehled">
+<p class="lead">Výpisky ze skript (str. 23–37) a ze tří sad poznámek. Nejdřív si projdi systém. Kdo kam patří, je u písemky polovina úspěchu.</p>
+<h2>Systém v jednom obrázku</h2>
+<div class="tree">
+ <div class="tr-root">Podříše <b>Mnohobuněční</b> (Metazoa) · tělo z mnoha buněk + mezibuněčná hmota</div>
+ <div class="tr-cols">
+  <div class="tr c1"><h3>A. Diblastica</h3><p>2 zárodečné vrstvy · souměrnost <b>paprsčitá</b></p>
+   <ol><li><b>Vločkovci</b> (Placozoa)</li>
+   <li><b>Houby</b> (Porifera)<span>Vápenatí · Rohovití · Křemití</span></li>
+   <li><b>Žahavci</b> (Cnidaria)<span>Polypovci · Medúzovci · Korálnatci</span></li>
+   <li><b>Žebernatky</b> (Ctenophora)</li></ol>
+   <button type="button" class="lk" data-go="diblastica">Výpisky Diblastica →</button></div>
+  <div class="tr c2"><h3>B. Triblastica</h3><p>3 zárodečné vrstvy · souměrnost <b>dvoustranná</b> · a/ řada <b>Prvoústí</b></p>
+   <div class="tr-sub">Skupina kmenů <b>Schizocelia</b></div>
+   <ol><li class="x"><b>Morulovci</b> (Mesozoa) – v poznámkách přeškrtnuto</li>
+   <li><b>Ploštěnci</b> (Plathelminthes)<span>Ploštěnky · Jednorodí · Tasemnice · Motolice</span></li>
+   <li><b>Pásnice</b> (Nemertini)</li>
+   <li><b>Mechovnatci</b> (Entoprocta)</li></ol>
+   <div class="tr-sub">Skupina kmenů <b>Pseudocelia</b></div>
+   <ol><li><b>Vířníci</b> (Rotatoria)</li></ol>
+   <button type="button" class="lk" data-go="triblastica">Výpisky Triblastica →</button></div>
+ </div>
+</div>
+
+<h2>Shrnutí</h2>
+<div class="kostky k2">
+ <div class="sum c1"><h3>Diblastica v kostce</h3><ul>
+  <li><b>ektoderm</b> → pohyb a smysly, <b>entoderm</b> → trávení a rozmnožování</li>
+  <li>houby: stadium <mark>gastruly</mark>, netvoří tkáně, voda vstupuje <b>ostiemi</b>, potravu chytají <b>límečkovité buňky</b></li>
+  <li>žahavci = láčkovci: <mark>polyp</mark> (přisedlý) a <mark>medúza</mark> (volná), <b>žahavé buňky</b></li>
+  <li><mark>rodozměna</mark>: medúza → planula → polyp → strobilace → medúza</li>
+  <li>žebernatky: 8 žeber z kmitajících destiček, lepivé buňky</li></ul></div>
+ <div class="sum c2"><h3>Triblastica v kostce</h3><ul>
+  <li>3. vrstva <b>mezoderm</b>, přední a zadní konec, hlava se smysly</li>
+  <li>ploštěnci: ploché tělo, <b>kožně svalový vak</b>, slepé střevo, <mark>protonefridie</mark>, hermafrodité</li>
+  <li>tasemnice: <b>skolex – krček – články</b>, bez trávicí soustavy, onkosféra → boubel</li>
+  <li>motolice: <mark>střídání hostitelů</mark>, plž → obratlovec, partenogeneze</li>
+  <li>vířníci: vířivý aparát, anabióza</li></ul></div>
+</div>
+
+<h2>Tělní dutina</h2>
+<table class="cmp">
+<thead><tr><th></th><th class="c2">Dutina</th><th class="c2">Čím je vyplněná</th></tr></thead>
+<tbody>
+<tr><td>Acoelomata (nižší) – <b>Schizocelia</b></td><td>schizocél</td><td>mezenchymatické pojivo se štěrbinkami s tekutinou</td></tr>
+<tr><td><b>Pseudocelia</b></td><td>pseudocél</td><td>souvislejší, neostře ohraničená dutina s tekutinou</td></tr>
+<tr><td>Coelomata (vyšší)</td><td><b>coelom</b> – pravá dutina</td><td>ohraničená mezodermem; schizocélní (dělením 2 buněk) nebo enterocélní (vychlípením z prvostřeva)</td></tr>
+</tbody></table>
+<div class="next"><span></span><button type="button" class="btn" data-go="plan">Plán do pondělí →</button></div>
+</section>
+
+<!-- ============ PLÁN ============ -->
+<section class="view" id="v-plan">
+<h2>Plán do pondělní písemky</h2>
+<p class="lead">Je toho hodně a času málo. Kratší bloky mezi tréninky fungují líp než jedno dlouhé učení. Odškrtnuté úkoly si aplikace pamatuje.</p>
+<div class="prog"><div class="bar"><i id="planBar"></i></div><span id="planTxt"></span></div>
+<div id="plan"></div>
+<div class="sum" style="--c:var(--ink);margin-top:20px"><h3>Když nestihneš všechno</h3><ul>
+ <li><b>Priorita 1:</b> systém na Přehledu, polyp × medúza, rodozměna, stavba ploštěnců, tasemnice a motolice s hostiteli.</li>
+ <li><b>Priorita 2:</b> třídy hub a jejich příklady, korálnatci, žebernatky.</li>
+ <li><b>Priorita 3:</b> pásnice, mechovnatci, vířníci (krátké, stačí tahák).</li>
+ <li><b>V neděli večer</b> nic nového. Jen test, chyby a spát.</li>
+</ul></div>
+</section>
+
+<!-- ============ DIBLASTICA ============ -->
+<section class="view c1" id="v-diblastica">
+<div class="ghead"><h2>A. Diblastica</h2><p>buňky ze 2 zárodečných listů · nízká diferenciace · nervová soustava málo soustředěná nebo chybí</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li><b>Ektoderm</b> (vnější vrstva) → orgány pro pohyb a smysly. <b>Entoderm</b> (vnitřní) → trávení a rozmnožování.</li>
+ <li>Souměrnost obvykle <mark>paprsčitá</mark>. Kmeny: vločkovci, houby, žahavci, žebernatky.</li>
+ <li><b>Ontogenetický vývin</b> = vývin jedince od oplození po dospělost.</li>
+</ul></div>
+<div class="mn"><span>Oslí můstek</span><b><u>Di</u> = dvě vrstvy, <u>Tri</u> = tři vrstvy</b><i>Diblastica: ektoderm + entoderm · Triblastica: + mezoderm</i></div>
+
+<article class="el"><header><span class="sym">1</span><div><h3>Vločkovci (Placozoa)</h3><p>1. kmen · jen 2 druhy</p></div></header>
+<dl>
+<dt>Znaky</dt><dd>mořští, <b>do 4 mm</b>, vzhled vločky „přelévající se“ po povrchu řas; potrava fagocytózou i vstřebáním mimotělně natrávené potravy; připomínají <b>prvotní mnohobuněčné</b>; rozmnožování dělením</dd>
+<dt>Příklad</dt><dd>Trichoplax adherens (a Treptoplax reptans)</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">2</span><div><h3>Houby (Porifera)</h3><p>2. kmen · 5 000 druhů · přisedlé, hl. mořské</p></div></header>
+<dl>
+<dt>Znaky</dt><dd>vodní, jednotlivě nebo v koloniích, pár mm až 2 m; <b>nemají tělní souměrnost</b>, různé tvary, <mark>netvoří tkáně</mark>, mnoho otvorů</dd>
+<dt>Stavba</dt><dd>zůstávají ve stadiu <mark>gastruly</mark> – 2 vrstvy buněk:<ul>
+ <li><b>ektoderm</b> – ploché buňky, některé s otvory <b>(ostie)</b>, kudy prochází voda</li>
+ <li><b>entoderm</b> – <mark>límečkovité buňky</mark> (choanocyty) – chytají částečky potravy z vody</li>
+ <li>mezi nimi <b>mezoglea</b> (rosolovitá hmota) s volnými buňkami:<br>
+ <b>amébocyty</b> – fagocytují, roznášejí potravu · <b>skleroblasty</b> – jehlice z CaCO₃ nebo SiO₂ · <b>spongoblasty</b> – sponginová vlákna · <b>archeocyty</b> – mohou se změnit v jiné buňky, i v pohlavní</li></ul></dd>
+<dt>Tělní typy</dt><dd>podle rozložení límečkovitých buněk: <mark>askon → sykon → leukon</mark> (od nejjednoduššího)</dd>
+<dt>Rozmnožování</dt><dd><b>nepohlavně</b>: pučení → kolonie (pupen se může oddělit a odplout); sladkovodní houby vnitřním pučením tvoří <mark>gemule</mark><br>
+<b>pohlavně</b>: hermafrodité; spermie nasáté ostiemi jiného jedince oplodní vajíčka</dd>
+<dt>Vývoj</dt><dd>nepřímý (přes larvu); známy od kambria; <b>slepá vývojová větev</b> ve stadiu gastruly</dd>
+<dt>Třídy</dt><dd><table class="mini"><tbody>
+<tr><td><b>Vápenatí</b> (Calcarea)</td><td>kostra z <b>CaCO₃</b>, menší, mělká moře · <i>houba voštinatá</i></td></tr>
+<tr><td><b>Rohovití</b> (Demospongia)</td><td>kostra z <b>sponginu</b> (zčásti SiO₂), jen typ <b>leukon</b>, mořští i sladkovodní · <i>houba mycí</i> (jen spongin), <i>houba domečková</i> (symbióza s rakem poustevníčkem), <i>houba rybniční</i></td></tr>
+<tr><td><b>Křemití</b> (Hexactinellida)</td><td><b>šestiosé jehlice z SiO₂</b>, hlubiny moří · <i>houba pletená</i> = „Venušin koš“</td></tr>
+</tbody></table></dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">3</span><div><h3>Žahavci (Cnidaria) = láčkovci</h3><p>3. kmen · 7 700 druhů · od 1 mm do 2,25 m</p></div></header>
+<dl>
+<dt>Stavba</dt><dd>vodní, <b>paprsčitá souměrnost</b>, dvojvrstevný vak – <mark>láčka</mark> (slepě končící trávicí dutina), stadium gastruly; ektoderm a entoderm s <b>mezogleou</b> mezi nimi; <b>gastrovaskulární soustava</b> – trávení i rozvod živin</dd>
+<dt>Polyp × medúza</dt><dd><table class="mini"><thead><tr><th></th><th>Polyp</th><th>Medúza</th></tr></thead><tbody>
+<tr><td>pohyb</td><td><b>přisedlý</b></td><td><b>volně</b> plave</td></tr>
+<tr><td>mezoglea</td><td>tenká</td><td>silná</td></tr>
+<tr><td>tvar</td><td>nožní terč, tělo, ústní terč s chapadly</td><td>zvon, ústní terč <b>dole</b>, plachetka a chapadla</td></tr>
+<tr><td>rozmnožování</td><td>nepohlavně (pučení, strobilace)</td><td>pohlavně (gonochoristé)</td></tr></tbody></table></dd>
+<dt>Nové buňky</dt><dd>poprvé buňky <b>smyslové</b>: zrakové, rovnovážné <mark>statocysty</mark> (hl. u medúz), chemická a mechanická citlivost · <b>svalové</b> vlákna v epidermis · <b>nervové</b> – <mark>rozptýlená (difúzní) nervová soustava</mark> · <b>žahavé</b> (cnidocyty) – vymrštitelné vlákno se žahavou tekutinou nebo lepivým sekretem, nejvíc na chapadlech</dd>
+<dt>Rozmnožování</dt><dd>
+ <div class="cyc"><div><b>pohlavně</b> – medúza (gonochoristé)<span class="eq">oplozené vajíčko → larva <b>planula</b> → přisedne → polyp</span></div><div><b>nepohlavně</b> – polyp<span class="eq">pučení → kolonie polypů, nebo medúzy (<b>strobilace</b>)</span></div></div>
+ střídání pohlavní a nepohlavní generace = <mark>rodozměna (metageneze)</mark></dd>
+<dt>Fylogeneze</dt><dd>nejjednodušší polypovci (od nich trubýši) → medúzovci → nejdokonalejší korálnatci</dd>
+</dl>
+<h3 class="cls">Třída Polypovci (Hydrozoa)</h3>
+<dl>
+<dt>Znaky</dt><dd>vývojově nejnižší, <b>převládá polyp</b>, medúzky drobné; často kolonie s propojenými trávicími dutinami</dd>
+<dt>Nezmaři</dt><dd><b>sladkovodní, netvoří medúzy</b>, pučení i pohlavně, obvykle 6–8 chapadel, velká regenerace<br>
+<i>nezmar obecný</i> 1–1,5 cm · <i>nezmar zelený</i> – symbiotické řasy · <i>nezmar hnědý</i> – odděleného pohlaví · <i>medúzka sladkovodní</i> – drobný polyp bez chapadel</dd>
+<dt>Trubýši</dt><dd>mořští, volně plovoucí <b>polymorfní kolonie</b>: daktylozoidi (chytání kořisti), gasterozoidi (trávení), gonozoidi (rozmnožování), medúzky (pohyb), plovací měchýř nad hladinou<br>
+<i>měchýřovka portugalská</i> – dlouhá, silně žahavá chapadla</dd>
+</dl>
+<h3 class="cls">Třída Medúzovci (Scyphozoa)</h3>
+<dl>
+<dt>Znaky</dt><dd>mořští dravci, <b>převládá medúza</b>, nemá plachetku, některá chapadla změněna v <b>ropalia</b> (oči a statocysta); tělo z 98 % voda, pohyb vypuzováním vody zespodu zvonu</dd>
+<dt>Příklady</dt><dd><i>talířovka ušatá</i> – plochá, průhledná, evropská moře · <i>kořenoústka plicnatá</i> – zvon až 60 cm, mimotělní trávení · <i>Cyanea arctica</i> – zvon až 2 m, chapadla až 40 m<br>
+<b>čtyřhranky</b> (Cubozoa) z tropů – silně žahavé, <mark>mohou usmrtit člověka</mark></dd>
+</dl>
+<h3 class="cls">Třída Korálnatci (Anthozoa)</h3>
+<dl>
+<dt>Znaky</dt><dd>5 000 druhů, <b>jen teplá moře</b>, <mark>jen stadium polypa</mark> (přisedlí), gonochoristé, pučení; kromě sasanek tvoří kostru (koralin nebo CaCO₃); známi od prvohor; vznikají vrstvy vápence, ostrovy, korálové útesy – <b>atoly</b></dd>
+<dt>Příklady</dt><dd><i>korál červený</i> – červená kostra, šperky · <i>pérovník červený</i> – tvar ptačího pera, světélkuje · <i>varhanitka</i> · <b>větevníci</b> – korálové útesy (<i>větevník mozkový</i>, <i>houbovník obecný</i>)<br>
+<b>sasanky</b> – jednotlivě, <mark>kostru netvoří</mark>, mohou se posouvat, vypadají jako květy: <i>sasanka koňská</i>, <i>karafiát mořský</i>, <i>sasanka plášťová</i> (symbióza s rakem poustevníčkem)</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">4</span><div><h3>Žebernatky (Ctenophora)</h3><p>4. kmen · mořské, plovoucí</p></div></header>
+<dl>
+<dt>Znaky</dt><dd>5–50 mm (i víc), <b>dvoustranná souměrnost</b>, pár nitkovitých chapadel s <mark>lepivými buňkami (žahavé chybí)</mark>, na povrchu <mark>8 žeber z kmitajících destiček</mark> (z brv) – pohyb; trávicí trubice rozvětvená; fylogeneze nejasná</dd>
+<dt>Příklady</dt><dd><i>žebrovka vejčitá</i> – dravá · <i>pásovnice Venušina</i> – až 1,5 m, modře světélkuje</dd>
+</dl></article>
+<div class="next"><button type="button" class="btn ghost" data-go="prehled">← Přehled</button><button class="btn col" data-practice="1">Procvičit Diblastica</button><button type="button" class="btn col c2" data-go="triblastica">Triblastica →</button></div>
+</section>
+
+<!-- ============ TRIBLASTICA ============ -->
+<section class="view c2" id="v-triblastica">
+<div class="ghead"><h2>B. Triblastica</h2><p>3 zárodečné vrstvy (ektoderm, entoderm, mezoderm) · a/ řada Prvoústí – z prvoúst vzniká ústní otvor</p></div>
+<div class="sum gsum"><h3>Zapamatuj si</h3><ul>
+ <li>Obvykle <mark>dvoustranná souměrnost</mark>: přední a zadní konec, břišní a hřbetní strana (souvisí s pohybem).</li>
+ <li>Stále větší diferenciace buněk → orgány a orgánové soustavy; v hlavové části se soustřeďují nervy a smysly.</li>
+ <li>Z mezodermu vzniká většina vnitřních orgánů.</li>
+</ul></div>
+
+<article class="el"><header><span class="sym">2</span><div><h3>Ploštěnci (Plathelminthes)</h3><p>2. kmen · 17 000 druhů · 0,15 mm až 20 m</p></div></header>
+<dl>
+<dt>Znaky</dt><dd><mark>ploché, dvoustranně souměrné tělo</mark>; mezenchym jako volné buňky (<b>parenchym</b>)</dd>
+<dt>Povrch</dt><dd>pokožka (epidermis), pod ní <mark>kožně svalový vak</mark></dd>
+<dt>Trávení</dt><dd>ústní otvor + hltan (z ektodermu) → <b>slepě končící střevo</b> (z entodermu)</dd>
+<dt>Cévy a dýchání</dt><dd><b>nejsou</b> – dýchají celým povrchem těla nebo anaerobně (vnitřní parazité)</dd>
+<dt>Vylučování</dt><dd><mark>protonefridie</mark>: plaménkové buňky + odvodní kanálek</dd>
+<dt>Nervy a smysly</dt><dd>párová mozková zauzlina + nervové provazce; vpředu oči (parazitům chybí), statocysty, chemoreceptory</dd>
+<dt>Rozmnožování</dt><dd><mark>hermafrodité</mark> (výjimečně gonochoristé)<br>
+♂ varlata → chámové chodbičky → chámovody → chámomet (pářicí orgán)<br>
+♀ vaječníky → vejcovody → pochva → pohlavní kloaka<br>
+vývoj většinou nepřímý, u parazitů složité cykly</dd>
+<dt>Fylogeneze</dt><dd>slepá vývojová větev; původní skupina ploštěnky, od nich motolice, tasemnice a další parazité</dd>
+</dl>
+<h3 class="cls">Třída Ploštěnky (Turbellaria) – volně žijící</h3>
+<dl>
+<dt>Znaky</dt><dd>sladkovodní, mořské i v půdě; pokožka s tyčinkami <b>(rabdity)</b> – při podráždění vymrští a vytvoří obranný sliz; vychlípitelný hltan; miskovitá očka; pohlavně i nepohlavně (příčné dělení), <mark>velká regenerace</mark>; vývoj přímý</dd>
+<dt>Příklady</dt><dd><i>ploštěnka mléčná</i> (bílá) · <i>ploštěnka potoční</i></dd>
+</dl>
+<h3 class="cls">Třída Jednorodí (Monogenea)</h3>
+<dl>
+<dt>Znaky</dt><dd>hlavně <b>vnější</b> parazité ryb, obojživelníků, plazů; 0,3–20 mm; přísavky u úst a vzadu (s háčky); vývoj jednoduchý, <mark>nestřídají hostitele</mark></dd>
+<dt>Příklady</dt><dd><i>žábrohlíst ouškovaný</i> · <i>žábrohlíst dvojitý</i> – 2 jedinci trvale spojení</dd>
+</dl>
+<h3 class="cls">Třída Tasemnice (Cestoda)</h3>
+<dl>
+<dt>Znaky</dt><dd>dospělci <b>ve střevě obratlovců</b>, anaerobní metabolizmus; larvy v tělní dutině nebo tkáních; délka 1 m až přes 10 m</dd>
+<dt>Stavba</dt><dd><mark>hlavička (skolex) – krček – články (3–3 000)</mark>; na hlavičce přísavky a háčky; <b>živiny vstřebávají celým povrchem</b> (trávicí soustavu nemají); NS slabá</dd>
+<dt>Rozmnožování</dt><dd>hermafrodité, každý článek má samčí i samičí orgány, <b>až 80 000 vajíček v článku</b><br>
+vývoj nepřímý: primární larva <mark>onkosféra</mark> → sekundární larva <mark>boubel</mark> (cysta ve svalech) v 1–2 hostitelích</dd>
+<dt>Škody</dt><dd>odebírají živiny, vylučují toxiny, trávicí poruchy, poškození tkání</dd>
+<dt>Příklady</dt><dd><table class="mini"><tbody>
+<tr><td><b>škulovec široký</b></td><td>buchanka (korýš) → ryba → člověk</td></tr>
+<tr><td><b>řemenatka ptačí</b></td><td>ryba → pták; netvoří články</td></tr>
+<tr><td><b>tasemnice dlouhočlenná</b></td><td>prase → člověk; 2–3 m</td></tr>
+<tr><td><b>tasemnice bezbranná</b></td><td>skot → člověk; 3–10 m; hlavička <b>bez háčků</b></td></tr>
+<tr><td><b>měchožil zhoubný</b></td><td>6 mm (3–4 články); larvocysty v orgánech ovcí, skotu i člověka</td></tr>
+</tbody></table></dd>
+</dl>
+<h3 class="cls">Třída Motolice (Trematoda)</h3>
+<dl>
+<dt>Znaky</dt><dd>ploché, <b>nečlánkované</b> tělo; hermafrodité; složité cykly, střídání <mark>partenogeneze</mark> (vývoj z neoplozeného vajíčka) s pohlavním rozmnožováním; část vývoje v <b>měkkýších (plžích)</b>, část v <b>obratlovcích</b></dd>
+<dt>Vývoj</dt><dd><div class="cyc"><div>vajíčko → obrvená larva <b>miracidium</b> → do plže (hepatopankreas) → <b>sporocysta</b> → <b>redie</b> a <b>cerkarie</b> → definitivní hostitel</div></div>
+cerkarie: a) přisednou na rostlinu a vytvoří cystu, kterou hostitel spase · b) vniknou do dalšího hostitele a tvoří cysty v mase · c) pronikají aktivně přímo do hostitele</dd>
+<dt>Příklady</dt><dd><table class="mini"><tbody>
+<tr><td><b>motolice jaterní</b></td><td>3–5 cm, žlučovody přežvýkavců (vzácně člověk); mezihostitel <b>bahnatka malá</b>, cysty na rostlinách</td></tr>
+<tr><td><b>motolice střevní</b></td><td>střevo člověka (JV a V Asie); mezihostitel okružák</td></tr>
+<tr><td><b>motolice psí</b></td><td>játra a žlučník šelem i člověka; plž bahnivka → ryba → člověk</td></tr>
+<tr><td><b>krevnička močová</b></td><td><b>gonochoristé</b>, pohlavní dimorfizmus; plž → člověk; v cévách močopohlavního systému → <b>bilharzióza</b> (krev v moči)</td></tr>
+<tr><td>motolice podivná</td><td>mezihostitel plž jantarka (z ručních poznámek)</td></tr>
+</tbody></table></dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">3</span><div><h3>Pásnice (Nemertini)</h3><p>3. kmen · mořští, 1 cm až několik m</p></div></header>
+<dl>
+<dt>Znaky</dt><dd><mark>vychlípitelný chobot s bodcem</mark> (loví bezobratlé); <b>uzavřená cévní soustava</b> (břišní a hřbetní céva); dýchají povrchem; <b>gonochoristé</b>, vnější oplození, vývoj přes larvu; asi z předků ploštěnek, některé pokročilé znaky</dd>
+<dt>Příklady</dt><dd><i>pásmovka veliká</i> – výjimečně až 30 m · <i>pásemnička sladkovodní</i> – i u nás</dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">4</span><div><h3>Mechovnatci (Entoprocta)</h3><p>4. kmen · hl. mořští, 0,2–6 mm</p></div></header>
+<dl>
+<dt>Znaky</dt><dd>vzhled <b>kalíšku na stopce s chapadly</b>, tvoří kolonie, gonochoristé i hermafrodité, vývoj přes larvu; zařazení nejasné</dd>
+<dt>Příklad</dt><dd><i>mechovnatka ostnitá</i></dd>
+</dl></article>
+
+<article class="el"><header><span class="sym">1</span><div><h3>Vířníci (Rotatoria)</h3><p>Pseudocelia · 1. kmen · do 2 mm</p></div></header>
+<dl>
+<dt>Znaky</dt><dd>hlavně sladkovodní (i v mechu), volní, někdy přisedlí; vpředu <mark>vířivý aparát se 2 věnci brv</mark> (pohyb + přihánění potravy); svalnatá noha se 2 prsty; svalnatý hltan se <b>žvýkacím aparátem</b> z kutikulárních destiček (chitin); <b>kloaka</b> – společný vývod trávicí, vylučovací a pohlavní soustavy</dd>
+<dt>Rozmnožování</dt><dd>gonochoristé, <b>pohlavní dvojtvárnost</b> – samci mnohem menší, žijí krátce; i <b>partenogeneze</b>; někdy <mark>anabióza</mark> (přečkají vyschnutí ve strnulosti)</dd>
+<dt>Příklad</dt><dd><i>krunýřovka obecná</i></dd>
+</dl></article>
+<div class="next"><button type="button" class="btn ghost" data-go="diblastica">← Diblastica</button><button class="btn col" data-practice="2">Procvičit Triblastica</button><button type="button" class="btn" data-go="rovnice">Cykly →</button></div>
+</section>
+
+<!-- ============ BÁSNIČKY ============ -->
+<section class="view" id="v-basnicky">
+<h2>Oslí můstky</h2>
+<p class="lead">Čím hloupější věta, tím líp drží. Řekni si ji nahlas a hned k ní, co znamená.</p>
+<div class="mns" id="mns"></div>
+</section>
+
+<!-- ============ ROVNICE ============ -->
+<section class="view" id="v-rovnice">
+<h2>Cykly a řady</h2>
+<p class="lead">Zapni zakrytí, řekni si, jak řada pokračuje, a klepnutím to zkontroluj.</p>
+<div class="chips"><button class="chip" id="hideBtn" aria-pressed="false">Zakrýt konce</button></div>
+<div id="eqs"></div>
+</section>
+
+<!-- ============ KARTIČKY ============ -->
+<section class="view" id="v-karticky">
+<h2>Kartičky</h2>
+<p class="lead">Klepni na kartičku a otoč ji. Co umíš, zmizí. Co neumíš, vrátí se za chvíli znovu, dokud to nebudeš umět.</p>
+<div class="chips" id="fcg"></div>
+<div id="fc"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="view" id="v-test">
+<h2>Test</h2>
+<p class="lead">Vyber skupinu a počet otázek. Po každé odpovědi uvidíš vysvětlení, na konci známku a přehled chyb.</p>
+<div class="quiz" id="quiz"></div>
+</section>
+
+<!-- ============ TAHÁK ============ -->
+<section class="view" id="v-tahak">
+<h2>Tahák na jednu obrazovku</h2>
+<p class="lead">Udělej si snímek obrazovky a dej ho jako tapetu. Do pondělí ho uvidíš stokrát.</p>
+<div class="sheet">
+ <div class="sh-t">Mnohobuněční – bezobratlí</div>
+ <div class="sh c1"><b>Diblastica · 2 vrstvy · paprsčití</b>
+  <p>vločkovci · houby · žahavci · žebernatky</p>
+  <p>houby: gastrula, ostie, <mark>límečkové b.</mark>, askon–sykon–leukon</p>
+  <p>vápenatí CaCO₃ · rohovití spongin · křemití SiO₂</p>
+  <p>polyp přisedlý · medúza volná · žahavé b.</p>
+  <p>medúza → planula → polyp → strobilace = <mark>rodozměna</mark></p>
+  <p>polypovci (nezmar) · medúzovci · korálnatci jen polyp</p>
+  <p>žebernatky: 8 žeber, lepivé b.</p></div>
+ <div class="sh c2"><b>Triblastica · 3 vrstvy · dvoustranní</b>
+  <p>ploštěnci: kožně svalový vak · slepé střevo</p>
+  <p>bez cév a dýchání · <mark>protonefridie</mark> · hermafrodité</p>
+  <p>ploštěnky volné · jednorodí na rybách</p>
+  <p>tasemnice: skolex–krček–články, onkosféra → boubel</p>
+  <p>prase/skot → člověk · buchanka → ryba → člověk</p>
+  <p>motolice: miracidium → plž → cerkarie → hostitel</p>
+  <p>pásnice chobot · vířníci brvy, anabióza</p></div>
+</div>
+</section>
+
+<!-- ============ POZNÁMKY ============ -->
+<section class="view" id="v-poznamky">
+<h2>Moje poznámky</h2>
+<p class="lead">Piš si sem, co ti nejde nebo co řekla paní učitelka navíc. Ukládá se to samo do tohoto telefonu.</p>
+<div class="note-g"><label for="n0">Obecně</label><textarea id="n0" data-n="0" placeholder="Třeba: co bude u zkoušení, termín…"></textarea></div>
+<div class="note-g c1"><label for="n1">Diblastica</label><textarea id="n1" data-n="1"></textarea></div>
+<div class="note-g c2"><label for="n2">Triblastica</label><textarea id="n2" data-n="2"></textarea></div>
+<p class="saved" id="savedTxt" aria-live="polite"></p>
+
+<h2 style="margin-top:30px">Záloha pokroku</h2>
+<p class="lead">Plán, kartičky, nejlepší výsledky testů i poznámky jsou uložené jen v tomhle telefonu. Jednou za čas si zkopíruj zálohu a vlož ji třeba do aplikace Poznámky.</p>
+<div class="row" style="margin-top:0"><button class="btn" id="bkCopy" type="button">Zkopírovat zálohu</button><button class="btn ghost" id="bkShow" type="button">Obnovit ze zálohy</button></div>
+<div id="bkBox" hidden style="margin-top:14px;max-width:560px">
+ <textarea id="bkText" placeholder="Sem vlož zkopírovanou zálohu" style="min-height:100px"></textarea>
+ <div class="row"><button class="btn" id="bkLoad" type="button">Obnovit</button></div>
+</div>
+<p class="saved" id="bkMsg" aria-live="polite"></p>
+</section>
+
+<p class="note">Zpracováno ze skript Podříše Mnohobuněční (str. 23–37) a ručních poznámek tří spolužáků.</p>
+</main>
+
+<script>
+{
+const GN=['','Diblastica','Triblastica'],GID=['','diblastica','triblastica'];
+
+
+const EQ=[
+[1,'Rodozměna žahavců','medúza → oplozené vajíčko','→','planula → polyp → strobilace → medúzy'],
+[1,'Vrstvy těla houby (zvenku)','ektoderm s ostiemi','→','mezoglea (amébocyty, skleroblasty, spongoblasty) → entoderm s límečkovitými buňkami'],
+[1,'Tělní typy hub (od nejjednoduššího)','askon','→','sykon → leukon'],
+[1,'Kolonie trubýše','daktylozoidi chytají','→','gasterozoidi tráví, gonozoidi rozmnožují, medúzky pohánějí'],
+[2,'Stavba tasemnice','hlavička (skolex)','→','krček → články (3–3 000)'],
+[2,'Larvy tasemnice','vajíčko','→','onkosféra (primární) → boubel (sekundární)'],
+[2,'Škulovec široký','buchanka','→','ryba → člověk'],
+[2,'Tasemnice dlouhočlenná','prase','→','člověk'],
+[2,'Tasemnice bezbranná','skot','→','člověk'],
+[2,'Řemenatka ptačí','ryba','→','pták'],
+[2,'Vývoj motolice','vajíčko → miracidium','→','plž: sporocysta → redie → cerkarie → definitivní hostitel'],
+[2,'Motolice psí','plž bahnivka','→','ryba → člověk'],
+[2,'Trávení ploštěnců','ústní otvor → hltan','→','slepě končící střevo'],
+[2,'Samčí orgány ploštěnců','varlata','→','chámové chodbičky → chámovody → chámomet'],
+[2,'Samičí orgány ploštěnců','vaječníky','→','vejcovody → pochva → pohlavní kloaka']];
+
+const eqs=document.getElementById('eqs'),hb=document.getElementById('hideBtn');
+eqs.innerHTML=[1,2].map(g=>`<div class="eqg c${g}"><h3>${GN[g]}</h3>${EQ.filter(q=>q[0]===g).map(q=>`<div class="eqr"><span>${q[1]}</span><div class="f">${q[2]} ${q[3]} <span class="prod">${q[4]}</span></div></div>`).join('')}</div>`).join('');
+hb.addEventListener('click',()=>{const on=hb.getAttribute('aria-pressed')!=='true';hb.setAttribute('aria-pressed',on);eqs.classList.toggle('hide',on);eqs.querySelectorAll('.prod').forEach(p=>p.classList.remove('show'))});
+eqs.addEventListener('click',ev=>{const p=ev.target.closest('.prod');if(p&&eqs.classList.contains('hide'))p.classList.toggle('show')});
+
+const Q=[
+[1,'Co znamená, že živočich patří do Diblastica?','tělo vzniká ze 2 zárodečných vrstev (ektoderm, entoderm)',['tělo má 3 zárodečné vrstvy','má dvoustrannou souměrnost','má dva otvory trávicí trubice'],'Triblastica mají navíc mezoderm.'],
+[1,'Jakou souměrnost mají obvykle Diblastica?','paprsčitou',['dvoustrannou','žádnou','kulovou'],'Triblastica jsou obvykle dvoustranně souměrná.'],
+[1,'Co vzniká z ektodermu?','orgány pro pohyb a smysly',['orgány pro trávení a rozmnožování','většina vnitřních orgánů','kostra'],'Z entodermu trávení a rozmnožování, z mezodermu většina vnitřních orgánů.'],
+[1,'Co platí pro vločkovce?','mořští, do 4 mm, jen 2 druhy',['sladkovodní, až 2 m','tvoří korálové útesy','mají 8 žeber'],'Připomínají prvotní mnohobuněčné organizmy (Trichoplax).'],
+[1,'Ve kterém vývojovém stadiu zůstávají houby?','gastruly',['blastuly','larvy planuly','polypa'],'Mají jen 2 vrstvy buněk a netvoří tkáně.'],
+[1,'Jak se jmenují otvory, kterými do houby vstupuje voda?','ostie',['ropalia','statocysty','gemule'],'Jsou v plochých buňkách ektodermu.'],
+[1,'Které buňky houby chytají potravu z vody?','límečkovité buňky (entoderm)',['amébocyty','skleroblasty','žahavé buňky'],'Říká se jim také choanocyty.'],
+[1,'Co dělají skleroblasty?','vylučují jehlice z CaCO₃ nebo SiO₂',['vylučují spongin','fagocytují','chytají kořist'],'Spongin vylučují spongoblasty, amébocyty fagocytují.'],
+[1,'Podle čeho se rozlišují tělní typy hub askon, sykon, leukon?','podle rozložení límečkovitých buněk',['podle materiálu kostry','podle velikosti','podle počtu ostií'],'Askon je nejjednodušší, leukon nejsložitější.'],
+[1,'Co jsou gemule?','útvary z vnitřního pučení sladkovodních hub',['larvy žahavců','jehlice z křemíku','žahavé buňky'],'Pomáhají přečkat nepříznivé období.'],
+[1,'Jak se houby rozmnožují pohlavně?','jsou hermafrodité, spermie nasáté ostiemi oplodní vajíčka',['jsou gonochoristé s vnitřním oplozením','jen pučením','strobilací'],'Nepohlavně pučí do kolonií.'],
+[1,'Do které třídy hub patří houba mycí?','Rohovití (kostra ze sponginu)',['Vápenatí','Křemití','Polypovci'],'Rohovití mají jen typ leukon.'],
+[1,'Co je „Venušin koš“?','houba pletená z třídy Křemití',['medúza z tropů','korál červený','žebernatka'],'Křemití mají šestiosé jehlice z SiO₂ a žijí v hlubinách.'],
+[1,'S kým žije v symbióze houba domečková?','s rakem poustevníčkem',['s řasami','s nezmarem','s korálem'],'S rakem poustevníčkem žije i sasanka plášťová.'],
+[1,'Proč se žahavcům říká láčkovci?','mají láčku – slepě končící trávicí dutinu',['mají lepivé buňky','žijí v láčkách rostlin','mají kostru'],'Tělo je dvojvrstevný vak ve stadiu gastruly.'],
+[1,'Čím se liší polyp od medúzy?','polyp je přisedlý, medúza volně plave',['polyp má silnou mezogleu','medúza má ústní terč nahoře','polyp se rozmnožuje jen pohlavně'],'Medúza má silnou mezogleu a ústní terč dole.'],
+[1,'K čemu slouží žahavé buňky?','vymrští vlákno se žahavou tekutinou nebo lepivým sekretem',['k dýchání','k rovnováze','k trávení'],'Nejvíce jich je na chapadlech.'],
+[1,'Jakou nervovou soustavu mají žahavci?','rozptýlenou (difúzní)',['gangliovou žebříčkovou','trubicovou','žádnou'],'U medúz buňky částečně splývají v provazce.'],
+[1,'Co jsou statocysty?','rovnovážná ústrojí',['zrakové buňky','žahavé buňky','zásobní buňky'],'Jsou hlavně u medúz.'],
+[1,'Jak se jmenuje larva žahavců?','planula',['onkosféra','miracidium','boubel'],'Planula přisedne a změní se v polypa.'],
+[1,'Co je strobilace?','vznik medúz z polypa',['vznik kolonie hub','vymrštění žahavého vlákna','přeměna planuly'],'Polyp se postupně odděluje na medúzky.'],
+[1,'Co je rodozměna (metageneze)?','střídání pohlavní a nepohlavní generace',['střídání hostitelů','přeměna larvy v dospělce','zdvojení jedince'],'Medúza se rozmnožuje pohlavně, polyp nepohlavně.'],
+[1,'Která třída žahavců je vývojově nejnižší a převládá u ní polyp?','Polypovci (Hydrozoa)',['Medúzovci','Korálnatci','Čtyřhranky'],'Patří sem nezmaři a trubýši.'],
+[1,'Co platí pro nezmara?','sladkovodní, netvoří medúzy, velká regenerace',['mořský, tvoří medúzy','tvoří korálové útesy','má 8 žeber'],'Nezmar obecný měří 1–1,5 cm.'],
+[1,'Proč je nezmar zelený zelený?','má symbiotické řasy',['má chlorofyl ve svalech','žere řasy','má zelenou mezogleu'],'Nezmar hnědý je odděleného pohlaví.'],
+[1,'Co je měchýřovka portugalská?','trubýš – polymorfní kolonie se silně žahavými chapadly',['medúza z evropských moří','korál','houba'],'Kolonie má plovací měchýř nad hladinou.'],
+[1,'Které stadium převládá u medúzovců?','medúza',['polyp','larva','kolonie polypů'],'Medúza nemá plachetku, některá chapadla jsou ropalia.'],
+[1,'Která medúza žije v evropských mořích a je plochá a průhledná?','talířovka ušatá',['kořenoústka plicnatá','Cyanea arctica','čtyřhranka'],'Cyanea arctica má zvon až 2 m a chapadla až 40 m.'],
+[1,'Která skupina žahavců může člověka usmrtit?','čtyřhranky z tropických moří',['nezmaři','sasanky','talířovky'],'Někdy se řadí jako samostatná třída Cubozoa.'],
+[1,'Které stádium mají korálnatci?','jen polypa',['jen medúzy','polypa i medúzu','jen larvu'],'Jsou přisedlí a žijí jen v teplých mořích.'],
+[1,'Která skupina korálnatců netvoří kostru a může se posouvat?','sasanky',['větevníci','korál červený','pérovníci'],'Vypadají jako barevné květy.'],
+[1,'Co je atol?','korálový útes (ostrov)',['druh medúzy','larva korálu','jehlice houby'],'Korály vytvářejí vrstvy vápence, ostrovy a útesy.'],
+[1,'Čím se pohybují žebernatky?','8 žebry z kmitajících destiček',['vypuzováním vody','plovacím měchýřem','svalnatou nohou'],'Destičky vznikly z brv.'],
+[1,'Co mají žebernatky místo žahavých buněk?','lepivé buňky na chapadlech',['jehlice','ropalia','rabdity'],'Mají dvoustrannou souměrnost.'],
+[2,'Kolik zárodečných vrstev mají Triblastica?','3 – ektoderm, entoderm, mezoderm',['2','4','1'],'Z mezodermu vzniká většina vnitřních orgánů.'],
+[2,'Jakou souměrnost mají obvykle Triblastica?','dvoustrannou',['paprsčitou','žádnou','pětičetnou'],'Mají přední a zadní konec, břišní a hřbetní stranu.'],
+[2,'Co platí pro Prvoústé (Protostomia)?','z prvoúst se vyvíjí ústní otvor',['z prvoúst se vyvíjí řitní otvor','nemají ústa','mají jen 2 vrstvy'],'Patří sem ploštěnci, pásnice, vířníci…'],
+[2,'Jak se jmenuje pravá tělní dutina ohraničená mezodermem?','coelom',['schizocél','pseudocél','láčka'],'Schizocél mají nižší triblastika, pseudocél Pseudocelia.'],
+[2,'Co je kožně svalový vak?','pokožka se svalovou vrstvou pod ní',['trávicí dutina','vylučovací orgán','pohlavní orgán'],'Typický pro ploštěnce.'],
+[2,'Jakou trávicí soustavu mají ploštěnci?','ústa, hltan a slepě končící střevo',['trubici s řitním otvorem','žádnou','láčku s chapadly'],'Hltan je z ektodermu, střevo z entodermu.'],
+[2,'Jak dýchají ploštěnci?','celým povrchem těla nebo anaerobně',['žábrami','plícemi','vzdušnicemi'],'Cévní ani dýchací soustavu nemají.'],
+[2,'Čím vylučují ploštěnci?','protonefridiemi s plaménkovými buňkami',['ledvinami','metanefridiemi','povrchem těla'],'Plaménkové buňky + odvodní kanálek.'],
+[2,'Jakou nervovou soustavu mají ploštěnci?','párovou mozkovou zauzlinu a nervové provazce',['rozptýlenou','žádnou','trubicovou'],'Je to krok dál než u žahavců.'],
+[2,'Jaké pohlaví mají ploštěnci?','většinou hermafrodité',['vždy gonochoristé','nemají pohlavní orgány','mění pohlaví'],'Výjimkou je krevnička močová – gonochoristé.'],
+[2,'Co jsou rabdity ploštěnek?','tyčinky v pokožce, které vytvoří obranný sliz',['přísavky','larvy','zuby v hltanu'],'Ploštěnky žijí volně a skvěle regenerují.'],
+[2,'Čím se liší jednorodí od tasemnic a motolic?','nestřídají hostitele, vývoj je jednoduchý',['žijí volně','nemají přísavky','jsou gonochoristé'],'Jsou to hlavně vnější parazité ryb.'],
+[2,'Co je zvláštního na žábrohlístu dvojitém?','v dospělosti jsou 2 jedinci trvale spojení',['žije v člověku','má 8 žeber','tvoří kolonie'],'Parazituje na žábrách ryb.'],
+[2,'Z čeho se skládá tělo tasemnice?','hlavička (skolex) – krček – články',['hlava – hruď – zadeček','zvon a chapadla','noha a vířivý aparát'],'Článků je 3 až 3 000.'],
+[2,'Jak se tasemnice živí?','vstřebává živiny celým povrchem těla',['loví chapadly','filtruje vodu','má trávicí trubici'],'Trávicí soustavu nemá.'],
+[2,'Kolik vajíček může být v jednom článku tasemnice?','až 80 000',['asi 10','asi 500','přes milion'],'Každý článek má samčí i samičí orgány.'],
+[2,'Jak se jmenují larvy tasemnic?','onkosféra (primární) a boubel (sekundární)',['planula a polyp','miracidium a cerkarie','sporocysta a redie'],'Miracidium a cerkarie patří motolicím.'],
+[2,'Kterou tasemnici chytíme z vepřového masa?','tasemnice dlouhočlenná',['tasemnice bezbranná','škulovec široký','řemenatka ptačí'],'Z hovězího je tasemnice bezbranná (bez háčků).'],
+[2,'Čím je zvláštní tasemnice bezbranná?','hlavička nemá háčky; skot → člověk',['nemá články','žije v ptácích','měří jen 6 mm'],'Měří 3–10 m.'],
+[2,'Jakou cestu má škulovec široký?','buchanka → ryba → člověk',['prase → člověk','plž → člověk','ryba → pták'],'Buchanka je drobný korýš.'],
+[2,'Který parazit tvoří larvocysty v orgánech ovcí, skotu i člověka?','měchožil zhoubný',['řemenatka ptačí','motolice jaterní','žábrohlíst'],'Měří jen 6 mm (3–4 články).'],
+[2,'Co je partenogeneze?','vývoj z neoplozeného vajíčka',['dělení těla napříč','pučení','střídání hostitelů'],'Motolice ji střídají s pohlavním rozmnožováním.'],
+[2,'Ve kterém živočichovi probíhá část vývoje motolic?','v plži (měkkýši)',['v rybě vždy','v hmyzu','v rostlině'],'Druhá část vývoje je v obratlovci.'],
+[2,'Jak jde vývoj motolice?','vajíčko → miracidium → plž (sporocysta, redie, cerkarie) → hostitel',['vajíčko → onkosféra → boubel','planula → polyp → medúza','vajíčko → dospělec'],'Cerkarie tvoří cysty nebo pronikají do hostitele.'],
+[2,'Kdo je mezihostitel motolice jaterní?','bahnatka malá',['okružák','bahnivka','buchanka'],'Dospělci žijí ve žlučovodech přežvýkavců.'],
+[2,'Čím je výjimečná krevnička močová?','je gonochorista; způsobuje bilharziózu',['nemá přísavky','žije volně','tvoří kolonie'],'Žije v cévách močopohlavního systému (krev v moči).'],
+[2,'Co mají pásnice, co ploštěnci nemají?','uzavřenou cévní soustavu a chobot s bodcem',['kožně svalový vak','slepé střevo','protonefridie'],'Pásnice jsou gonochoristé s vnějším oplozením.'],
+[2,'Jak vypadají mechovnatci?','jako kalíšek na stopce s chapadly',['jako zvon','jako plochý pásek','jako květ bez kostry'],'Tvoří kolonie, hlavně v moři.'],
+[2,'K čemu mají vířníci vířivý aparát?','k pohybu a přihánění potravy',['k dýchání','k obraně','k rozmnožování'],'Tvoří ho 2 věnce brv.'],
+[2,'Co je anabióza vířníků?','přečkání vyschnutí ve stavu strnulosti',['pohlavní dvojtvárnost','dělení těla','žvýkání potravy'],'Vířníci se rozmnožují i partenogeneticky.'],
+[2,'Co je kloaka vířníků?','společný vývod trávicí, vylučovací a pohlavní soustavy',['žvýkací aparát','přichycovací prst','vířivý aparát'],'Žvýkací aparát je v hltanu.']];
+
+const quiz=document.getElementById('quiz');
+const GL=['Vše','Diblastica','Triblastica'];
+let cfg={g:0,n:10},run=null;
+function best(){try{return JSON.parse(localStorage.getItem('bio-mn-best')||'{}')}catch(e){return{}}}
+function saveBest(k,v){try{const b=best();if(!(b[k]>=v)){b[k]=v;localStorage.setItem('bio-mn-best',JSON.stringify(b))}}catch(e){}}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pool(){return Q.filter(q=>!cfg.g||q[0]===cfg.g)}
+function setup(){
+ const b=best(),k=cfg.g+'';
+ quiz.innerHTML=`<p class="lbl">Skupina</p><div class="chips" id="cg">${GL.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${cfg.g===i}">${g}</button>`).join('')}</div>
+ <p class="lbl">Počet otázek</p><div class="chips" id="cn">${[10,20,0].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${cfg.n===n}">${n||'všechny'}</button>`).join('')}</div>
+ <div class="row"><button class="btn" id="go">Spustit test</button></div>
+ <p class="note">K dispozici ${pool().length} otázek${b[k]!=null?` · tvůj nejlepší výsledek: ${b[k]} %`:''}.</p>`;
+ quiz.querySelector('#cg').onclick=e=>{const t=e.target.closest('[data-g]');if(t){cfg.g=+t.dataset.g;setup()}};
+ quiz.querySelector('#cn').onclick=e=>{const t=e.target.closest('[data-n]');if(t){cfg.n=+t.dataset.n;setup()}};
+ quiz.querySelector('#go').onclick=()=>start(shuf(pool()).slice(0,cfg.n||undefined));
+}
+function start(list){run={list,i:0,ok:0,wrong:[]};ask()}
+function ask(){
+ const q=run.list[run.i],opts=shuf([q[2],...q[3]]),tot=run.list.length;
+ quiz.innerHTML=`<div class="qmeta"><span>Otázka ${run.i+1} z ${tot}</span><span>${GL[q[0]]} · správně ${run.ok}</span></div>
+ <div class="bar"><i style="width:${run.i/tot*100}%"></i></div>
+ <p class="q">${q[1]}</p><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="fb"></div>`;
+ const bs=[...quiz.querySelectorAll('.opt')];
+ bs.forEach(b=>b.onclick=()=>{
+  const good=b.textContent===q[2];
+  bs.forEach(x=>{x.disabled=true;if(x.textContent===q[2])x.classList.add('ok')});
+  if(good)run.ok++;else{b.classList.add('bad');run.wrong.push(q)}
+  const last=run.i===tot-1;
+  quiz.querySelector('#fb').innerHTML=`<div class="why" style="border-color:var(${good?'--ok':'--bad'})"><b>${good?'Správně!':'Špatně.'}</b> ${q[4]}</div><div class="row"><button class="btn" id="nx">${last?'Výsledek':'Další otázka'}</button></div>`;
+  const nx=quiz.querySelector('#nx');nx.focus({preventScroll:true});
+  nx.onclick=()=>{run.i++;last?done():ask()};
+ });
+}
+function done(){
+ const tot=run.list.length,p=Math.round(run.ok/tot*100);
+ const z=p>=90?1:p>=75?2:p>=50?3:p>=30?4:5;
+ const msg=['','Výborně, to umíš!','Chvalitebně – jen pár drobností.','Dobře, ale ještě zopakuj chyby.','Dostatečně – projdi si výpisky znovu.','Zatím to nejde – nejdřív výpisky, pak znovu test.'][z];
+ if(tot>=10)saveBest(cfg.g+'',p);
+ quiz.innerHTML=`<div class="res">${run.ok} / ${tot}</div><p style="font-size:20px;margin:.3em 0"><b>${p} % · známka ${z}</b> – ${msg}</p>
+ ${run.wrong.length?`<div class="miss"><b>Na tohle se podívej:</b><ol>${run.wrong.map(q=>`<li>${q[1]}<br>Správně: <em>${q[2]}</em></li>`).join('')}</ol></div>`:'<p>Bez jediné chyby.</p>'}
+ <div class="row">${run.wrong.length?'<button class="btn" id="rw">Zopakovat jen chyby</button>':''}<button class="btn ghost" id="ag">Nový test</button></div>`;
+ const rw=quiz.querySelector('#rw');if(rw){const w=run.wrong;rw.onclick=()=>start(shuf(w))}
+ quiz.querySelector('#ag').onclick=setup;
+}
+setup();
+
+// ---------- úložiště ----------
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+// ---------- básničky ----------
+const MN=[
+[0,'Di × Tri','<b>Di</b> = dvě vrstvy, <b>Tri</b> = tři. Tri má navíc <b>mezoderm</b> a dvoustrannou souměrnost.'],
+[0,'Gonochorista × hermafrodit','<b>Herma</b>frodit = Hermés + Afrodita, má obojí pohlaví. <b>Gono</b>chorista má pohlaví oddělené.'],
+[1,'Buňky houby','<b>Amébo</b>cyt jí jako améba. <b>Sklero</b>blast = skelet (jehlice). <b>Spongo</b>blast = spongin jako houbička na mytí. <b>Límeček</b> chytá potravu.'],
+[1,'Askon, sykon, leukon','Jde to podle abecedy: <b>A</b> nejjednodušší, <b>L</b> nejsložitější. Rohovití mají jen leukon.'],
+[1,'Třídy hub','<b>Vápenatí</b> = vápník (CaCO₃) · <b>Rohovití</b> = rohovina (spongin) · <b>Křemití</b> = křemen (SiO₂).'],
+[1,'Polyp × medúza','<b>P</b>olyp je <b>P</b>řisedlý. <b>M</b>edúza je <b>M</b>obilní. Medúza dělá miminka (pohlavně), polyp pučí.'],
+[1,'Rodozměna','Kolečko jako štafeta: medúza → planula → polyp → strobilace → medúza. Pořád dokola.'],
+[1,'Korálnatci','Korál nikdy neodplave – <b>jen polyp</b>. Sasanky jsou výjimka: bez kostry, umějí se posouvat.'],
+[1,'Žebernatky','<b>8 žeber</b> jako 8 vesel na osmě – kmitají a táhnou. Místo žahadel lepidlo.'],
+[2,'Ploštěnci – co nemají','Bez cév, bez plic, bez řiti. Dýchají kůží, střevo je slepá ulička.'],
+[2,'Protonefridie','<b>Plaménkové</b> buňky blikají brvami jako plamínek a ženou vodu do kanálku.'],
+[2,'Tasemnice','Jako vláček: lokomotiva (<b>skolex</b>), spojka (<b>krček</b>), vagonky (<b>články</b>).'],
+[2,'Bezbranná × dlouhočlenná','<b>Bez</b>branná = bez zbraní (háčků) a z hovězího. Dlouhočlenná z vepřového.'],
+[2,'Larvy tasemnice','<b>On</b>kosféra je první (<b>on</b> začíná), <b>boubel</b> je bublina (cysta) ve svalech.'],
+[2,'Larvy motolice','<b>Mi</b>ra <b>Sp</b>í, <b>R</b>áno <b>C</b>vičí: miracidium → sporocysta → redie → cerkarie.'],
+[2,'Vířníci','Anabióza = spánek na sucho. Vyschnou, počkají, po dešti jedou dál.']];
+
+document.getElementById('mns').innerHTML=MN.map(m=>`<div class="mi${m[0]?' c'+m[0]:''}"><b>${m[1]}</b><p>${m[2]}</p></div>`).join('');
+
+// ---------- plán ----------
+const PLAN=[
+[0,'Sobota večer',[['Přehled: systém nahlas 2×','prehled'],['Diblastica – houby','diblastica'],['Večer: tahák','tahak']],20],
+[1,'Neděle ráno',[['Diblastica – žahavci a žebernatky','diblastica'],['Oslí můstky','basnicky'],['Kartičky Diblastica','karticky',1]],25],
+[2,'Neděle odpoledne',[['Triblastica – ploštěnci','triblastica'],['Tasemnice, motolice, pásnice, vířníci','triblastica'],['Cykly: zakrýt konce a projít','rovnice'],['Kartičky Triblastica','karticky',2]],30],
+[0,'Neděle večer',[['Test – Vše, 20 otázek','test'],['Zopakovat jen chyby','test'],['Tahák a spát','tahak']],20],
+[0,'Pondělí ráno',[['Kartičky Vše – jen co neumím','karticky',0],['Tahák 5 minut','tahak']],10]];
+
+let doneP=load('bio-mn-plan',{});
+function drawPlan(){
+ let n=0,d=0;
+ document.getElementById('plan').innerHTML=PLAN.map((day,i)=>{const dd=day[2].filter((t,j)=>doneP[i+'-'+j]).length;n+=day[2].length;d+=dd;
+  return `<div class="day${day[0]?' c'+day[0]:''}"><h3>${day[1]}<small>${dd}/${day[2].length} · ~${day[3]||15} min</small></h3>${day[2].map((t,j)=>{const id=i+'-'+j,ok=!!doneP[id];return `<div class="task${ok?' done':''}"><input type="checkbox" id="t${id}" data-id="${id}"${ok?' checked':''}><label for="t${id}">${t[0]}</label><button type="button" class="lk" data-go="${t[1]}"${t[2]!=null?` data-fg="${t[2]}"`:''}>Otevřít</button></div>`}).join('')}</div>`}).join('');
+ document.getElementById('planBar').style.width=(d/n*100)+'%';
+ document.getElementById('planTxt').textContent=`${d} z ${n} hotovo`;
+}
+document.getElementById('plan').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)doneP[id]=1;else delete doneP[id];save('bio-mn-plan',doneP);drawPlan()});
+drawPlan();
+
+// ---------- kartičky ----------
+const CARDS=[...Q.map((q,i)=>({id:'q'+i,g:q[0],f:q[1],a:q[2],x:q[4]})),...EQ.map((e,i)=>({id:'e'+i,g:3,f:`${e[1]}:<br>${e[2]} ${e[3]} ?`,a:e[4],x:''}))];
+const FCG=['Vše','Diblastica','Triblastica','Cykly'];
+let box=load('bio-mn-box',{}),fg=0,deck=[],flipped=false,known=0;
+const fc=document.getElementById('fc'),fcg=document.getElementById('fcg');
+function fcChips(){fcg.innerHTML=FCG.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${fg===i}">${g}</button>`).join('')}
+function fcStart(){
+ const all=CARDS.filter(c=>!fg||c.g===fg);
+ deck=shuf(all).sort((a,b)=>(box[a.id]||0)-(box[b.id]||0));known=0;flipped=false;fcChips();fcDraw();
+}
+function fcDraw(){
+ const all=CARDS.filter(c=>!fg||c.g===fg),learned=all.filter(c=>box[c.id]>0).length;
+ if(!deck.length){fc.innerHTML=`<div class="sum" style="--c:var(--ok);max-width:560px"><h3>Hotovo!</h3><p style="margin:0">Všech ${all.length} kartiček v balíčku „${FCG[fg]}“ je za tebou. Umíš ${learned} z ${all.length}.</p><div class="row"><button class="btn" id="fcAgain">Projít znovu</button><button class="btn ghost" id="fcReset">Vymazat pokrok</button></div></div>`;
+  fc.querySelector('#fcAgain').onclick=fcStart;fc.querySelector('#fcReset').onclick=()=>{all.forEach(c=>delete box[c.id]);save('bio-mn-box',box);fcStart()};return}
+ const c=deck[0],cc=c.g===3?'':' c'+c.g;
+ fc.innerHTML=`<div class="fcs"><span>Zbývá ${deck.length}</span><span>Umíš ${learned} z ${all.length}</span></div>
+ <button class="card${cc}${flipped?' flip':''}" id="card" aria-live="polite"><div class="tag">${FCG[c.g]}</div><div class="fq">${c.f}</div>${flipped?`<div class="fa">${c.a}</div>${c.x?`<div class="fx">${c.x}</div>`:''}`:'<span class="hint">Klepni pro odpověď</span>'}</button>
+ ${flipped?'<div class="fcb"><button class="btn no" id="no">Neumím</button><button class="btn yes" id="yes">Umím</button></div>':''}`;
+ fc.querySelector('#card').onclick=()=>{flipped=!flipped;fcDraw()};
+ if(flipped){
+  fc.querySelector('#yes').onclick=()=>{box[c.id]=(box[c.id]||0)+1;save('bio-mn-box',box);deck.shift();flipped=false;fcDraw()};
+  fc.querySelector('#no').onclick=()=>{box[c.id]=0;save('bio-mn-box',box);deck.shift();deck.splice(Math.min(3,deck.length),0,c);flipped=false;fcDraw()};
+ }
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-fg]');if(a){fg=+a.dataset.fg;fcStart()}});
+fcg.addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t){fg=+t.dataset.g;fcStart()}});
+fcStart();
+
+// ---------- poznámky ----------
+let notes=load('bio-mn-notes',{}),nt=null;
+const savedTxt=document.getElementById('savedTxt');
+document.querySelectorAll('#v-poznamky textarea[data-n]').forEach(t=>{t.value=notes[t.dataset.n]||'';
+ t.addEventListener('input',()=>{notes[t.dataset.n]=t.value;clearTimeout(nt);nt=setTimeout(()=>{save('bio-mn-notes',notes);savedTxt.textContent='Uloženo'},400);savedTxt.textContent=''})});
+
+// ---------- záloha ----------
+const KEYS=['bio-mn-plan','bio-mn-box','bio-mn-best','bio-mn-notes'],bkMsg=document.getElementById('bkMsg'),bkText=document.getElementById('bkText');
+function makeBackup(){const o={};KEYS.forEach(k=>o[k]=load(k,null));return 'BIO1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+document.getElementById('bkCopy').addEventListener('click',async()=>{
+ const s=makeBackup();
+ try{await navigator.clipboard.writeText(s);bkMsg.textContent='Záloha je zkopírovaná. Vlož ji do Poznámek nebo si ji pošli.'}
+ catch(e){document.getElementById('bkBox').hidden=false;bkText.value=s;bkText.select();bkMsg.textContent='Kopírování se nepovedlo – označ text v poli a zkopíruj ho ručně.'}
+});
+document.getElementById('bkShow').addEventListener('click',()=>{const b=document.getElementById('bkBox');b.hidden=!b.hidden;if(!b.hidden){bkText.value='';bkText.focus()}});
+document.getElementById('bkLoad').addEventListener('click',()=>{
+ try{const s=bkText.value.trim();if(!s.startsWith('BIO1:'))throw 0;
+  const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  KEYS.forEach(k=>{if(o[k]!=null)save(k,o[k])});
+  doneP=load('bio-mn-plan',{});box=load('bio-mn-box',{});notes=load('bio-mn-notes',{});
+  document.querySelectorAll('#v-poznamky textarea[data-n]').forEach(t=>t.value=notes[t.dataset.n]||'');
+  drawPlan();fcStart();setup();bkMsg.textContent='Hotovo, pokrok je obnovený.'}
+ catch(e){bkMsg.textContent='Tohle nevypadá jako záloha. Zkopíruj celý text, začíná „BIO1:“.'}
+});
+
+// ---------- rozcestník ----------
+function reportHub(){
+ const pl=PLAN.reduce((s,d)=>s+d[2].length,0),pd=Object.keys(doneP).length;
+ const ck=CARDS.filter(c=>box[c.id]>0).length;
+ save('hub:biologie-mnohobunecni',{pct:Math.round((pd/pl+ck/CARDS.length)/2*100),txt:`plán ${pd}/${pl} · kartičky ${ck}/${CARDS.length}`});
+}
+reportHub();
+document.addEventListener('click',()=>setTimeout(reportHub,50));
+document.addEventListener('change',()=>setTimeout(reportHub,50));
+try{const hb=document.getElementById('home');if(/github\.io$|netlify\.app$|^localhost$/.test(location.hostname)){hb.hidden=false;hb.onclick=()=>{location.href='./'}}}catch(e){}
+
+// ---------- offline aplikace ----------
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)&&!/claudeusercontent|claudemcpcontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+const VIEWS=['prehled','plan','diblastica','triblastica','basnicky','rovnice','karticky','test','tahak','poznamky'];
+function goView(v,push){
+ if(!VIEWS.includes(v))v='prehled';
+ VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
+ document.querySelectorAll('.tabs button').forEach(a=>{if(a.dataset.go===v){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ if(push){try{history.replaceState(null,'','#'+v)}catch(e){}}
+}
+function route(){goView(location.hash.slice(1),false)}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-practice]');if(p){cfg.g=+p.dataset.practice;setup();goView('test',true);return}
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();goView(g.dataset.go,true)}
+});
+route();
+}
+</script>
+<script type="module" src="sync.js"></script>
+</body>
+</html>

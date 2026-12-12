@@ -76,6 +76,17 @@ main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 6
 .fla{background:var(--card);border-radius:14px;padding:12px 10px 10px;text-align:center;border-top:4px solid var(--c)}
 .fla i{display:block;width:34px;height:46px;margin:0 auto 6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 75%,#fff7 0 18%,var(--f) 40%,transparent 72%)}
 .fla b{display:block;font:800 19px Archivo,sans-serif}.fla span{font-size:14px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0 6px}
+.fg{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:zoom-in}
+.fg img{width:100%;height:auto;display:block}
+.fg figcaption{font-size:13px;color:#5a6070;margin-top:4px;line-height:1.3}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.92);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb-in{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:12px;touch-action:pinch-zoom pan-x pan-y}
+.lb img{max-width:100%;height:auto;background:#fff;border-radius:8px}
+.lb.big img{max-width:none;width:200%}
+.lb-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:15px}
+.lb-bar button{min-height:44px;min-width:44px;border-radius:10px;border:0;background:#fff;color:#14161c;font:700 16px "Source Sans 3",sans-serif;padding:0 14px}
 .tree{margin:4px 0 30px}.tr-root{background:var(--ink);color:var(--bg);border-radius:14px 14px 0 0;padding:12px 16px;font-size:16px}
 .tr-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
 .tr{padding:14px 16px;background:color-mix(in srgb,var(--c) 8%,var(--bg))}.tr+.tr{border-left:2px solid var(--line)}
@@ -299,10 +310,10 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <dt>Znaky</dt><dd>vodní, jednotlivě nebo v koloniích, pár mm až 2 m; <b>nemají tělní souměrnost</b>, různé tvary, <mark>netvoří tkáně</mark>, mnoho otvorů</dd>
 <dt>Stavba</dt><dd>zůstávají ve stadiu <mark>gastruly</mark> – 2 vrstvy buněk:<ul>
  <li><b>ektoderm</b> – ploché buňky, některé s otvory <b>(ostie)</b>, kudy prochází voda</li>
- <li><b>entoderm</b> – <mark>límečkovité buňky</mark> (choanocyty) – chytají částečky potravy z vody</li>
+ <li><b>entoderm</b> – <mark>límečkovité buňky</mark> (choanocyty) – chytají částečky potravy z vody</li> 
  <li>mezi nimi <b>mezoglea</b> (rosolovitá hmota) s volnými buňkami:<br>
- <b>amébocyty</b> – fagocytují, roznášejí potravu · <b>skleroblasty</b> – jehlice z CaCO₃ nebo SiO₂ · <b>spongoblasty</b> – sponginová vlákna · <b>archeocyty</b> – mohou se změnit v jiné buňky, i v pohlavní</li></ul></dd>
-<dt>Tělní typy</dt><dd>podle rozložení límečkovitých buněk: <mark>askon → sykon → leukon</mark> (od nejjednoduššího)</dd>
+ <b>amébocyty</b> – fagocytují, roznášejí potravu · <b>skleroblasty</b> – jehlice z CaCO₃ nebo SiO₂ · <b>spongoblasty</b> – sponginová vlákna · <b>archeocyty</b> – mohou se změnit v jiné buňky, i v pohlavní</li></ul><div class="figs"><figure class="fg"><img src="obr-bio-houba-schema.jpg" alt="Schéma těla houby" width="522" height="534" loading="lazy"><figcaption>Schéma těla houby</figcaption></figure><figure class="fg"><img src="obr-bio-houba-stena.jpg" alt="Průřez tělní stěnou houby" width="589" height="760" loading="lazy"><figcaption>Průřez tělní stěnou houby</figcaption></figure></div></dd>
+<dt>Tělní typy</dt><dd>podle rozložení límečkovitých buněk: <mark>askon → sykon → leukon</mark> (od nejjednoduššího)<div class="figs"><figure class="fg"><img src="obr-bio-houba-typy.jpg" alt="Tělní typy hub: askon, sykon, leukon" width="771" height="524" loading="lazy"><figcaption>Tělní typy hub: askon, sykon, leukon</figcaption></figure></div></dd>
 <dt>Rozmnožování</dt><dd><b>nepohlavně</b>: pučení → kolonie (pupen se může oddělit a odplout); sladkovodní houby vnitřním pučením tvoří <mark>gemule</mark><br>
 <b>pohlavně</b>: hermafrodité; spermie nasáté ostiemi jiného jedince oplodní vajíčka</dd>
 <dt>Vývoj</dt><dd>nepřímý (přes larvu); známy od kambria; <b>slepá vývojová větev</b> ve stadiu gastruly</dd>
@@ -310,7 +321,7 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <tr><td><b>Vápenatí</b> (Calcarea)</td><td>kostra z <b>CaCO₃</b>, menší, mělká moře · <i>houba voštinatá</i></td></tr>
 <tr><td><b>Rohovití</b> (Demospongia)</td><td>kostra z <b>sponginu</b> (zčásti SiO₂), jen typ <b>leukon</b>, mořští i sladkovodní · <i>houba mycí</i> (jen spongin), <i>houba domečková</i> (symbióza s rakem poustevníčkem), <i>houba rybniční</i></td></tr>
 <tr><td><b>Křemití</b> (Hexactinellida)</td><td><b>šestiosé jehlice z SiO₂</b>, hlubiny moří · <i>houba pletená</i> = „Venušin koš“</td></tr>
-</tbody></table></dd>
+</tbody></table><div class="figs"><figure class="fg"><img src="obr-bio-houby-druhy.jpg" alt="Houba mycí a houba rybniční" width="889" height="396" loading="lazy"><figcaption>Houba mycí a houba rybniční</figcaption></figure></div></dd>
 </dl></article>
 
 <article class="el"><header><span class="sym">3</span><div><h3>Žahavci (Cnidaria) = láčkovci</h3><p>3. kmen · 7 700 druhů · od 1 mm do 2,25 m</p></div></header>
@@ -320,11 +331,11 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <tr><td>pohyb</td><td><b>přisedlý</b></td><td><b>volně</b> plave</td></tr>
 <tr><td>mezoglea</td><td>tenká</td><td>silná</td></tr>
 <tr><td>tvar</td><td>nožní terč, tělo, ústní terč s chapadly</td><td>zvon, ústní terč <b>dole</b>, plachetka a chapadla</td></tr>
-<tr><td>rozmnožování</td><td>nepohlavně (pučení, strobilace)</td><td>pohlavně (gonochoristé)</td></tr></tbody></table></dd>
+<tr><td>rozmnožování</td><td>nepohlavně (pučení, strobilace)</td><td>pohlavně (gonochoristé)</td></tr></tbody></table><div class="figs"><figure class="fg"><img src="obr-bio-polyp-schema.jpg" alt="Schéma těla polypa" width="800" height="738" loading="lazy"><figcaption>Schéma těla polypa</figcaption></figure><figure class="fg"><img src="obr-bio-meduza-schema.jpg" alt="Schéma těla medúzy" width="940" height="567" loading="lazy"><figcaption>Schéma těla medúzy</figcaption></figure><figure class="fg"><img src="obr-bio-polyp-stena.jpg" alt="Průřez tělní stěnou polypa – žahavá buňka vpravo" width="755" height="771" loading="lazy"><figcaption>Průřez tělní stěnou polypa – žahavá buňka vpravo</figcaption></figure></div></dd>
 <dt>Nové buňky</dt><dd>poprvé buňky <b>smyslové</b>: zrakové, rovnovážné <mark>statocysty</mark> (hl. u medúz), chemická a mechanická citlivost · <b>svalové</b> vlákna v epidermis · <b>nervové</b> – <mark>rozptýlená (difúzní) nervová soustava</mark> · <b>žahavé</b> (cnidocyty) – vymrštitelné vlákno se žahavou tekutinou nebo lepivým sekretem, nejvíc na chapadlech</dd>
 <dt>Rozmnožování</dt><dd>
  <div class="cyc"><div><b>pohlavně</b> – medúza (gonochoristé)<span class="eq">oplozené vajíčko → larva <b>planula</b> → přisedne → polyp</span></div><div><b>nepohlavně</b> – polyp<span class="eq">pučení → kolonie polypů, nebo medúzy (<b>strobilace</b>)</span></div></div>
- střídání pohlavní a nepohlavní generace = <mark>rodozměna (metageneze)</mark></dd>
+ střídání pohlavní a nepohlavní generace = <mark>rodozměna (metageneze)</mark><div class="figs"><figure class="fg"><img src="obr-bio-rodozmena.jpg" alt="Rodozměna žahavců" width="1000" height="661" loading="lazy"><figcaption>Rodozměna žahavců</figcaption></figure></div></dd>
 <dt>Fylogeneze</dt><dd>nejjednodušší polypovci (od nich trubýši) → medúzovci → nejdokonalejší korálnatci</dd>
 </dl>
 <h3 class="cls">Třída Polypovci (Hydrozoa)</h3>
@@ -333,7 +344,7 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <dt>Nezmaři</dt><dd><b>sladkovodní, netvoří medúzy</b>, pučení i pohlavně, obvykle 6–8 chapadel, velká regenerace<br>
 <i>nezmar obecný</i> 1–1,5 cm · <i>nezmar zelený</i> – symbiotické řasy · <i>nezmar hnědý</i> – odděleného pohlaví · <i>medúzka sladkovodní</i> – drobný polyp bez chapadel</dd>
 <dt>Trubýši</dt><dd>mořští, volně plovoucí <b>polymorfní kolonie</b>: daktylozoidi (chytání kořisti), gasterozoidi (trávení), gonozoidi (rozmnožování), medúzky (pohyb), plovací měchýř nad hladinou<br>
-<i>měchýřovka portugalská</i> – dlouhá, silně žahavá chapadla</dd>
+<i>měchýřovka portugalská</i> – dlouhá, silně žahavá chapadla<div class="figs"><figure class="fg"><img src="obr-bio-trubys.jpg" alt="Schéma těla trubýše" width="900" height="1195" loading="lazy"><figcaption>Schéma těla trubýše</figcaption></figure></div></dd>
 </dl>
 <h3 class="cls">Třída Medúzovci (Scyphozoa)</h3>
 <dl>
@@ -343,7 +354,7 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 </dl>
 <h3 class="cls">Třída Korálnatci (Anthozoa)</h3>
 <dl>
-<dt>Znaky</dt><dd>5 000 druhů, <b>jen teplá moře</b>, <mark>jen stadium polypa</mark> (přisedlí), gonochoristé, pučení; kromě sasanek tvoří kostru (koralin nebo CaCO₃); známi od prvohor; vznikají vrstvy vápence, ostrovy, korálové útesy – <b>atoly</b></dd>
+<dt>Znaky</dt><dd>5 000 druhů, <b>teplá moře</b> (útesotvorné korály; sasanky i ve studených), <mark>jen stadium polypa</mark> (přisedlí), gonochoristé, pučení; kromě sasanek tvoří kostru (koralin nebo CaCO₃); známi od prvohor; vznikají vrstvy vápence, ostrovy, korálové útesy – <b>atoly</b></dd>
 <dt>Příklady</dt><dd><i>korál červený</i> – červená kostra, šperky · <i>pérovník červený</i> – tvar ptačího pera, světélkuje · <i>varhanitka</i> · <b>větevníci</b> – korálové útesy (<i>větevník mozkový</i>, <i>houbovník obecný</i>)<br>
 <b>sasanky</b> – jednotlivě, <mark>kostru netvoří</mark>, mohou se posouvat, vypadají jako květy: <i>sasanka koňská</i>, <i>karafiát mořský</i>, <i>sasanka plášťová</i> (symbióza s rakem poustevníčkem)</dd>
 </dl></article>
@@ -367,11 +378,11 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 
 <article class="el"><header><span class="sym">2</span><div><h3>Ploštěnci (Plathelminthes)</h3><p>2. kmen · 17 000 druhů · 0,15 mm až 20 m</p></div></header>
 <dl>
-<dt>Znaky</dt><dd><mark>ploché, dvoustranně souměrné tělo</mark>; mezenchym jako volné buňky (<b>parenchym</b>)</dd>
+<dt>Znaky</dt><dd><mark>ploché, dvoustranně souměrné tělo</mark>; mezenchym jako volné buňky (<b>parenchym</b>)<div class="figs"><figure class="fg"><img src="obr-bio-plostenka.jpg" alt="Schéma těla ploštěnky" width="876" height="978" loading="lazy"><figcaption>Schéma těla ploštěnky</figcaption></figure></div></dd>
 <dt>Povrch</dt><dd>pokožka (epidermis), pod ní <mark>kožně svalový vak</mark></dd>
 <dt>Trávení</dt><dd>ústní otvor + hltan (z ektodermu) → <b>slepě končící střevo</b> (z entodermu)</dd>
 <dt>Cévy a dýchání</dt><dd><b>nejsou</b> – dýchají celým povrchem těla nebo anaerobně (vnitřní parazité)</dd>
-<dt>Vylučování</dt><dd><mark>protonefridie</mark>: plaménkové buňky + odvodní kanálek</dd>
+<dt>Vylučování</dt><dd><mark>protonefridie</mark>: plaménkové buňky + odvodní kanálek<div class="figs"><figure class="fg"><img src="obr-bio-protonefridie.jpg" alt="Protonefridie – plaménkové buňky s bičíky" width="460" height="507" loading="lazy"><figcaption>Protonefridie – plaménkové buňky s bičíky</figcaption></figure></div></dd>
 <dt>Nervy a smysly</dt><dd>párová mozková zauzlina + nervové provazce; vpředu oči (parazitům chybí), statocysty, chemoreceptory</dd>
 <dt>Rozmnožování</dt><dd><mark>hermafrodité</mark> (výjimečně gonochoristé)<br>
 ♂ varlata → chámové chodbičky → chámovody → chámomet (pářicí orgán)<br>
@@ -394,21 +405,21 @@ vývoj většinou nepřímý, u parazitů složité cykly</dd>
 <dt>Znaky</dt><dd>dospělci <b>ve střevě obratlovců</b>, anaerobní metabolizmus; larvy v tělní dutině nebo tkáních; délka 1 m až přes 10 m</dd>
 <dt>Stavba</dt><dd><mark>hlavička (skolex) – krček – články (3–3 000)</mark>; na hlavičce přísavky a háčky; <b>živiny vstřebávají celým povrchem</b> (trávicí soustavu nemají); NS slabá</dd>
 <dt>Rozmnožování</dt><dd>hermafrodité, každý článek má samčí i samičí orgány, <b>až 80 000 vajíček v článku</b><br>
-vývoj nepřímý: primární larva <mark>onkosféra</mark> → sekundární larva <mark>boubel</mark> (cysta ve svalech) v 1–2 hostitelích</dd>
+vývoj nepřímý: primární larva <mark>onkosféra</mark> → sekundární larva <mark>boubel</mark> (cysta ve svalech) v 1–2 hostitelích<div class="figs"><figure class="fg"><img src="obr-bio-cyklus-tasemnice.jpg" alt="Životní cyklus tasemnice dlouhočlenné" width="836" height="778" loading="lazy"><figcaption>Životní cyklus tasemnice dlouhočlenné</figcaption></figure></div></dd>
 <dt>Škody</dt><dd>odebírají živiny, vylučují toxiny, trávicí poruchy, poškození tkání</dd>
 <dt>Příklady</dt><dd><table class="mini"><tbody>
 <tr><td><b>škulovec široký</b></td><td>buchanka (korýš) → ryba → člověk</td></tr>
 <tr><td><b>řemenatka ptačí</b></td><td>ryba → pták; netvoří články</td></tr>
 <tr><td><b>tasemnice dlouhočlenná</b></td><td>prase → člověk; 2–3 m</td></tr>
 <tr><td><b>tasemnice bezbranná</b></td><td>skot → člověk; 3–10 m; hlavička <b>bez háčků</b></td></tr>
-<tr><td><b>měchožil zhoubný</b></td><td>6 mm (3–4 články); larvocysty v orgánech ovcí, skotu i člověka</td></tr>
+<tr><td><b>měchožil zhoubný</b></td><td>6 mm (3–4 články); dospělec ve střevě <b>psa</b>, larvocysty v orgánech ovcí, skotu i člověka</td></tr>
 </tbody></table></dd>
 </dl>
 <h3 class="cls">Třída Motolice (Trematoda)</h3>
 <dl>
 <dt>Znaky</dt><dd>ploché, <b>nečlánkované</b> tělo; hermafrodité; složité cykly, střídání <mark>partenogeneze</mark> (vývoj z neoplozeného vajíčka) s pohlavním rozmnožováním; část vývoje v <b>měkkýších (plžích)</b>, část v <b>obratlovcích</b></dd>
 <dt>Vývoj</dt><dd><div class="cyc"><div>vajíčko → obrvená larva <b>miracidium</b> → do plže (hepatopankreas) → <b>sporocysta</b> → <b>redie</b> a <b>cerkarie</b> → definitivní hostitel</div></div>
-cerkarie: a) přisednou na rostlinu a vytvoří cystu, kterou hostitel spase · b) vniknou do dalšího hostitele a tvoří cysty v mase · c) pronikají aktivně přímo do hostitele</dd>
+cerkarie: a) přisednou na rostlinu a vytvoří cystu, kterou hostitel spase · b) vniknou do dalšího hostitele a tvoří cysty v mase · c) pronikají aktivně přímo do hostitele<div class="figs"><figure class="fg"><img src="obr-bio-motolice-jaterni.jpg" alt="Motolice jaterní" width="729" height="560" loading="lazy"><figcaption>Motolice jaterní</figcaption></figure><figure class="fg"><img src="obr-bio-cyklus-motolice.jpg" alt="Životní cyklus motolice jaterní" width="1000" height="502" loading="lazy"><figcaption>Životní cyklus motolice jaterní</figcaption></figure></div></dd>
 <dt>Příklady</dt><dd><table class="mini"><tbody>
 <tr><td><b>motolice jaterní</b></td><td>3–5 cm, žlučovody přežvýkavců (vzácně člověk); mezihostitel <b>bahnatka malá</b>, cysty na rostlinách</td></tr>
 <tr><td><b>motolice střevní</b></td><td>střevo člověka (JV a V Asie); mezihostitel okružák</td></tr>
@@ -516,6 +527,7 @@ cerkarie: a) přisednou na rostlinu a vytvoří cystu, kterou hostitel spase · 
 <p class="note">Zpracováno ze skript Podříše Mnohobuněční (str. 23–37) a ručních poznámek tří spolužáků.</p>
 </main>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázek"><div class="lb-bar"><span id="lbCap"></span><span><button type="button" id="lbZoom">Zvětšit</button> <button type="button" id="lbClose" aria-label="Zavřít">✕</button></span></div><div class="lb-in" id="lbIn"><img id="lbImg" alt=""></div></div>
 <script>
 {
 const GN=['','Diblastica','Triblastica'],GID=['','diblastica','triblastica'];
@@ -598,7 +610,7 @@ const Q=[
 [2,'Kterou tasemnici chytíme z vepřového masa?','tasemnice dlouhočlenná',['tasemnice bezbranná','škulovec široký','řemenatka ptačí'],'Z hovězího je tasemnice bezbranná (bez háčků).'],
 [2,'Čím je zvláštní tasemnice bezbranná?','hlavička nemá háčky; skot → člověk',['nemá články','žije v ptácích','měří jen 6 mm'],'Měří 3–10 m.'],
 [2,'Jakou cestu má škulovec široký?','buchanka → ryba → člověk',['prase → člověk','plž → člověk','ryba → pták'],'Buchanka je drobný korýš.'],
-[2,'Který parazit tvoří larvocysty v orgánech ovcí, skotu i člověka?','měchožil zhoubný',['řemenatka ptačí','motolice jaterní','žábrohlíst'],'Měří jen 6 mm (3–4 články).'],
+[2,'Který parazit tvoří larvocysty v orgánech ovcí, skotu i člověka?','měchožil zhoubný',['řemenatka ptačí','motolice jaterní','žábrohlíst'],'Dospělec (6 mm) žije ve střevě psa, larvocysty v ovcích, skotu i člověku.'],
 [2,'Co je partenogeneze?','vývoj z neoplozeného vajíčka',['dělení těla napříč','pučení','střídání hostitelů'],'Motolice ji střídají s pohlavním rozmnožováním.'],
 [2,'Ve kterém živočichovi probíhá část vývoje motolic?','v plži (měkkýši)',['v rybě vždy','v hmyzu','v rostlině'],'Druhá část vývoje je v obratlovci.'],
 [2,'Jak jde vývoj motolice?','vajíčko → miracidium → plž (sporocysta, redie, cerkarie) → hostitel',['vajíčko → onkosféra → boubel','planula → polyp → medúza','vajíčko → dospělec'],'Cerkarie tvoří cysty nebo pronikají do hostitele.'],
@@ -765,6 +777,14 @@ document.addEventListener('click',()=>setTimeout(reportHub,50));
 document.addEventListener('change',()=>setTimeout(reportHub,50));
 try{const hb=document.getElementById('home');if(/github\.io$|netlify\.app$|^localhost$/.test(location.hostname)){hb.hidden=false;hb.onclick=()=>{location.href='./'}}}catch(e){}
 
+
+// ---------- obrázky ----------
+const lbx=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.addEventListener('click',e=>{const f=e.target.closest('.fg');if(!f)return;const im=f.querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;document.getElementById('lbCap').textContent=im.alt;lbx.classList.remove('big');document.getElementById('lbZoom').textContent='Zvětšit';lbx.classList.add('on')});
+document.getElementById('lbClose').addEventListener('click',()=>lbx.classList.remove('on'));
+document.getElementById('lbIn').addEventListener('click',e=>{if(e.target.id==='lbIn')lbx.classList.remove('on')});
+document.getElementById('lbZoom').addEventListener('click',()=>{const b=lbx.classList.toggle('big');document.getElementById('lbZoom').textContent=b?'Zmenšit':'Zvětšit'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lbx.classList.remove('on')});
 // ---------- offline aplikace ----------
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)&&!/claudeusercontent|claudemcpcontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 

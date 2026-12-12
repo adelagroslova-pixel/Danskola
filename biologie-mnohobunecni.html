@@ -87,6 +87,42 @@ main{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 6
 .lb.big img{max-width:none;width:200%}
 .lb-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;font-size:15px}
 .lb-bar button{min-height:44px;min-width:44px;border-radius:10px;border:0;background:#fff;color:#14161c;font:700 16px "Source Sans 3",sans-serif;padding:0 14px}
+.fgi{position:relative;line-height:0}
+.lab{position:absolute;display:none;background:#c9ccd3;border-radius:3px;cursor:pointer;border:0;padding:0}
+.lab i{position:absolute;left:-4px;top:50%;transform:translate(-50%,-50%);min-width:20px;height:20px;border-radius:10px;background:#14161c;color:#fff;font:700 12px/20px "Source Sans 3",sans-serif;font-style:normal;text-align:center;padding:0 4px}
+.hidelab .lab,.lab.show{display:block}
+.lab.open{background:transparent;outline:2px solid #1d4ed8}
+.lab.ok{background:transparent;outline:2px solid #15803d}.lab.ok i{background:#15803d}
+.lab.bad{background:transparent;outline:2px solid #b91c1c}.lab.bad i{background:#b91c1c}
+.lab.cur i{background:#1d4ed8}
+.fctl{line-height:1.4;margin-top:8px}
+.fctl .tg{font:700 14px "Source Sans 3",sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:2px solid #14161c;background:#fff;color:#14161c;cursor:pointer}
+.fg.hidelab{cursor:default}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.nums button{min-width:40px;min-height:40px;border-radius:8px;border:2px solid #c9ccd3;background:#fff;color:#14161c;font:700 15px "Source Sans 3",sans-serif;cursor:pointer}
+.nums button.ok{background:#dcfce7;border-color:#15803d}.nums button.bad{background:#fee2e2;border-color:#b91c1c}.nums button.cur{border-color:#1d4ed8}
+.rev{background:#f6f7f9;border-radius:8px;padding:8px 10px;margin:6px 0;color:#14161c;font-size:15px}
+.rev b{font-size:17px}
+.rev .row{margin-top:6px;gap:6px}
+.rev .row button{min-height:40px;padding:6px 12px;border-radius:8px;border:0;font:700 15px "Source Sans 3",sans-serif;color:#fff;cursor:pointer}
+.yes{background:#15803d}.no{background:#b91c1c}
+.fsc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 10px 10px 16px}
+.rot{position:relative;margin:0 auto}.rot .fgi{position:absolute;transform-origin:50% 50%}
+.fsc .lab i{transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.vt{display:inline-block;background:#b91c1c;color:#fff;font:700 12px "Source Sans 3",sans-serif;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.fnote{background:#fff1c2;color:#14161c;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:15px}
+.fsc img{width:100%;height:auto;display:block}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pick select,.mrow select{font:16px "Source Sans 3",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;max-width:100%}
+.pick select{flex:1;min-width:200px}
+.mlist{display:grid;gap:8px;margin:14px 0}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:6px;border-radius:10px;border:2px solid transparent}
+.mrow>b{width:36px;height:36px;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
+.mrow select{width:100%}
+.mrow.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.mrow.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.mrow .fix{grid-column:2;font-size:14px;color:var(--bad);font-weight:700}
+.fscore{font:800 22px Archivo,sans-serif;margin:6px 0}
 .opr{background:#fff1c2;color:#14161c;border-radius:5px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
 .opr s{color:#b91c1c;text-decoration-thickness:2px}
 .opr b{color:#166534}
@@ -223,7 +259,7 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
  <button type="button" id="home" class="home" hidden>← Všechny předměty</button>
  <h1>Mnohobuněční – bezobratlí</h1>
  <nav class="tabs" aria-label="Záložky">
-  <button type="button" data-go="prehled">Přehled</button><button type="button" data-go="plan">Plán</button><button type="button" data-go="diblastica" class="x1">Diblastica</button><button type="button" data-go="triblastica" class="x2">Triblastica</button><button type="button" data-go="rovnice">Cykly</button><button type="button" data-go="basnicky">Můstky</button><button type="button" data-go="karticky">Kartičky</button><button type="button" data-go="test">Test</button><button type="button" data-go="tahak">Tahák</button><button type="button" data-go="poznamky">Poznámky</button>
+  <button type="button" data-go="prehled">Přehled</button><button type="button" data-go="plan">Plán</button><button type="button" data-go="diblastica" class="x1">Diblastica</button><button type="button" data-go="triblastica" class="x2">Triblastica</button><button type="button" data-go="rovnice">Cykly</button><button type="button" data-go="obrazky">Obrázky</button><button type="button" data-go="basnicky">Můstky</button><button type="button" data-go="karticky">Kartičky</button><button type="button" data-go="test">Test</button><button type="button" data-go="tahak">Tahák</button><button type="button" data-go="poznamky">Poznámky</button>
  </nav>
 </div></div>
 
@@ -253,6 +289,8 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
    <button type="button" class="lk" data-go="triblastica">Výpisky Triblastica →</button></div>
  </div>
 </div>
+
+<div class="sum" style="--c:#b91c1c;margin:0 0 26px"><h3>Obrázky v testu</h3><p style="margin:0 0 8px">Jen 5 obrázků: <b>nezmar (polyp), medúza, rodozměna</b> (str. 27) a <b>ploštěnka, cyklus tasemnice</b> (str. 35). Cyklus tasemnice bude otočený: nahoře prase, dole člověk.</p><button type="button" class="btn" data-go="obrazky">Procvičit obrázky →</button></div>
 
 <h2>Shrnutí</h2>
 <div class="kostky k2">
@@ -296,7 +334,7 @@ dd ul{margin:0;padding-left:1.05em}dd li{margin:.2em 0}
 <div class="prog"><div class="bar"><i id="planBar"></i></div><span id="planTxt"></span></div>
 <div id="plan"></div>
 <div class="sum" style="--c:var(--ink);margin-top:20px"><h3>Když nestihneš všechno</h3><ul>
- <li><b>Priorita 1:</b> systém na Přehledu, polyp × medúza, rodozměna, stavba ploštěnců, tasemnice a motolice s hostiteli.</li>
+ <li><b>Priorita 1:</b> 5 obrázků do testu (záložka Obrázky), systém na Přehledu, polyp × medúza, rodozměna, stavba ploštěnců, tasemnice a motolice s hostiteli.</li>
  <li><b>Priorita 2:</b> třídy hub a jejich příklady, korálnatci, žebernatky.</li>
  <li><b>Priorita 3:</b> pásnice, mechovnatci, vířníci (krátké, stačí tahák).</li>
  <li><b>V neděli večer</b> nic nového. Jen test, chyby a spát.</li>
@@ -477,6 +515,20 @@ cerkarie: a) přisednou na rostlinu a vytvoří cystu, kterou hostitel spase · 
 <p class="lead">Zapni zakrytí, řekni si, jak řada pokračuje, a klepnutím to zkontroluj.</p>
 <div class="chips"><button class="chip" id="hideBtn" aria-pressed="false">Zakrýt konce</button></div>
 <div id="eqs"></div>
+</section>
+
+<!-- ============ OBRÁZKY ============ -->
+<section class="view" id="v-obrazky">
+<h2>Obrázky – přiřaď popisky</h2>
+<p class="lead">V testu budou jen obrázky <b>nezmar, medúza, rodozměna</b> (str. 27) a <b>ploštěnka, cyklus tasemnice</b> (str. 35). Popisky jsou zakryté čísly. Ke každému číslu vyber, co tam patří, a dej Vyhodnotit.</p>
+<div class="chips" id="fset"><button type="button" class="chip" data-s="t" aria-pressed="true">Do testu (5)</button><button type="button" class="chip" data-s="a" aria-pressed="false">Všechny (14)</button></div>
+<div class="pick"><select id="fpick" aria-label="Vyber obrázek"></select><button type="button" class="btn ghost" id="fnext">Další →</button></div>
+<div class="fnote" id="fnote" hidden></div>
+<div class="fsc" id="fsc"></div>
+<div class="row" style="margin-top:8px"><button type="button" class="chip" id="fbig" aria-pressed="false">Zvětšit obrázek</button><button type="button" class="chip" id="frot">Otočit ↻</button></div>
+<div class="mlist" id="mlist"></div>
+<div class="fscore" id="fscore" aria-live="polite"></div>
+<div class="row"><button type="button" class="btn" id="fcheck">Vyhodnotit</button><button type="button" class="btn ghost" id="fagain">Znovu</button></div>
 </section>
 
 <!-- ============ KARTIČKY ============ -->
@@ -712,9 +764,9 @@ document.getElementById('mns').innerHTML=MN.map(m=>`<div class="mi${m[0]?' c'+m[
 const PLAN=[
 [0,'Sobota večer',[['Přehled: systém nahlas 2×','prehled'],['Diblastica – houby','diblastica'],['Večer: tahák','tahak']],20],
 [1,'Neděle ráno',[['Diblastica – žahavci a žebernatky','diblastica'],['Oslí můstky','basnicky'],['Kartičky Diblastica','karticky',1]],25],
-[2,'Neděle odpoledne',[['Triblastica – ploštěnci','triblastica'],['Tasemnice, motolice, pásnice, vířníci','triblastica'],['Cykly: zakrýt konce a projít','rovnice'],['Kartičky Triblastica','karticky',2]],30],
-[0,'Neděle večer',[['Test – Vše, 20 otázek','test'],['Zopakovat jen chyby','test'],['Tahák a spát','tahak']],20],
-[0,'Pondělí ráno',[['Kartičky Vše – jen co neumím','karticky',0],['Tahák 5 minut','tahak']],10]];
+[2,'Neděle odpoledne',[['Triblastica – ploštěnci','triblastica'],['Tasemnice, motolice, pásnice, vířníci','triblastica'],['Cykly: zakrýt konce a projít','rovnice'],['Kartičky Triblastica','karticky',2],['Obrázky do testu (5): přiřadit popisky','obrazky']],30],
+[0,'Neděle večer',[['Test – Vše, 20 otázek','test'],['Zopakovat jen chyby','test'],['Tahák a spát','tahak'],['Obrázky do testu: ty, kde nebylo 100 %','obrazky']],20],
+[0,'Pondělí ráno',[['Kartičky Vše – jen co neumím','karticky',0],['Tahák 5 minut','tahak'],['Obrázky do testu – 1× všech 5','obrazky']],15]];
 
 let doneP=load('bio-mn-plan',{});
 function drawPlan(){
@@ -794,15 +846,83 @@ try{const hb=document.getElementById('home');if(/github\.io$|netlify\.app$|^loca
 
 // ---------- obrázky ----------
 const lbx=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
-document.addEventListener('click',e=>{const f=e.target.closest('.fg');if(!f)return;const im=f.querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;document.getElementById('lbCap').textContent=im.alt;lbx.classList.remove('big');document.getElementById('lbZoom').textContent='Zvětšit';lbx.classList.add('on')});
+document.addEventListener('click',e=>{const f=e.target.closest('.fg');if(!f||f.classList.contains('hidelab')||e.target.closest('.fctl'))return;const im=f.querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;document.getElementById('lbCap').textContent=im.alt;lbx.classList.remove('big');document.getElementById('lbZoom').textContent='Zvětšit';lbx.classList.add('on')});
 document.getElementById('lbClose').addEventListener('click',()=>lbx.classList.remove('on'));
 document.getElementById('lbIn').addEventListener('click',e=>{if(e.target.id==='lbIn')lbx.classList.remove('on')});
 document.getElementById('lbZoom').addEventListener('click',()=>{const b=lbx.classList.toggle('big');document.getElementById('lbZoom').textContent=b?'Zmenšit':'Zvětšit'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lbx.classList.remove('on')});
+const FIGS=[{"id":"polyp-schema","g":1,"cap":"Schéma těla polypa (nezmar)","w":800,"h":738,"labs":[["přijímací a vyvrhovací otvor",48.12,3.79,52.5,9.49],["rameno",15.62,15.45,14.75,5.15],["ektoderm",83.12,14.36,17.5,5.15],["mezoglea",67.88,42.55,19.38,5.42],["spermie",17.5,43.63,16.88,5.15],["entoderm",68.38,51.22,19.38,5.15],["láčka",17.25,54.2,13.12,5.42],["pupen",70.38,62.47,13.12,5.15],["vajíčko",17.25,69.65,17.25,5.42],["nožní terč",63.88,79.95,24.0,5.42]],"t":1},{"id":"meduza-schema","g":1,"cap":"Schéma těla medúzy","w":940,"h":567,"labs":[["láčka",31.91,-0.35,11.17,6.7],["mezoglea",1.38,9.52,16.49,7.05],["ektoderm",51.06,6.0,17.23,6.7],["entoderm",59.04,20.46,17.23,6.7],["přijímací a vyvrhovací otvor",61.17,34.22,39.15,13.05],["pohlavní orgán",26.06,50.44,17.55,12.7],["chapadlo",63.09,49.56,17.23,6.7]],"t":1},{"id":"rodozmena","g":1,"cap":"Rodozměna žahavců","w":1000,"h":661,"labs":[["strobilace polypa",66.0,1.51,29.0,5.75],["polyp",9.5,34.19,10.0,5.75],["ephyra",89.3,31.16,11.0,5.75],["mladý polyp",3.0,75.79,20.0,6.05],["dospělá medúza",82.1,79.58,13.0,10.59],["larva (planula)",46.3,88.35,26.0,6.05]],"t":1},{"id":"plostenka","g":2,"cap":"Schéma těla ploštěnky","w":876,"h":978,"labs":[["oko",63.7,7.77,8.22,3.89],["nervová soustava",65.98,16.26,34.59,4.09],["vaječník",65.98,22.9,18.84,4.09],["střevo",66.21,28.22,14.27,4.09],["žloutkové žlázy",67.92,33.13,32.65,4.29],["varle",12.21,37.42,12.56,3.89],["kanálky vylučovací soustavy",1.48,41.82,31.39,7.36],["vejcovod",68.49,40.08,18.49,4.09],["hltan",68.49,45.19,12.56,4.09],["chámovod",7.65,50.51,19.63,4.09],["ústní otvor",68.49,50.31,28.54,4.09],["pářicí plachetka",66.21,53.78,34.36,4.29],["střevo",14.5,60.74,14.61,4.09],["penis",64.27,61.76,12.56,4.09],["pohlavní otvor",64.27,69.12,31.74,4.29]],"t":1},{"id":"cyklus-tasemnice","g":2,"cap":"Životní cyklus tasemnice","w":836,"h":778,"labs":[["článek s vajíčky",42.7,2.7,37.08,5.53],["detail hlavičky",80.14,9.51,20.33,9.77],["vajíčka",5.98,25.84,17.34,5.14],["prase",66.99,35.22,13.16,5.14],["člověk",67.58,48.07,15.55,5.4],["larva (onkosféra)",3.59,56.3,26.91,9.0],["hlavička vychlípená z boubele",74.52,76.09,25.12,14.4]],"t":1,"note":"V testu bude obrázek otočený: nahoře prase, dole člověk. Zkus si ho otočit."},{"id":"houba-schema","g":1,"cap":"Schéma těla houby","w":522,"h":534,"labs":[["oskulum",63.79,2.62,22.03,6.37],["ektoderm",63.79,10.11,24.52,6.74],["entoderm",68.97,21.35,24.9,6.74],["ostie",76.63,39.51,16.86,6.74]]},{"id":"houba-stena","g":1,"cap":"Průřez tělní stěnou houby","w":589,"h":760,"labs":[["entodermální (límečkové) buňky",3.9,0.26,75.55,5.0],["ektodermální buňka",57.72,14.21,30.56,7.89],["amébocyt",57.72,24.74,20.03,4.74],["jehlice",56.88,35.0,18.68,4.74],["sklerocyt",56.88,40.53,23.77,4.74],["archeocyt",56.88,48.82,26.83,5.0],["porocyt",57.22,54.47,19.52,4.74],["ostie",57.72,59.34,14.43,4.74],["vajíčko",57.72,77.37,19.52,4.74],["mezoglea",39.9,86.32,22.92,5.0]]},{"id":"houba-typy","g":1,"cap":"Tělní typy hub","w":771,"h":524,"labs":[["oskulum",18.55,2.67,15.56,6.87],["límečkovité buňky",49.68,1.53,33.72,7.63],["askonní typ",5.58,79.01,15.56,6.87],["sykonní typ",34.63,79.01,16.21,6.87],["leukonní typ",71.73,77.86,17.51,6.87]]},{"id":"houby-druhy","g":1,"cap":"Houba mycí a houba rybniční","w":889,"h":396,"labs":[["houba mycí",1.46,82.32,40.49,16.67],["houba rybniční",60.74,78.54,37.12,16.67]]},{"id":"polyp-stena","g":1,"cap":"Průřez tělní stěnou polypa","w":755,"h":771,"labs":[["entoderm",31.79,3.63,20.93,4.93],["ektoderm",59.6,3.37,21.19,4.93],["nervová buňka",2.25,16.99,17.88,8.82],["pokožková buňka",80.79,17.64,19.87,8.82],["smyslová buňka",2.65,39.43,19.87,8.82],["žahavá buňka",84.77,43.58,15.89,10.12],["žláznatá buňka",2.91,64.98,17.22,9.08],["trávicí buňka",3.31,81.71,32.05,5.19],["mezoglea",54.7,80.67,20.93,5.19]]},{"id":"trubys","g":1,"cap":"Schéma těla trubýše","w":900,"h":1195,"labs":[["plovací měchýř (pneumatofor)",37.78,4.02,31.11,6.69],["plovací zvonec",41.67,13.05,32.22,3.35],["gonozoid",42.22,21.84,19.11,3.35],["gasterozoid",42.22,30.21,25.78,3.35],["gonozoid",42.56,53.39,19.44,3.35],["gonozoid",42.56,62.43,19.44,3.35],["chapadlo gasterozoida se žahavými buňkami",52.22,80.42,47.22,6.69]]},{"id":"protonefridie","g":2,"cap":"Protonefridie","w":460,"h":507,"labs":[["kmitající bičíky",45.65,14.6,38.04,14.99],["odvodný kanálek",54.35,57.99,32.61,13.81]]},{"id":"motolice-jaterni","g":2,"cap":"Motolice jaterní","w":729,"h":560,"labs":[["ústní přísavka",46.64,5.0,39.78,7.5],["hltan",1.37,11.43,14.4,7.14],["břišní přísavka",49.79,18.04,42.52,7.5],["střevo",52.13,34.11,18.52,7.14],["plaménkové buňky (protonefridie)",49.38,43.93,45.27,12.86],["vývodný kanálek vylučovacího ústrojí",41.15,72.5,55.56,13.57]]},{"id":"cyklus-motolice","g":2,"cap":"Životní cyklus motolice","w":1000,"h":502,"labs":[["miracidium",3.0,7.57,17.0,7.57],["sporocysta",50.0,8.76,17.5,7.57],["voda",20.0,24.1,8.5,7.57],["bahnatka",35.7,39.04,14.0,7.97],["redie",59.7,41.43,9.5,7.57],["ovce",18.1,53.98,7.5,7.57],["vajíčko",2.5,58.57,12.2,7.97],["voda",31.0,71.31,7.5,7.57],["adoleskarie",3.3,90.04,19.0,7.97],["cerkarie",35.7,92.83,14.0,7.97]]}];
+
+// ---------- popisky v kapitolách ----------
+const FBY={};FIGS.forEach(f=>FBY['obr-bio-'+f.id+'.jpg']=f);
+function boxes(f){return f.labs.map((l,i)=>`<button type="button" class="lab" data-i="${i}" style="left:${l[1]}%;top:${l[2]}%;width:${l[3]}%;height:${l[4]}%" aria-label="Popisek ${i+1}"><i>${i+1}</i></button>`).join('')}
+document.querySelectorAll('#v-diblastica .fg img,#v-triblastica .fg img').forEach(img=>{
+ const f=FBY[img.getAttribute('src')];if(!f)return;
+ const fig=img.closest('.fg');const wrap=document.createElement('div');wrap.className='fgi';img.replaceWith(wrap);wrap.appendChild(img);wrap.insertAdjacentHTML('beforeend',boxes(f));
+ fig.dataset.fid=f.id;
+ if(f.t){const fc=fig.querySelector('figcaption');fc.insertAdjacentHTML('beforeend','<span class="vt">V testu</span>');if(f.note)fc.insertAdjacentHTML('afterend',`<div class="fnote">${f.note}</div>`)}
+ fig.insertAdjacentHTML('beforeend',`<div class="fctl"><button type="button" class="tg">Skrýt popisky</button><div class="qz" hidden><div class="nums">${f.labs.map((l,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('')}</div><div class="rev" hidden></div><div class="note sc"></div></div></div>`);
+});
+function figState(fig){return fig._st||(fig._st={res:{}})}
+function figRender(fig){
+ const st=figState(fig),f=FIGS.find(x=>x.id===fig.dataset.fid);
+ fig.querySelectorAll('.lab').forEach(b=>{const i=b.dataset.i;b.className='lab'+(st.res[i]===1?' ok':st.res[i]===0?' bad':'')+(st.cur==i?' open cur':'')});
+ fig.querySelectorAll('.nums button').forEach(b=>{const i=b.dataset.i;b.className=(st.res[i]===1?'ok':st.res[i]===0?'bad':'')+(st.cur==i?' cur':'')});
+ const rv=fig.querySelector('.rev');
+ if(st.cur!=null){rv.hidden=false;rv.innerHTML=`${+st.cur+1}: <b>${f.labs[st.cur][0]}</b><div class="row"><button type="button" class="yes" data-a="1">Řekla jsem dobře</button><button type="button" class="no" data-a="0">Špatně</button></div>`}else rv.hidden=true;
+ const n=Object.keys(st.res).length,ok=Object.values(st.res).filter(v=>v===1).length;
+ fig.querySelector('.sc').textContent=n?`Dobře ${ok} z ${n} (celkem ${f.labs.length})`:'Klepni na číslo, řekni nahlas, co to je, a pak si to zkontroluj.';
+}
+document.addEventListener('click',e=>{
+ const fig=e.target.closest('.fg');if(!fig||!fig.dataset.fid)return;
+ if(e.target.closest('.tg')){const on=!fig.classList.contains('hidelab');fig.classList.toggle('hidelab',on);fig.querySelector('.qz').hidden=!on;e.target.textContent=on?'Ukázat popisky':'Skrýt popisky';fig._st={res:{}};figRender(fig);return}
+ if(!fig.classList.contains('hidelab'))return;
+ const n=e.target.closest('.lab,.nums button');if(n){figState(fig).cur=n.dataset.i;figRender(fig);return}
+ const a=e.target.closest('.rev [data-a]');if(a){const st=figState(fig);st.res[st.cur]=+a.dataset.a;const f=FIGS.find(x=>x.id===fig.dataset.fid);const nx=f.labs.findIndex((l,i)=>st.res[i]==null);st.cur=nx<0?null:String(nx);figRender(fig)}
+},true);
+
+// ---------- záložka Obrázky ----------
+const fpick=document.getElementById('fpick'),fsc=document.getElementById('fsc'),mlist=document.getElementById('mlist'),fscore=document.getElementById('fscore');
+let fbest=load('bio-mn-fig',{}),fcur=0,fset='t',frot=0,fbig=false;
+function fList(){return FIGS.map((f,i)=>i).filter(i=>fset==='a'||FIGS[i].t)}
+function fpickDraw(){fpick.innerHTML=fList().map(i=>{const f=FIGS[i];return `<option value="${i}"${i===fcur?' selected':''}>${fbest[f.id]!=null?(fbest[f.id]===100?'✓ ':fbest[f.id]+' % · '):''}${f.t?'★ ':''}${f.cap}</option>`}).join('')}
+function fLayout(){
+ const f=FIGS[fcur],rot=fsc.querySelector('.rot'),fg=fsc.querySelector('.fgi');if(!rot)return;
+ const vw=(fsc.clientWidth-26)*(fbig?1.9:1),side=frot%180!==0;
+ const elW=side?vw*f.w/f.h:vw,elH=elW*f.h/f.w,bw=vw,bh=side?elW:elH;
+ rot.style.width=bw+'px';rot.style.height=bh+'px';
+ fg.style.width=elW+'px';fg.style.left=(bw-elW)/2+'px';fg.style.top=(bh-elH)/2+'px';fg.style.transform=`rotate(${frot}deg)`;fg.style.setProperty('--r',(-frot)+'deg');
+}
+function fShow(i){
+ fcur=i;const f=FIGS[i];frot=0;fpickDraw();fscore.textContent='';
+ const nt=document.getElementById('fnote');nt.hidden=!f.note;nt.textContent=f.note||'';
+ fsc.innerHTML=`<div class="rot"><div class="fgi"><img src="obr-bio-${f.id}.jpg" alt="${f.cap}" width="${f.w}" height="${f.h}">${boxes(f)}</div></div>`;
+ fsc.querySelectorAll('.lab').forEach(b=>b.classList.add('show'));fLayout();
+ const opts=[...new Set(f.labs.map(l=>l[0]))].sort((a,b)=>a.localeCompare(b,'cs'));
+ mlist.innerHTML=f.labs.map((l,j)=>`<div class="mrow" id="mr${j}"><b>${j+1}</b><select data-j="${j}" aria-label="Popisek ${j+1}"><option value="">— vyber —</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('');
+}
+fsc.addEventListener('click',e=>{const b=e.target.closest('.lab');if(!b)return;const r=document.getElementById('mr'+b.dataset.i);r.scrollIntoView({block:'center',behavior:'smooth'});r.querySelector('select').focus({preventScroll:true})});
+fpick.addEventListener('change',()=>fShow(+fpick.value));
+document.getElementById('fnext').addEventListener('click',()=>{const L=fList();fShow(L[(L.indexOf(fcur)+1)%L.length])});
+document.getElementById('fagain').addEventListener('click',()=>fShow(fcur));
+document.getElementById('fbig').addEventListener('click',e=>{fbig=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',fbig);fLayout()});
+document.getElementById('frot').addEventListener('click',()=>{frot=(frot+90)%360;fLayout()});
+document.getElementById('fset').addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(!c)return;fset=c.dataset.s;document.querySelectorAll('#fset .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));fShow(fList()[0])});
+window.addEventListener('resize',fLayout);
+document.addEventListener('click',e=>{if(e.target.closest('[data-go="obrazky"]'))setTimeout(fLayout,30)});
+document.getElementById('fcheck').addEventListener('click',()=>{
+ const f=FIGS[fcur];let ok=0;
+ f.labs.forEach((l,j)=>{const r=document.getElementById('mr'+j),s=r.querySelector('select'),good=s.value===l[0];if(good)ok++;
+  r.className='mrow '+(good?'ok':'bad');r.querySelector('.fix')?.remove();if(!good)r.insertAdjacentHTML('beforeend',`<div class="fix">správně: ${l[0]}</div>`);
+  const b=fsc.querySelector(`.lab[data-i="${j}"]`);b.classList.remove('ok','bad');b.classList.add(good?'ok':'bad')});
+ const p=Math.round(ok/f.labs.length*100);fscore.textContent=`${ok} z ${f.labs.length} správně (${p} %)`;
+ if(!(fbest[f.id]>=p)){fbest[f.id]=p;save('bio-mn-fig',fbest);fpickDraw()}
+});
+fShow(fList()[0]);
 // ---------- offline aplikace ----------
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)&&!/claudeusercontent|claudemcpcontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
-const VIEWS=['prehled','plan','diblastica','triblastica','basnicky','rovnice','karticky','test','tahak','poznamky'];
+const VIEWS=['prehled','plan','diblastica','triblastica','basnicky','rovnice','obrazky','karticky','test','tahak','poznamky'];
 function goView(v,push){
  if(!VIEWS.includes(v))v='prehled';
  VIEWS.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
